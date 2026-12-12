@@ -1,0 +1,4 @@
+node_modules/
+.vuepress-temp/
+blog/.vuepress/dist/
+.DS_Store

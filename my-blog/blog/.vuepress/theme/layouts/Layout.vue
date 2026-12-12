@@ -1,0 +1,523 @@
+<template>
+  <div class="site-shell">
+    <a class="skip-link" href="#main">{{ t('跳至正文', 'Skip to content') }}</a>
+    <header class="site-header">
+      <router-link to="/" class="brand"
+        ><span class="brand-icon">B<span>↗</span></span
+        ><span>BertKing<span class="brand-dot">.</span></span></router-link
+      >
+      <nav class="main-nav" :aria-label="t('主导航', 'Main navigation')">
+        <router-link to="/" :class="{ active: !isArticle && $route.path === '/' }">{{
+          t('文章', 'Journal')
+        }}</router-link>
+        <router-link to="/tag/" :class="{ active: isTags }">{{ t('标签', 'Topics') }}</router-link>
+        <a href="https://github.com/Bert-King" target="_blank" rel="noopener noreferrer"
+          >GitHub ↗</a
+        >
+      </nav>
+      <div class="header-tools">
+        <button
+          class="tool-button"
+          @click="lang = lang === 'zh' ? 'en' : 'zh'"
+          :aria-label="t('Switch to English', '切换为中文')"
+        >
+          {{ lang === 'zh' ? 'EN' : '中文' }}
+        </button>
+        <div class="appearance" @keydown.esc="closeAppearance">
+          <button
+            ref="appearanceButton"
+            class="tool-button appearance-button"
+            :aria-expanded="settingsOpen.toString()"
+            aria-controls="appearance-panel"
+            @click="settingsOpen = !settingsOpen"
+          >
+            ◐ <span>{{ t('外观', 'Appearance') }}</span>
+          </button>
+          <section
+            v-if="settingsOpen"
+            id="appearance-panel"
+            class="appearance-panel"
+            :aria-label="t('外观设置', 'Appearance settings')"
+          >
+            <div class="panel-heading">
+              {{ t('让这里更像你', 'Make yourself at home')
+              }}<button
+                class="close-button"
+                @click="closeAppearance"
+                :aria-label="t('关闭', 'Close')"
+              >
+                ×
+              </button>
+            </div>
+            <fieldset>
+              <legend>{{ t('主题配色', 'Color palette') }}</legend>
+              <div class="swatches">
+                <button
+                  v-for="color in themes"
+                  :key="color.id"
+                  :style="{ '--swatch': color.color }"
+                  :aria-pressed="(theme === color.id).toString()"
+                  @click="theme = color.id"
+                >
+                  <span class="swatch">{{ theme === color.id ? '✓' : '' }}</span
+                  >{{ t(color.zh, color.en) }}
+                </button>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>{{ t('显示模式', 'Display mode') }}</legend>
+              <div class="mode-options">
+                <button
+                  v-for="option in modes"
+                  :key="option.id"
+                  :aria-pressed="(mode === option.id).toString()"
+                  @click="mode = option.id"
+                >
+                  {{ t(option.zh, option.en) }}
+                </button>
+              </div>
+            </fieldset>
+            <p class="settings-note">
+              {{ t('偏好会自动保存在此浏览器', 'Your preferences are saved in this browser') }}
+            </p>
+          </section>
+        </div>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <template v-if="isArticle">
+        <div class="article-topline">
+          <router-link to="/">← {{ t('所有文章', 'All articles') }}</router-link
+          ><span>{{ categoryName($page.category) }}</span>
+        </div>
+        <div class="reading-layout">
+          <article class="article-paper">
+            <div class="eyebrow">
+              {{ categoryName($page.category) }} <span> / {{ t('学习笔记', 'FIELD NOTES') }}</span>
+            </div>
+            <h1>{{ $page.displayTitle }}</h1>
+            <div class="post-meta">
+              BertKing <span>·</span> {{ date($page) }} <span>·</span> {{ $page.readMinutes }}
+              {{ t('分钟阅读', 'min read') }}
+            </div>
+            <p v-if="lang === 'en'" class="original-note">
+              This article is available in its original Chinese text.
+            </p>
+            <Content class="article-content" />
+            <div class="article-end">
+              ✳
+              <span>{{
+                t('记录，是为了更好地理解。', 'Write to understand. Keep exploring.')
+              }}</span>
+            </div>
+            <router-link to="/" class="text-link"
+              >← {{ t('继续探索文章', 'Explore more articles') }}</router-link
+            >
+          </article>
+          <aside class="toc" v-if="$page.headers && $page.headers.length">
+            <div class="eyebrow">{{ t('文章目录', 'ON THIS PAGE') }}</div>
+            <a
+              v-for="heading in $page.headers"
+              :key="heading.slug"
+              :href="'#' + heading.slug"
+              :class="{ nested: heading.level > 2 }"
+              >{{ heading.title }}</a
+            >
+          </aside>
+        </div>
+      </template>
+      <template v-else-if="isListing">
+        <section class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow">
+              <span class="status-dot"></span>
+              {{ t('一个开发者的数字花园', 'A DEVELOPER’S DIGITAL GARDEN') }}
+            </div>
+            <h1>
+              {{ t('保持好奇，', 'Stay curious.') }}<br /><span>{{
+                t('持续生长。', 'Keep growing.')
+              }}</span>
+            </h1>
+            <p>
+              {{
+                t('在代码中探索，在生活中思考。', 'Exploring through code. Thinking through life.')
+              }}<br />{{
+                t(
+                  '这里记录技术、阅读，以及那些值得留下的灵感。',
+                  'A collection of technical notes, reading, and ideas worth keeping.'
+                )
+              }}
+            </p>
+            <a class="hero-link" href="#journal"
+              >{{ t('探索我的笔记', 'Explore the journal') }} <span>↘</span></a
+            >
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <span class="art-star star-one">✳</span><span class="art-star star-two">✦</span>
+            <div class="note-card">
+              <div class="note-caption">THE LEARNING LOG <span>↗</span></div>
+              <div class="code-line">&lt; curiosity /&gt;</div>
+              <div class="note-rule"></div>
+              <p>Small steps.<br />Deeper understanding.</p>
+              <div class="note-bottom">BERTKING <span>✳</span></div>
+            </div>
+            <span class="art-label">CODE · LEARN · REPEAT</span>
+          </div>
+        </section>
+        <section id="journal" class="journal">
+          <div class="section-heading">
+            <div>
+              <div class="eyebrow">
+                {{ t('点滴积累，皆有回响', 'THOUGHTS, NOTES & DISCOVERIES') }}
+              </div>
+              <h2>
+                {{ isTags ? t('按标签探索', 'Explore topics') : t('我的文章', 'The journal')
+                }}<sup>{{ articles.length }}</sup>
+              </h2>
+            </div>
+            <label class="search-box"
+              ><span aria-hidden="true">⌕</span
+              ><input
+                v-model="query"
+                type="search"
+                :placeholder="t('搜索文章、关键词…', 'Search articles, keywords…')"
+                :aria-label="t('搜索文章', 'Search articles')"
+            /></label>
+          </div>
+          <div class="journal-layout">
+            <div class="journal-main">
+              <nav class="category-tabs" :aria-label="t('文章分类', 'Article categories')">
+                <router-link
+                  v-for="cat in categories"
+                  :key="cat.id"
+                  :to="cat.path"
+                  :class="{ selected: activeCategory === cat.id && !isTags }"
+                  >{{ t(cat.zh, cat.en) }}<span>{{ categoryCount(cat.id) }}</span></router-link
+                >
+              </nav>
+              <div v-if="isTags" class="tag-filter">
+                <button :class="{ selected: !selectedTag }" @click="selectedTag = ''">
+                  {{ t('全部标签', 'All topics') }}</button
+                ><button
+                  v-for="tag in tags"
+                  :key="tag"
+                  :class="{ selected: selectedTag === tag }"
+                  @click="selectedTag = tag"
+                >
+                  # {{ tag }}
+                </button>
+              </div>
+              <div class="results-note" aria-live="polite" v-if="query || selectedTag">
+                {{ filtered.length }} {{ t('篇相关笔记', 'matching notes') }}
+              </div>
+              <div class="article-list">
+                <article v-for="(post, i) in visiblePosts" :key="post.key" class="post-row">
+                  <span class="post-number">{{
+                    String((page - 1) * pageSize + i + 1).padStart(2, '0')
+                  }}</span>
+                  <div class="post-body">
+                    <div class="post-category">
+                      {{ categoryName(post.category) }}<span>·</span>{{ date(post) }}
+                    </div>
+                    <h3>
+                      <router-link :to="post.path">{{ post.displayTitle }}</router-link>
+                    </h3>
+                    <p>
+                      {{
+                        post.summary ||
+                        t('一篇关于学习与探索的笔记。', 'A note on learning and discovery.')
+                      }}
+                    </p>
+                    <div class="post-tags">
+                      <span v-for="tag in postTags(post).slice(0, 3)" :key="tag"># {{ tag }}</span
+                      ><span class="reading-time"
+                        >{{ post.readMinutes }} {{ t('分钟阅读', 'min read') }}</span
+                      >
+                    </div>
+                  </div>
+                  <router-link
+                    class="post-arrow"
+                    :to="post.path"
+                    :aria-label="t('阅读：', 'Read: ') + post.displayTitle"
+                    >↗</router-link
+                  >
+                </article>
+              </div>
+              <div v-if="!filtered.length" class="empty-state">
+                <span>⌕</span>
+                <h3>{{ t('暂时没有找到相关笔记', 'No notes found') }}</h3>
+                <p>
+                  {{
+                    t(
+                      '试试其他关键词，或浏览全部文章。',
+                      'Try a different keyword or explore all articles.'
+                    )
+                  }}
+                </p>
+                <button class="text-link" @click="clearFilters">
+                  {{ t('重置筛选', 'Reset filters') }}
+                </button>
+              </div>
+              <nav v-if="pageCount > 1" class="pagination" :aria-label="t('分页', 'Pagination')">
+                <button :disabled="page === 1" @click="changePage(page - 1)">
+                  ← {{ t('上一页', 'Previous') }}</button
+                ><span>{{ page }} / {{ pageCount }}</span
+                ><button :disabled="page === pageCount" @click="changePage(page + 1)">
+                  {{ t('下一页', 'Next') }} →
+                </button>
+              </nav>
+            </div>
+            <aside class="journal-sidebar">
+              <div class="about-card">
+                <div class="avatar">B<span>✳</span></div>
+                <h3>Hi, I'm BertKing<span class="brand-dot">.</span></h3>
+                <p>
+                  {{
+                    t(
+                      '开发者，终身学习者。相信好的代码来自持续探索，好的想法值得认真记录。',
+                      'Developer. Lifelong learner. Exploring how things work, one line of code and one note at a time.'
+                    )
+                  }}
+                </p>
+                <a href="https://github.com/Bert-King" target="_blank" rel="noopener noreferrer"
+                  >{{ t('在 GitHub 找到我', 'Find me on GitHub') }} ↗</a
+                >
+                <div class="about-stats">
+                  <div>
+                    <strong>{{ articles.length }}</strong
+                    ><span>{{ t('篇笔记', 'notes') }}</span>
+                  </div>
+                  <div>
+                    <strong>{{ categories.length - 1 }}</strong
+                    ><span>{{ t('个领域', 'fields') }}</span>
+                  </div>
+                </div>
+              </div>
+              <div class="sidebar-note">
+                <span>↳</span>
+                <p>{{ t('学而不思则罔，思而不学则殆。', 'Learning never exhausts the mind.') }}</p>
+                <small>{{ t('写下所学，连接所想。', 'Make notes. Connect the dots.') }}</small>
+              </div>
+              <div class="topic-cloud">
+                <div class="eyebrow">{{ t('探索标签', 'EXPLORE TOPICS') }}</div>
+                <router-link
+                  v-for="tag in tags.slice(0, 12)"
+                  :key="tag"
+                  :to="{ path: '/tag/', query: { topic: tag } }"
+                  >{{ tag }} ↗</router-link
+                >
+              </div>
+            </aside>
+          </div>
+        </section>
+      </template>
+      <section v-else class="not-found">
+        <div class="eyebrow">404</div>
+        <h1>{{ t('这页笔记走丢了', 'This page wandered off') }}</h1>
+        <router-link to="/" class="text-link"
+          >← {{ t('返回首页', 'Back to the journal') }}</router-link
+        >
+      </section>
+    </main>
+    <footer class="site-footer">
+      <span>© {{ year }} BertKing<span class="brand-dot">.</span></span
+      ><span>{{ t('保持热爱，奔赴山海。', 'Made with curiosity. Always in progress.') }}</span
+      ><a href="#main">{{ t('回到顶部', 'Back to top') }} ↑</a>
+    </footer>
+  </div>
+</template>
+<script>
+import '../styles/index.css'
+const categories = [
+  { id: 'all', path: '/', zh: '全部', en: 'All' },
+  { id: 'mobile', path: '/mobile/', zh: '移动端', en: 'Mobile' },
+  { id: 'webs', path: '/webs/', zh: '前端', en: 'Web' },
+  { id: 'servers', path: '/servers/', zh: '服务端', en: 'Backend' },
+  { id: 'database', path: '/database/', zh: '数据库', en: 'Database' },
+  { id: 'interview', path: '/interview/', zh: '面试与算法', en: 'Algorithms' },
+]
+export default {
+  data: () => ({
+    lang: 'zh',
+    theme: 'paper',
+    mode: 'system',
+    systemDark: false,
+    settingsOpen: false,
+    query: '',
+    selectedTag: '',
+    page: 1,
+    pageSize: 8,
+    year: new Date().getFullYear(),
+    categories,
+    themes: [
+      { id: 'paper', zh: '暖纸', en: 'Paper', color: '#ad4f32' },
+      { id: 'ocean', zh: '海洋', en: 'Ocean', color: '#2368ad' },
+      { id: 'forest', zh: '森林', en: 'Forest', color: '#397856' },
+      { id: 'violet', zh: '鸢尾', en: 'Iris', color: '#7958b0' },
+      { id: 'rose', zh: '玫瑰', en: 'Rose', color: '#b14970' },
+    ],
+    modes: [
+      { id: 'light', zh: '☀ 浅色', en: '☀ Light' },
+      { id: 'dark', zh: '☾ 深色', en: '☾ Dark' },
+      { id: 'system', zh: '◐ 系统', en: '◐ Auto' },
+    ],
+  }),
+  computed: {
+    isArticle() {
+      return !!this.$page.isArticle
+    },
+    isTags() {
+      return this.$route.path.startsWith('/tag/')
+    },
+    isListing() {
+      return !!this.$page.path && !this.isArticle
+    },
+    activeCategory() {
+      return (
+        categories.find((c) => c.id !== 'all' && this.$route.path.startsWith(c.path)) ||
+        categories[0]
+      ).id
+    },
+    articles() {
+      return this.$site.pages
+        .filter((p) => p.isArticle)
+        .sort(
+          (a, b) =>
+            (Date.parse(b.frontmatter.date) || 0) - (Date.parse(a.frontmatter.date) || 0) ||
+            a.displayTitle.localeCompare(b.displayTitle, 'zh-CN')
+        )
+    },
+    tags() {
+      return [...new Set(this.articles.reduce((all, p) => all.concat(this.postTags(p)), []))].sort()
+    },
+    filtered() {
+      const q = this.query.trim().toLowerCase()
+      return this.articles.filter(
+        (p) =>
+          (this.activeCategory === 'all' || p.category === this.activeCategory) &&
+          (!this.selectedTag || this.postTags(p).includes(this.selectedTag)) &&
+          (!q ||
+            [p.displayTitle, p.summary, ...this.postTags(p)].join(' ').toLowerCase().includes(q))
+      )
+    },
+    pageCount() {
+      return Math.ceil(this.filtered.length / this.pageSize)
+    },
+    visiblePosts() {
+      return this.filtered.slice((this.page - 1) * this.pageSize, this.page * this.pageSize)
+    },
+  },
+  watch: {
+    lang() {
+      this.applyPreferences()
+    },
+    theme() {
+      this.applyPreferences()
+    },
+    mode() {
+      this.applyPreferences()
+    },
+    systemDark() {
+      this.applyPreferences()
+    },
+    query() {
+      this.page = 1
+    },
+    selectedTag() {
+      this.page = 1
+    },
+    $route() {
+      this.query = ''
+      this.page = 1
+      this.settingsOpen = false
+      this.syncTag()
+    },
+  },
+  mounted() {
+    this.media = window.matchMedia('(prefers-color-scheme: dark)')
+    this.systemDark = this.media.matches
+    this.onSystemChange = (e) => {
+      this.systemDark = e.matches
+    }
+    this.media.addEventListener('change', this.onSystemChange)
+    try {
+      const p = JSON.parse(localStorage.getItem('bertking-appearance') || '{}')
+      if (['zh', 'en'].includes(p.lang)) this.lang = p.lang
+      if (this.themes.some((t) => t.id === p.theme)) this.theme = p.theme
+      if (this.modes.some((m) => m.id === p.mode)) this.mode = p.mode
+    } catch (_) {}
+    this.applyPreferences()
+    this.syncTag()
+    this.onOutsideClick = (e) => {
+      if (!e.target.closest('.appearance')) this.settingsOpen = false
+    }
+    document.addEventListener('click', this.onOutsideClick)
+  },
+  beforeDestroy() {
+    if (this.media) this.media.removeEventListener('change', this.onSystemChange)
+    document.removeEventListener('click', this.onOutsideClick)
+  },
+  methods: {
+    t(zh, en) {
+      return this.lang === 'en' ? en : zh
+    },
+    postTags(p) {
+      const tags = p.frontmatter.tags
+      return Array.isArray(tags) ? tags : tags ? [tags] : []
+    },
+    categoryName(id) {
+      const c = categories.find((c) => c.id === id)
+      return c ? this.t(c.zh, c.en) : this.t('随笔', 'Reflections')
+    },
+    categoryCount(id) {
+      return id === 'all'
+        ? this.articles.length
+        : this.articles.filter((p) => p.category === id).length
+    },
+    date(p) {
+      const d = new Date(p.frontmatter.date)
+      return isNaN(d)
+        ? this.t('学习笔记', 'Field notes')
+        : d.toLocaleDateString(this.lang === 'zh' ? 'zh-CN' : 'en-US', {
+            year: 'numeric',
+            month: 'short',
+            day: 'numeric',
+            timeZone: 'UTC',
+          })
+    },
+    syncTag() {
+      this.selectedTag = this.isTags
+        ? this.$route.query.topic || (this.$currentTag && this.$route.meta.id) || ''
+        : ''
+    },
+    closeAppearance() {
+      this.settingsOpen = false
+      this.$refs.appearanceButton.focus()
+    },
+    applyPreferences() {
+      if (typeof document === 'undefined') return
+      const root = document.documentElement
+      root.dataset.theme = this.theme
+      root.dataset.mode = this.mode === 'system' ? (this.systemDark ? 'dark' : 'light') : this.mode
+      root.lang = this.lang === 'zh' ? 'zh-CN' : 'en'
+      try {
+        localStorage.setItem(
+          'bertking-appearance',
+          JSON.stringify({ theme: this.theme, mode: this.mode, lang: this.lang })
+        )
+      } catch (_) {}
+    },
+    clearFilters() {
+      this.query = ''
+      this.selectedTag = ''
+      if (this.$route.path !== '/') this.$router.push('/')
+    },
+    changePage(page) {
+      this.page = page
+      document.getElementById('journal').scrollIntoView({ behavior: 'smooth' })
+    },
+  },
+}
+</script>

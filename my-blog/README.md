@@ -1,0 +1,42 @@
+# BertKing Blog
+
+VuePress 1 个人博客，采用本地自定义主题。保留 Markdown 文章与原有文章地址。
+
+## 本地运行
+
+```sh
+cd my-blog
+npm install
+npm run dev
+```
+
+构建：`npm run build`，输出目录为 `blog/.vuepress/dist`。启动脚本自动处理 webpack 4 在 OpenSSL 3 / 新版 Node 环境下的兼容参数，并把临时文件放入 `.vuepress-temp`。
+
+## 界面功能
+
+- 暖纸、海洋、森林、鸢尾、玫瑰五套配色。
+- 浅色、深色、跟随系统，配色和显示模式独立切换。
+- 中文 / English 界面切换；文章标题、正文和作者标签保留原文，未生成英文译文。
+- 外观和语言偏好保存在当前浏览器；系统模式实时响应系统外观变化。
+- 首页汇总所有目录文章，支持标题、摘要、标签搜索，分类、标签筛选和分页。
+- 手机布局、键盘焦点、跳转正文、文章目录及代码高亮。
+
+主题入口：`blog/.vuepress/theme/index.js`；页面：`theme/layouts/Layout.vue`；样式：`theme/styles/index.css`（后两者相对 `blog/.vuepress`）。首次加载外观脚本：`blog/.vuepress/public/appearance.js`。
+
+## 浏览器检查
+
+构建后在一个终端运行：
+
+```sh
+python3 -m http.server 4173 --directory blog/.vuepress/dist
+```
+
+另一个终端运行检查（需要可用的 Playwright 和 Chromium）：
+
+```sh
+PLAYWRIGHT_MODULE=/path/to/playwright BROWSER_EXECUTABLE=/path/to/chrome node scripts/smoke.cjs
+```
+
+若项目环境已安装 Playwright 及其 Chromium，可直接运行 `node scripts/smoke.cjs`。检查涵盖五套配色、深浅模式、偏好持久化、系统外观变化、语言切换、搜索、分页、分类、文章刷新、标签、手机布局和 404。可通过 `BLOG_URL` 覆盖默认 `http://localhost:4173`。
+
+此改动未发布线上。部署前使用构建产物预览；原 `deploy.sh` 会强制推送 `gh-pages`，请按实际发布流程执行。当前站点按自定义域名根路径配置；如改为 GitHub Pages 的仓库子路径，需要同步配置 VuePress `base` 和外观脚本 URL。

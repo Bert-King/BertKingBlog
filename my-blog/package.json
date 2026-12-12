@@ -7,7 +7,7 @@
     "vuepress": "^1.8.2"
   },
   "scripts": {
-    "dev": "vuepress dev blog",
-    "build": "vuepress build blog"
+    "dev": "node scripts/vuepress.js dev blog",
+    "build": "node scripts/vuepress.js build blog"
   }
 }
