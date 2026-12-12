@@ -21,19 +21,22 @@ module.exports = {
       },
 
       {
-        id: 'webs',
-        dirname: '_webs',
-        title: '前端',
-        path: '/webs/',
+        id: 'rust',
+        dirname: '_rust',
+        title: 'Rust 工程实践',
+        path: '/rust/',
         itemPermalink: '/:year/:month/:day/:slug',
       },
       {
-        id: 'servers',
-        dirname: '_servers',
-        title: '服务端',
-        path: '/servers/',
+        id: 'essays',
+        dirname: '_essays',
+        title: '阅读与随笔',
+        path: '/essays/',
         itemPermalink: '/:year/:month/:day/:slug',
       },
+      // Keep legacy index URLs and article permalinks available.
+      { id: 'webs', dirname: '_webs', path: '/webs/', title: '阅读与随笔' },
+      { id: 'servers', dirname: '_servers', path: '/servers/', title: '阅读与随笔' },
       {
         id: 'database',
         dirname: '_database',

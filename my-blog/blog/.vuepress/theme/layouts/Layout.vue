@@ -173,8 +173,8 @@
                 {{ t('点滴积累，皆有回响', 'THOUGHTS, NOTES & DISCOVERIES') }}
               </div>
               <h2>
-                {{ isTags ? t('按标签探索', 'Explore topics') : t('我的文章', 'The journal')
-                }}<sup>{{ articles.length }}</sup>
+                {{ isTags ? t('按标签探索', 'Explore topics') : activeCategory === 'all' ? t('我的文章', 'The journal') : categoryName(activeCategory)
+                }}<sup>{{ categoryCount(activeCategory) }}</sup>
               </h2>
             </div>
             <label class="search-box"
@@ -247,13 +247,10 @@
               </div>
               <div v-if="!filtered.length" class="empty-state">
                 <span>⌕</span>
-                <h3>{{ t('暂时没有找到相关笔记', 'No notes found') }}</h3>
+                <h3>{{ isRustEmpty ? t('Rust 工程实践', 'Rust Engineering') : t('暂时没有找到相关笔记', 'No notes found') }}</h3>
                 <p>
                   {{
-                    t(
-                      '试试其他关键词，或浏览全部文章。',
-                      'Try a different keyword or explore all articles.'
-                    )
+                    isRustEmpty ? t('从所有权与并发，到性能优化与项目实践。文章整理中。', 'Ownership, concurrency, performance, and real-world projects. Articles are being prepared.') : t('试试其他关键词，或浏览全部文章。', 'Try a different keyword or explore all articles.')
                   }}
                 </p>
                 <button class="text-link" @click="clearFilters">
@@ -333,8 +330,8 @@ import '../styles/index.css'
 const categories = [
   { id: 'all', path: '/', zh: '全部', en: 'All' },
   { id: 'mobile', path: '/mobile/', zh: '移动端', en: 'Mobile' },
-  { id: 'webs', path: '/webs/', zh: '前端', en: 'Web' },
-  { id: 'servers', path: '/servers/', zh: '服务端', en: 'Backend' },
+  { id: 'rust', path: '/rust/', zh: 'Rust 工程实践', en: 'Rust Engineering' },
+  { id: 'essays', path: '/essays/', zh: '阅读与随笔', en: 'Reading & Reflections' },
   { id: 'database', path: '/database/', zh: '数据库', en: 'Database' },
   { id: 'interview', path: '/interview/', zh: '面试与算法', en: 'Algorithms' },
 ]
@@ -365,6 +362,9 @@ export default {
     ],
   }),
   computed: {
+    isRustEmpty() {
+      return this.activeCategory === 'rust' && !this.categoryCount('rust') && !this.query
+    },
     isArticle() {
       return !!this.$page.isArticle
     },
@@ -375,6 +375,7 @@ export default {
       return !!this.$page.path && !this.isArticle
     },
     activeCategory() {
+      if (['/webs/', '/servers/'].includes(this.$route.path)) return 'essays'
       return (
         categories.find((c) => c.id !== 'all' && this.$route.path.startsWith(c.path)) ||
         categories[0]

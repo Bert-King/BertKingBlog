@@ -1,3 +1,7 @@
+---
+category: mobile
+---
+
 <!--
  * @Author: BertKing
  * @version: 

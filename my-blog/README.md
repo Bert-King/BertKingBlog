@@ -40,3 +40,9 @@ PLAYWRIGHT_MODULE=/path/to/playwright BROWSER_EXECUTABLE=/path/to/chrome node sc
 若项目环境已安装 Playwright 及其 Chromium，可直接运行 `node scripts/smoke.cjs`。检查涵盖五套配色、深浅模式、偏好持久化、系统外观变化、语言切换、搜索、分页、分类、文章刷新、标签、手机布局和 404。可通过 `BLOG_URL` 覆盖默认 `http://localhost:4173`。
 
 此改动未发布线上。部署前使用构建产物预览；原 `deploy.sh` 会强制推送 `gh-pages`，请按实际发布流程执行。当前站点按自定义域名根路径配置；如改为 GitHub Pages 的仓库子路径，需要同步配置 VuePress `base` 和外观脚本 URL。
+
+## 分类维护
+
+Rust 文章放入 `blog/_rust/`，网站显示为「Rust 工程实践 / Rust Engineering」。支持现有 Markdown 元信息格式，未添加文章时显示分类介绍，不生成占位文章。
+
+阅读与随笔使用 `blog/_essays/`；历史 `_posts/`、`_webs/`、`_servers/` 文章统一归入此分类。历史目录仅用于保留已发布文章链接，前端和服务端入口不再显示。新随笔请放入 `_essays/`。

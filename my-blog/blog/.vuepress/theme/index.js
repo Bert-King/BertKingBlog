@@ -14,7 +14,8 @@ module.exports = (config) => ({
   extendPageData(page) {
     if (!page.relativePath || !page.relativePath.endsWith('.md')) return
     page.isArticle = true
-    page.category = (page.relativePath.match(/^_(\w+)\//) || [null, 'posts'])[1]
+    const directory = (page.relativePath.match(/^_(\w+)\//) || [null, 'posts'])[1]
+    page.category = page.frontmatter.category || (['posts', 'webs', 'servers'].includes(directory) ? 'essays' : directory)
     page.displayTitle = page.frontmatter.title || path.basename(page.relativePath, '.md')
     const content = (page._strippedContent || '').replace(/<!--[\s\S]*?-->/g, '')
     page.summary =
