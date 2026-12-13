@@ -6,7 +6,12 @@
       <p>{{ t('每一次尝试，都是一点点成长。', 'Every little try is a step forward.') }}</p>
     </header>
     <div class="kids-layout">
-      <section class="alphabet-game" :aria-label="t('英文字母探险', 'Alphabet adventure')">
+      <section
+        ref="game"
+        class="alphabet-game"
+        :class="{ 'game-expanded': isExpanded }"
+        :aria-label="t('英文字母探险', 'Alphabet adventure')"
+      >
         <div class="game-heading">
           <span class="game-icon">Aa</span>
           <div>
@@ -15,6 +20,28 @@
           </div>
           <span class="game-badge">A–Z</span>
         </div>
+        <div class="game-view-controls">
+          <button :aria-pressed="soundEnabled.toString()" @click="toggleSound">
+            {{
+              soundEnabled
+                ? t('🔊 自动发音已开启', '🔊 Auto sound on')
+                : t('🔇 自动发音已关闭', '🔇 Auto sound off')
+            }}
+          </button>
+          <label
+            >{{ t('音色', 'Voice')
+            }}<select v-model="voiceStyle" @change="soundEnabled && speak()">
+              <option value="child">{{ t('美式童声 · Ana', 'American child · Ana') }}</option>
+              <option value="device">{{ t('设备美式英语', 'Device American English') }}</option>
+            </select></label
+          >
+          <button :aria-pressed="isExpanded.toString()" @click="toggleFullscreen">
+            {{
+              isExpanded ? t('退出全屏 ↙', 'Exit fullscreen ↙') : t('全屏放大 ↗', 'Fullscreen ↗')
+            }}
+          </button>
+        </div>
+        <p v-if="audioNotice" class="audio-notice" role="status">{{ audioNotice }}</p>
         <template v-if="phase === 'ready'"
           ><div class="game-welcome">
             <span class="welcome-letter">A<span>B</span><i>C</i></span>
@@ -103,7 +130,24 @@
               feedback || t('按下对应字母，试试看！', 'Press the matching letter. You can do it!')
             }}
           </p>
-          <div class="letter-keyboard" :aria-label="t('字母键盘', 'Letter keyboard')">
+          <button
+            class="keyboard-toggle"
+            :aria-expanded="showKeyboard.toString()"
+            aria-controls="kids-letter-keyboard"
+            @click="showKeyboard = !showKeyboard"
+          >
+            {{
+              showKeyboard
+                ? t('隐藏屏幕键盘 ⌃', 'Hide keyboard ⌃')
+                : t('显示屏幕键盘 ⌄', 'Show keyboard ⌄')
+            }}
+          </button>
+          <div
+            v-if="showKeyboard"
+            id="kids-letter-keyboard"
+            class="letter-keyboard"
+            :aria-label="t('字母键盘', 'Letter keyboard')"
+          >
             <button
               v-for="letter in alphabet"
               :key="letter"
@@ -252,6 +296,12 @@ const MODES = [
 export default {
   inject: { blogPreferences: { default: null } },
   data: () => ({
+    showKeyboard: false,
+    soundEnabled: true,
+    voiceStyle: 'child',
+    audioNotice: '',
+    isExpanded: false,
+    fullscreenFallback: false,
     alphabet: LETTERS,
     modes: MODES,
     phase: 'ready',
@@ -336,7 +386,18 @@ export default {
     } catch (_) {
       this.storageAvailable = false
     }
+    this.letterAudio = new Audio()
+    this.letterAudio.preload = 'auto'
+    this.fullscreenHandler = () => {
+      this.isExpanded = document.fullscreenElement === this.$refs.game || this.fullscreenFallback
+    }
+    document.addEventListener('fullscreenchange', this.fullscreenHandler)
     this.keyHandler = (e) => {
+      if (e.key === 'Escape' && this.fullscreenFallback) {
+        this.isExpanded = false
+        this.fullscreenFallback = false
+        return
+      }
       if (
         this.phase !== 'playing' ||
         this.locked ||
@@ -358,6 +419,8 @@ export default {
   },
   beforeDestroy() {
     this.cleanup()
+    document.removeEventListener('fullscreenchange', this.fullscreenHandler)
+    if (document.fullscreenElement === this.$refs.game) document.exitFullscreen().catch(() => {})
     window.removeEventListener('keydown', this.keyHandler)
   },
   methods: {
@@ -365,6 +428,7 @@ export default {
       return this.blogPreferences && this.blogPreferences.lang === 'en' ? en : zh
     },
     cleanup() {
+      this.stopAudio()
       clearInterval(this.clock)
       clearTimeout(this.nextTimer)
       if (typeof window !== 'undefined' && window.speechSynthesis) window.speechSynthesis.cancel()
@@ -393,6 +457,8 @@ export default {
       this.feedback = ''
       this.feedbackKind = ''
       this.phase = 'playing'
+      this.showKeyboard = false
+      if (this.soundEnabled) this.speak()
       this.started = Date.now()
       this.letterStarted = Date.now()
       this.clock = setInterval(() => {
@@ -434,6 +500,7 @@ export default {
         this.feedback = ''
         this.feedbackKind = ''
         this.letterStarted = Date.now()
+        if (this.soundEnabled) this.speak()
       }, 600)
     },
     finish() {
@@ -480,13 +547,90 @@ export default {
       this.phase = 'ready'
       this.locked = false
     },
-    speak() {
-      if (!window.speechSynthesis) return
-      window.speechSynthesis.cancel()
-      const utterance = new SpeechSynthesisUtterance(this.target.toUpperCase())
+    stopAudio() {
+      this.audioRequest = (this.audioRequest || 0) + 1
+      if (this.letterAudio) {
+        this.letterAudio.pause()
+        this.letterAudio.currentTime = 0
+      }
+      if (typeof window !== 'undefined' && window.speechSynthesis) window.speechSynthesis.cancel()
+    },
+    toggleSound() {
+      this.soundEnabled = !this.soundEnabled
+      this.stopAudio()
+      this.audioNotice = ''
+      if (this.soundEnabled && this.phase === 'playing') this.speak()
+    },
+    async toggleFullscreen() {
+      if (this.isExpanded) {
+        this.fullscreenFallback = false
+        this.isExpanded = false
+        if (document.fullscreenElement === this.$refs.game)
+          await document.exitFullscreen().catch(() => {})
+        return
+      }
+      this.isExpanded = true
+      if (this.$refs.game.requestFullscreen) {
+        try {
+          await this.$refs.game.requestFullscreen()
+          return
+        } catch (_) {}
+      }
+      this.fullscreenFallback = true
+    },
+    deviceSpeak(letter) {
+      if (!window.speechSynthesis) {
+        this.audioNotice = this.t(
+          '当前设备无法播放语音，请尝试美式童声。',
+          'Speech is unavailable. Try the American child voice.'
+        )
+        return
+      }
+      const voices = window.speechSynthesis.getVoices().filter((v) => /^en[-_]US$/i.test(v.lang))
+      voices.sort((a, b) => {
+        const score = (v) =>
+          (/natural|premium|enhanced|neural/i.test(v.name) ? 100 : 0) +
+          (/ana|ava|samantha|jenny|aria|google us english/i.test(v.name) ? 50 : 0)
+        return score(b) - score(a)
+      })
+      if (!voices.length) {
+        this.audioNotice = this.t(
+          '设备未提供美式英语音色，请选择美式童声。',
+          'No American English device voice is available. Choose the American child voice.'
+        )
+        return
+      }
+      const utterance = new SpeechSynthesisUtterance(letter)
+      utterance.voice = voices[0]
       utterance.lang = 'en-US'
-      utterance.rate = 0.7
+      utterance.rate = 0.85
+      utterance.pitch = 1.05
       window.speechSynthesis.speak(utterance)
+    },
+    speak() {
+      if (this.phase !== 'playing' || !this.target) return
+      this.stopAudio()
+      this.audioNotice = ''
+      const letter = this.target.toUpperCase()
+      if (this.voiceStyle === 'device') {
+        this.deviceSpeak(letter)
+        return
+      }
+      const request = this.audioRequest
+      this.letterAudio.src = this.$withBase('/audio/alphabet-ana/' + letter + '.mp3')
+      this.letterAudio.play().catch((err) => {
+        if (request !== this.audioRequest || err.name === 'AbortError') return
+        this.audioNotice =
+          err.name === 'NotAllowedError'
+            ? this.t(
+                '请点击字母旁的喇叭，启用声音。',
+                'Tap the speaker beside the letter to enable sound.'
+              )
+            : this.t(
+                '童声音频暂时无法播放，可切换设备美式英语。',
+                'Child audio is unavailable. Try the device American English voice.'
+              )
+      })
     },
   },
 }

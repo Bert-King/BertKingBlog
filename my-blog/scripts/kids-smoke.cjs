@@ -39,6 +39,7 @@ const assert = require('node:assert/strict')
     assert.ok((await page.locator('.rank-list').innerText()).includes('Star'))
     await page.getByRole('button', { name: /小写字母/ }).click()
     await page.getByRole('button', { name: '开始探险' }).click()
+    await page.getByRole('button', { name: '显示屏幕键盘' }).click()
     let first = await page.locator('.target-letter').innerText()
     assert.match(first, /^[a-z]$/)
     const wrong = first === 'a' ? 'B' : 'A'
