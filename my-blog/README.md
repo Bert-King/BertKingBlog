@@ -76,3 +76,16 @@ Rust 文章放入 `blog/_rust/`，网站显示为「Rust 工程实践 / Rust Eng
 音频生成脚本：`scripts/generate-alphabet-audio.py`（需要 edge-tts==7.3.1 和 ffmpeg；可设置 `ALPHABET_AUDIO_PROXY`、`ALPHABET_FFMPEG`）。产物位于 `blog/.vuepress/public/audio/alphabet-ana-v2/`，日常构建无须重新生成。音色信息见 [Microsoft 语音支持](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support)。专注模式交互测试：`node scripts/kids-focus-smoke.cjs`。
 
 字母读音通过明确语境 `The letter A.` 等合成，再按服务的 WordBoundary 时间点截取字母，避免将 Ay / En / Ef 等拼写当作单词朗读。音频采用 v2 路径，更新后不会复用旧版缓存。`manifest.json` 记录各字母的生成语境与分词边界。
+
+### 趣味字母游戏
+
+儿童乐园首页提供独立游戏入口，保留原有字母练习：
+
+- `/kids/moles/` 字母打地鼠：45 秒一局，6 个洞位、最多 3 只同时出现的地鼠，同屏字母不重复。轻松模式停留 5 秒，挑战模式停留 3 秒。键盘或点选击中目标；过期地鼠计为漏击并中断连击。
+- `/kids/frog/` 青蛙过河：按下一片发光荷叶的字母或点击它完成跳跃。每段 4 片荷叶，5 段共 20 跳；动画期间锁定输入，没有倒计时。
+
+正确 +100，连击每次额外 +10、最高 +100。按错不扣分，但连击重置。准确率 = 正确 /（正确 + 按错 + 漏击）。打地鼠评级：S 准确率≥95% 且击中≥25；A ≥85% 且击中≥15；B ≥70%；其余 C。青蛙评级：S ≥95% 且最高连击≥15；A ≥85% 且连击≥10；B ≥70%；其余 C。
+
+支持暂停、页面隐藏自动暂停、全屏、手机触控、英文界面和美式童声音频。暂停时不推进游戏时间或地鼠寿命。完成一局才保存记录，退出或跳转不会计榜。各游戏及地鼠难度独立排行；只保存在本浏览器，按得分、准确率、用时排序，每类保存 50 条并展示前 10 名。
+
+运行 `scripts/arcade-smoke.cjs`（使用前述 Playwright 环境变量）验证游戏入口、整局计分、漏击、暂停、跳跃动画锁、排行持久化、自动暂停、全屏及手机布局。

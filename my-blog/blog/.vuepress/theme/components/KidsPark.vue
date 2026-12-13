@@ -5,7 +5,33 @@
       <h1>{{ t('儿童乐园', 'Kids’ Park') }}<span>🌈</span></h1>
       <p>{{ t('每一次尝试，都是一点点成长。', 'Every little try is a step forward.') }}</p>
     </header>
-    <div class="kids-layout">
+    <nav class="kids-game-cards" :aria-label="t('选择字母游戏', 'Choose a letter game')">
+      <a href="#alphabet-practice"
+        ><span>🔤</span>
+        <div>
+          <strong>{{ t('字母小探险', 'Alphabet adventure') }}</strong>
+          <p>{{ t('大字母 · 慢慢学 · 26 字母闯关', 'Big letters · Learn at your pace') }}</p>
+        </div>
+        <b>↘</b></a
+      >
+      <router-link to="/kids/moles/"
+        ><span>🐹</span>
+        <div>
+          <strong>{{ t('字母打地鼠', 'Mole Meadow') }}</strong>
+          <p>{{ t('找字母 · 敲按键 · 草地大挑战', 'Spot letters · Tap keys · Play!') }}</p>
+        </div>
+        <b>↗</b></router-link
+      >
+      <router-link to="/kids/frog/"
+        ><span>🐸</span>
+        <div>
+          <strong>{{ t('青蛙过河', 'Frog River') }}</strong>
+          <p>{{ t('认荷叶 · 跳一跳 · 一起到对岸', 'Find lily pads · Hop across the river') }}</p>
+        </div>
+        <b>↗</b></router-link
+      >
+    </nav>
+    <div id="alphabet-practice" class="kids-layout">
       <section
         ref="game"
         class="alphabet-game"

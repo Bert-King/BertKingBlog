@@ -91,7 +91,12 @@
       </div>
     </header>
     <main id="main" tabindex="-1">
-      <KidsPark v-if="isKids" />
+      <TypingArcade
+        v-if="isArcade"
+        :key="$route.path"
+        :game="$route.path.includes('moles') ? 'moles' : 'frog'"
+      />
+      <KidsPark v-else-if="isKids" />
       <section v-else-if="isPlayground" class="playground-page">
         <div class="eyebrow">RUST ENGINEERING / PLAYGROUND</div>
         <h1>{{ t('想法，即刻运行。', 'An idea. A working program.') }}</h1>
@@ -415,8 +420,11 @@ export default {
     ],
   }),
   computed: {
+    isArcade() {
+      return ['/kids/moles/', '/kids/frog/'].includes(this.$route.path)
+    },
     isKids() {
-      return this.$route.path === '/kids/'
+      return this.$route.path.startsWith('/kids/')
     },
     isPlayground() {
       return this.$route.path === '/playground/'
