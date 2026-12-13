@@ -78,7 +78,18 @@
       </button>
       <span>{{ t('拖动编辑区右下角可调整大小', 'Drag the bottom-right corner to resize') }}</span>
     </div>
+    <div
+      v-if="!editorFailed"
+      ref="editor"
+      class="rust-source rust-editor-host"
+      :style="{ '--runner-font-size': fontSize + 'px', height: editorHeight + 'px' }"
+    >
+      <div v-if="!editor" class="runner-loading">
+        {{ t('正在加载编辑器…', 'Loading editor…') }}
+      </div>
+    </div>
     <textarea
+      v-else
       ref="editor"
       class="rust-source"
       v-model="code"
@@ -140,6 +151,8 @@ export default {
   data() {
     return {
       code: this.initialCode,
+      editor: null,
+      editorFailed: false,
       fontSize: 16,
       editorHeight: 480,
       channel: 'stable',
@@ -229,8 +242,11 @@ export default {
       })
       this.resizeObserver.observe(this.$refs.editor)
     }
+    this.initEditor()
   },
   beforeDestroy() {
+    this._destroyed = true
+    if (this.editor) this.editor.destroy()
     if (this.resizeObserver) this.resizeObserver.disconnect()
     if (this.controller) this.controller.abort()
     clearTimeout(this.copyTimer)
@@ -270,6 +286,7 @@ export default {
         this.wrap = p.wrap === true
         this.saved = true
       } catch (_) {}
+      if (this.editor) this.editor.setCode(this.code)
     },
     save() {
       if (typeof localStorage === 'undefined') return
@@ -295,6 +312,7 @@ export default {
     reset() {
       this.cancel()
       this.code = this.initialCode
+      if (this.editor) this.editor.setCode(this.code)
       this.status = ''
       this.stdout = ''
       this.stderr = ''
@@ -310,8 +328,34 @@ export default {
           this.copied = false
         }, 1600)
       } catch (_) {
-        this.$refs.editor.focus()
-        this.$refs.editor.select()
+        if (this.editor) this.editor.focus()
+        else {
+          this.$refs.editor.focus()
+          this.$refs.editor.select()
+        }
+      }
+    },
+    async initEditor() {
+      try {
+        const mod = await import(/* webpackChunkName: 'rust-editor' */ './rust-editor.js')
+        if (this._destroyed || this.editorFailed) return
+        this.$refs.editor.innerHTML = ''
+        this.editor = await mod.createRustEditor({
+          container: this.$refs.editor,
+          initialCode: this.code,
+          ariaLabel: this.t('Rust 源代码', 'Rust source code'),
+          onDocChange: (code) => {
+            this.code = code
+          },
+          onRun: () => this.run(),
+        })
+      } catch (err) {
+        console.warn('Rust editor failed to load, falling back to plain textarea.', err)
+        this.editorFailed = true
+        if (this.resizeObserver) {
+          this.resizeObserver.disconnect()
+          this.resizeObserver.observe(this.$refs.editor)
+        }
       }
     },
     onKeydown(e) {
