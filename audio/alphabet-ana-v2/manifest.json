@@ -1,0 +1,267 @@
+{
+  "voice": "en-US-AnaNeural",
+  "locale": "en-US",
+  "method": "Letter names extracted from explicit alphabet context using service word boundaries",
+  "letters": [
+    {
+      "letter": "A",
+      "context": "The letter A.",
+      "boundary": {
+        "type": "WordBoundary",
+        "offset": 7837080,
+        "duration": 3125000,
+        "text": "A"
+      }
+    },
+    {
+      "letter": "B",
+      "context": "The letter B.",
+      "boundary": {
+        "type": "WordBoundary",
+        "offset": 7293330,
+        "duration": 3532500,
+        "text": "B"
+      }
+    },
+    {
+      "letter": "C",
+      "context": "The letter C.",
+      "boundary": {
+        "type": "WordBoundary",
+        "offset": 7157500,
+        "duration": 4347910,
+        "text": "C"
+      }
+    },
+    {
+      "letter": "D",
+      "context": "The letter D.",
+      "boundary": {
+        "type": "WordBoundary",
+        "offset": 7429160,
+        "duration": 3940410,
+        "text": "D"
+      }
+    },
+    {
+      "letter": "E",
+      "context": "The letter E.",
+      "boundary": {
+        "type": "WordBoundary",
+        "offset": 7565410,
+        "duration": 2989160,
+        "text": "E"
+      }
+    },
+    {
+      "letter": "F",
+      "context": "The letter F.",
+      "boundary": {
+        "type": "WordBoundary",
+        "offset": 7837080,
+        "duration": 4212080,
+        "text": "F"
+      }
+    },
+    {
+      "letter": "G",
+      "context": "The letter G.",
+      "boundary": {
+        "type": "WordBoundary",
+        "offset": 7429160,
+        "duration": 4347910,
+        "text": "G"
+      }
+    },
+    {
+      "letter": "H",
+      "context": "The letter H.",
+      "boundary": {
+        "type": "WordBoundary",
+        "offset": 7701250,
+        "duration": 4891250,
+        "text": "H"
+      }
+    },
+    {
+      "letter": "I",
+      "context": "The letter I.",
+      "boundary": {
+        "type": "WordBoundary",
+        "offset": 7701250,
+        "duration": 3396660,
+        "text": "I"
+      }
+    },
+    {
+      "letter": "J",
+      "context": "The letter J.",
+      "boundary": {
+        "type": "WordBoundary",
+        "offset": 7429160,
+        "duration": 4483750,
+        "text": "J"
+      }
+    },
+    {
+      "letter": "K",
+      "context": "The letter K.",
+      "boundary": {
+        "type": "WordBoundary",
+        "offset": 7021660,
+        "duration": 4076250,
+        "text": "K"
+      }
+    },
+    {
+      "letter": "L",
+      "context": "The letter L.",
+      "boundary": {
+        "type": "WordBoundary",
+        "offset": 7565410,
+        "duration": 3668330,
+        "text": "L"
+      }
+    },
+    {
+      "letter": "M",
+      "context": "The letter M.",
+      "boundary": {
+        "type": "WordBoundary",
+        "offset": 7837080,
+        "duration": 3940410,
+        "text": "M"
+      }
+    },
+    {
+      "letter": "N",
+      "context": "The letter N.",
+      "boundary": {
+        "type": "WordBoundary",
+        "offset": 7565410,
+        "duration": 3804160,
+        "text": "N"
+      }
+    },
+    {
+      "letter": "O",
+      "context": "The letter O.",
+      "boundary": {
+        "type": "WordBoundary",
+        "offset": 8108750,
+        "duration": 3125000,
+        "text": "O"
+      }
+    },
+    {
+      "letter": "P",
+      "context": "The letter P.",
+      "boundary": {
+        "type": "WordBoundary",
+        "offset": 7293330,
+        "duration": 3940410,
+        "text": "P"
+      }
+    },
+    {
+      "letter": "Q",
+      "context": "The letter Q.",
+      "boundary": {
+        "type": "WordBoundary",
+        "offset": 7429160,
+        "duration": 4483750,
+        "text": "Q"
+      }
+    },
+    {
+      "letter": "R",
+      "context": "The letter R.",
+      "boundary": {
+        "type": "WordBoundary",
+        "offset": 7565410,
+        "duration": 4076250,
+        "text": "R"
+      }
+    },
+    {
+      "letter": "S",
+      "context": "The letter S.",
+      "boundary": {
+        "type": "WordBoundary",
+        "offset": 7565410,
+        "duration": 4347910,
+        "text": "S"
+      }
+    },
+    {
+      "letter": "T",
+      "context": "The letter T.",
+      "boundary": {
+        "type": "WordBoundary",
+        "offset": 7429160,
+        "duration": 4076250,
+        "text": "T"
+      }
+    },
+    {
+      "letter": "U",
+      "context": "The letter U.",
+      "boundary": {
+        "type": "WordBoundary",
+        "offset": 7157500,
+        "duration": 3260830,
+        "text": "U"
+      }
+    },
+    {
+      "letter": "V",
+      "context": "The letter V.",
+      "boundary": {
+        "type": "WordBoundary",
+        "offset": 7293330,
+        "duration": 3804160,
+        "text": "V"
+      }
+    },
+    {
+      "letter": "W",
+      "context": "The letter W.",
+      "boundary": {
+        "type": "WordBoundary",
+        "offset": 7565410,
+        "duration": 6521660,
+        "text": "W"
+      }
+    },
+    {
+      "letter": "X",
+      "context": "The letter X.",
+      "boundary": {
+        "type": "WordBoundary",
+        "offset": 7701250,
+        "duration": 5027080,
+        "text": "X"
+      }
+    },
+    {
+      "letter": "Y",
+      "context": "The letter Y.",
+      "boundary": {
+        "type": "WordBoundary",
+        "offset": 7429160,
+        "duration": 3804160,
+        "text": "Y"
+      }
+    },
+    {
+      "letter": "Z",
+      "context": "The letter Z.",
+      "boundary": {
+        "type": "WordBoundary",
+        "offset": 7293330,
+        "duration": 4212080,
+        "text": "Z"
+      }
+    }
+  ]
+}
