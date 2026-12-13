@@ -617,7 +617,7 @@ export default {
         return
       }
       const request = this.audioRequest
-      this.letterAudio.src = this.$withBase('/audio/alphabet-ana/' + letter + '.mp3')
+      this.letterAudio.src = this.$withBase('/audio/alphabet-ana-v2/' + letter + '.mp3')
       this.letterAudio.play().catch((err) => {
         if (request !== this.audioRequest || err.name === 'AbortError') return
         this.audioNotice =

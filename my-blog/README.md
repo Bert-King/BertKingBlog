@@ -73,4 +73,6 @@ Rust 文章放入 `blog/_rust/`，网站显示为「Rust 工程实践 / Rust Eng
 
 默认自动播放美式儿童女声 Ana（`en-US-AnaNeural`）的预生成字母音频，A–Z 全部随网站部署，不依赖访客设备的系统音色。Z 使用美式 Zee 发音。可关闭自动发音、手动重播，或选择设备提供的美式英语音色。浏览器阻止播放时会提示点击喇叭启用。设备音色缺失时会明确提示，不会改用其他口音。
 
-音频生成脚本：`scripts/generate-alphabet-audio.py`（需要 edge-tts==7.3.1；可设置 `ALPHABET_AUDIO_PROXY`）。产物位于 `blog/.vuepress/public/audio/alphabet-ana/`，日常构建无须重新生成。音色信息见 [Microsoft 语音支持](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support)。专注模式交互测试：`node scripts/kids-focus-smoke.cjs`。
+音频生成脚本：`scripts/generate-alphabet-audio.py`（需要 edge-tts==7.3.1 和 ffmpeg；可设置 `ALPHABET_AUDIO_PROXY`、`ALPHABET_FFMPEG`）。产物位于 `blog/.vuepress/public/audio/alphabet-ana-v2/`，日常构建无须重新生成。音色信息见 [Microsoft 语音支持](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support)。专注模式交互测试：`node scripts/kids-focus-smoke.cjs`。
+
+字母读音通过明确语境 `The letter A.` 等合成，再按服务的 WordBoundary 时间点截取字母，避免将 Ay / En / Ef 等拼写当作单词朗读。音频采用 v2 路径，更新后不会复用旧版缓存。`manifest.json` 记录各字母的生成语境与分词边界。
