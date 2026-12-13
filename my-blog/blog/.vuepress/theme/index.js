@@ -1,6 +1,25 @@
 const path = require('path')
 const removeMarkdown = require('remove-markdown')
+const crypto = require('crypto')
 module.exports = (config) => ({
+  additionalPages: [
+    { path: '/playground/', frontmatter: { title: 'Rust 在线编辑器', layout: 'Layout' } },
+  ],
+  extendMarkdown(md) {
+    const fence = md.renderer.rules.fence
+    md.renderer.rules.fence = (tokens, index, options, env, self) => {
+      const token = tokens[index]
+      const language = token.info.trim().split(/[\s,]/)[0].toLowerCase()
+      if (!['rust', 'rs'].includes(language)) return fence(tokens, index, options, env, self)
+      const code = md.utils.escapeHtml(JSON.stringify(token.content))
+      const key = crypto
+        .createHash('sha256')
+        .update((env.relativePath || '') + ':' + index + ':' + token.content)
+        .digest('hex')
+        .slice(0, 20)
+      return `<RustRunner :initial-code="${code}" storage-key="block-${key}"></RustRunner>\n`
+    }
+  },
   plugins: [
     [
       '@vuepress/blog',
@@ -15,7 +34,9 @@ module.exports = (config) => ({
     if (!page.relativePath || !page.relativePath.endsWith('.md')) return
     page.isArticle = true
     const directory = (page.relativePath.match(/^_(\w+)\//) || [null, 'posts'])[1]
-    page.category = page.frontmatter.category || (['posts', 'webs', 'servers'].includes(directory) ? 'essays' : directory)
+    page.category =
+      page.frontmatter.category ||
+      (['posts', 'webs', 'servers'].includes(directory) ? 'essays' : directory)
     page.displayTitle = page.frontmatter.title || path.basename(page.relativePath, '.md')
     const content = (page._strippedContent || '').replace(/<!--[\s\S]*?-->/g, '')
     page.summary =

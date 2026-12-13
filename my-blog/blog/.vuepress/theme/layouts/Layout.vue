@@ -11,6 +11,9 @@
           t('文章', 'Journal')
         }}</router-link>
         <router-link to="/tag/" :class="{ active: isTags }">{{ t('标签', 'Topics') }}</router-link>
+        <router-link to="/playground/" :class="{ active: isPlayground }">{{
+          t('Rust 编辑器', 'Rust Editor')
+        }}</router-link>
         <a href="https://github.com/Bert-King" target="_blank" rel="noopener noreferrer"
           >GitHub ↗</a
         >
@@ -85,7 +88,28 @@
       </div>
     </header>
     <main id="main" tabindex="-1">
-      <template v-if="isArticle">
+      <section v-if="isPlayground" class="playground-page">
+        <div class="eyebrow">RUST ENGINEERING / PLAYGROUND</div>
+        <h1>{{ t('想法，即刻运行。', 'An idea. A working program.') }}</h1>
+        <p class="playground-intro">
+          {{
+            t(
+              '随时编写、修改和运行 Rust 代码。草稿保存在此浏览器，刷新后继续。',
+              'Write, edit, and run Rust whenever inspiration strikes. Drafts stay in this browser.'
+            )
+          }}
+        </p>
+        <RustRunner storage-key="standalone" />
+        <p class="playground-intro">
+          {{
+            t(
+              '支持单文件程序与测试。项目、多文件代码或自定义 Cargo 依赖请使用本地开发环境。',
+              'Single-file programs and tests are supported. Use your local environment for multi-file projects or custom Cargo dependencies.'
+            )
+          }}
+        </p>
+      </section>
+      <template v-else-if="isArticle">
         <div class="article-topline">
           <router-link to="/">← {{ t('所有文章', 'All articles') }}</router-link
           ><span>{{ categoryName($page.category) }}</span>
@@ -173,7 +197,12 @@
                 {{ t('点滴积累，皆有回响', 'THOUGHTS, NOTES & DISCOVERIES') }}
               </div>
               <h2>
-                {{ isTags ? t('按标签探索', 'Explore topics') : activeCategory === 'all' ? t('我的文章', 'The journal') : categoryName(activeCategory)
+                {{
+                  isTags
+                    ? t('按标签探索', 'Explore topics')
+                    : activeCategory === 'all'
+                    ? t('我的文章', 'The journal')
+                    : categoryName(activeCategory)
                 }}<sup>{{ categoryCount(activeCategory) }}</sup>
               </h2>
             </div>
@@ -247,13 +276,28 @@
               </div>
               <div v-if="!filtered.length" class="empty-state">
                 <span>⌕</span>
-                <h3>{{ isRustEmpty ? t('Rust 工程实践', 'Rust Engineering') : t('暂时没有找到相关笔记', 'No notes found') }}</h3>
+                <h3>
+                  {{
+                    isRustEmpty
+                      ? t('Rust 工程实践', 'Rust Engineering')
+                      : t('暂时没有找到相关笔记', 'No notes found')
+                  }}
+                </h3>
                 <p>
                   {{
-                    isRustEmpty ? t('从所有权与并发，到性能优化与项目实践。文章整理中。', 'Ownership, concurrency, performance, and real-world projects. Articles are being prepared.') : t('试试其他关键词，或浏览全部文章。', 'Try a different keyword or explore all articles.')
+                    isRustEmpty
+                      ? t(
+                          '从所有权与并发，到性能优化与项目实践。文章整理中。',
+                          'Ownership, concurrency, performance, and real-world projects. Articles are being prepared.'
+                        )
+                      : t(
+                          '试试其他关键词，或浏览全部文章。',
+                          'Try a different keyword or explore all articles.'
+                        )
                   }}
                 </p>
-                <button class="text-link" @click="clearFilters">
+                <router-link v-if="isRustEmpty" class="text-link" to="/playground/">{{ t('打开 Rust 编辑器 ↗', 'Open Rust Editor ↗') }}</router-link>
+                <button v-else class="text-link" @click="clearFilters">
                   {{ t('重置筛选', 'Reset filters') }}
                 </button>
               </div>
@@ -336,6 +380,9 @@ const categories = [
   { id: 'interview', path: '/interview/', zh: '面试与算法', en: 'Algorithms' },
 ]
 export default {
+  provide() {
+    return { blogPreferences: this }
+  },
   data: () => ({
     lang: 'zh',
     theme: 'paper',
@@ -362,6 +409,9 @@ export default {
     ],
   }),
   computed: {
+    isPlayground() {
+      return this.$route.path === '/playground/'
+    },
     isRustEmpty() {
       return this.activeCategory === 'rust' && !this.categoryCount('rust') && !this.query
     },

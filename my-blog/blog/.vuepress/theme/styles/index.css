@@ -1227,3 +1227,209 @@ input:focus-visible {
     animation: none !important;
   }
 }
+
+/* Interactive Rust code, shared between articles and the standalone editor. */
+.playground-page {
+  padding: 55px 0 10px;
+  max-width: 1000px;
+  margin: auto;
+}
+.playground-page h1 {
+  font-family: Georgia, 'Songti SC', serif;
+  font-size: 40px;
+  font-weight: 500;
+  line-height: 1.4;
+  margin: 16px 0;
+}
+.playground-intro {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 15px 0 26px;
+}
+.rust-runner {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin: 25px 0;
+  overflow: hidden;
+  line-height: 1.6;
+  word-break: normal;
+}
+.runner-header {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 13px 17px;
+  border-bottom: 1px solid var(--line);
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+.runner-header strong {
+  font: 600 14px ui-monospace, monospace;
+  color: var(--ink);
+}
+.runner-header strong span {
+  color: var(--accent);
+}
+.runner-saved {
+  margin-left: auto;
+  letter-spacing: 0;
+}
+.runner-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.runner-options label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.runner-options select {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font: inherit;
+  padding: 4px;
+}
+.runner-wrap {
+  margin-left: auto;
+}
+.rust-source {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--code);
+  color: #e8eae7;
+  font: 13px/1.8 ui-monospace, SFMono-Regular, Consolas, monospace;
+  padding: 20px;
+  resize: vertical;
+  min-height: 170px;
+  max-height: 80vh;
+  tab-size: 4;
+  white-space: pre;
+  overflow: auto;
+  outline-offset: -3px;
+}
+.runner-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 13px 16px;
+  font-size: 11px;
+}
+.runner-actions button {
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 6px 10px;
+  min-height: 32px;
+}
+.runner-actions .runner-run {
+  background: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+  font-weight: 600;
+  min-width: 80px;
+}
+.runner-actions a,
+.article-content .runner-actions a {
+  color: var(--accent);
+  text-decoration: none;
+  margin-left: auto;
+  font-size: 11px;
+}
+.runner-hint {
+  font-size: 10px;
+  color: var(--muted);
+  padding: 0 16px 14px;
+  margin: 0;
+  line-height: 1.8;
+}
+.runner-result {
+  border-top: 1px solid var(--line);
+  padding: 16px;
+}
+.runner-status {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.runner-error {
+  color: var(--ink);
+  font-size: 12px;
+}
+.runner-result h4,
+.article-content .runner-result h4 {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--muted);
+  margin: 15px 0 6px;
+}
+.runner-result pre,
+.article-content .runner-result pre {
+  font: 12px/1.7 ui-monospace, SFMono-Regular, Consolas, monospace;
+  background: var(--code);
+  color: #e8eae7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 440px;
+  overflow: auto;
+  margin: 0;
+  padding: 14px;
+  border-radius: 5px;
+}
+.rust-source:focus-visible {
+  outline: 2px solid var(--accent);
+}
+@media (max-width: 760px) {
+  .site-header .main-nav {
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+  .playground-page {
+    padding-top: 32px;
+  }
+  .playground-page h1 {
+    font-size: 29px;
+  }
+  .runner-options {
+    gap: 10px;
+  }
+  .runner-wrap {
+    margin-left: 0;
+  }
+  .runner-header {
+    gap: 10px;
+    padding: 12px;
+    font-size: 9px;
+  }
+  .runner-saved {
+    font-size: 9px;
+  }
+  .rust-source {
+    font-size: 12px;
+    padding: 14px;
+  }
+  .runner-actions {
+    gap: 8px;
+    padding: 12px;
+  }
+  .runner-actions a,
+  .article-content .runner-actions a {
+    margin-left: 0;
+    width: 100%;
+  }
+  .runner-result {
+    padding: 12px;
+  }
+}
