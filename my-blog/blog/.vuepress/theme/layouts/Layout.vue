@@ -10,6 +10,9 @@
         <router-link to="/" :class="{ active: !isArticle && $route.path === '/' }">{{
           t('文章', 'Journal')
         }}</router-link>
+        <router-link :to="{ path: '/tag/', query: { topic: '英语' } }">{{
+          t('英语', 'English Learning')
+        }}</router-link>
         <router-link to="/tag/" :class="{ active: isTags }">{{ t('标签', 'Topics') }}</router-link>
         <router-link to="/kids/" :class="{ active: isKids }">{{
           t('儿童乐园', 'Kids’ Park')

@@ -43,6 +43,41 @@
         }}</label
       >
     </div>
+    <div class="runner-display-options">
+      <label
+        >{{ t('字号', 'Font size') }}
+        <input
+          type="range"
+          min="12"
+          max="26"
+          step="1"
+          v-model.number="fontSize"
+          :aria-label="t('编辑字体大小', 'Editor font size')"
+        />
+        <output>{{ fontSize }}px</output></label
+      >
+      <label
+        >{{ t('高度', 'Height') }}
+        <input
+          type="range"
+          min="280"
+          max="1000"
+          step="20"
+          v-model.number="editorHeight"
+          :aria-label="t('编辑区高度', 'Editor height')"
+        />
+        <output>{{ editorHeight }}px</output></label
+      >
+      <button
+        @click="
+          fontSize = 16
+          editorHeight = 480
+        "
+      >
+        {{ t('重置视图', 'Reset view') }}
+      </button>
+      <span>{{ t('拖动编辑区右下角可调整大小', 'Drag the bottom-right corner to resize') }}</span>
+    </div>
     <textarea
       ref="editor"
       class="rust-source"
@@ -52,7 +87,7 @@
       autocapitalize="off"
       autocomplete="off"
       autocorrect="off"
-      :rows="rows"
+      :style="{ fontSize: fontSize + 'px', height: editorHeight + 'px' }"
       @keydown="onKeydown"
     ></textarea>
     <div class="runner-actions">
@@ -105,6 +140,8 @@ export default {
   data() {
     return {
       code: this.initialCode,
+      fontSize: 16,
+      editorHeight: 480,
       channel: 'stable',
       edition: '2021',
       mode: 'debug',
@@ -122,9 +159,6 @@ export default {
   computed: {
     lang() {
       return this.blogPreferences ? this.blogPreferences.lang : 'zh'
-    },
-    rows() {
-      return Math.min(26, Math.max(7, this.code.split('\n').length + 1))
     },
     effectiveCode() {
       return this.wrap ? 'fn main() {\n' + this.code + '\n}\n' : this.code
@@ -156,6 +190,12 @@ export default {
     },
   },
   watch: {
+    fontSize() {
+      this.save()
+    },
+    editorHeight() {
+      this.save()
+    },
     code() {
       this.save()
     },
@@ -181,8 +221,17 @@ export default {
   },
   mounted() {
     this.load()
+    if (window.ResizeObserver) {
+      this.resizeObserver = new ResizeObserver(() => {
+        const height = Math.round(this.$refs.editor.getBoundingClientRect().height)
+        if (height >= 280 && Math.abs(height - this.editorHeight) > 1)
+          this.editorHeight = Math.min(2000, height)
+      })
+      this.resizeObserver.observe(this.$refs.editor)
+    }
   },
   beforeDestroy() {
+    if (this.resizeObserver) this.resizeObserver.disconnect()
     if (this.controller) this.controller.abort()
     clearTimeout(this.copyTimer)
   },
@@ -192,6 +241,8 @@ export default {
     },
     load() {
       this.code = this.initialCode
+      this.fontSize = 16
+      this.editorHeight = 480
       this.channel = 'stable'
       this.edition = '2021'
       this.mode = 'debug'
@@ -206,6 +257,9 @@ export default {
         const p = JSON.parse(localStorage.getItem('bertking-rust:' + this.storageKey) || 'null')
         if (!p || typeof p.code !== 'string') return
         this.code = p.code
+        if (Number.isFinite(p.fontSize)) this.fontSize = Math.min(26, Math.max(12, p.fontSize))
+        if (Number.isFinite(p.editorHeight))
+          this.editorHeight = Math.min(2000, Math.max(280, p.editorHeight))
         for (const [key, values] of Object.entries({
           channel: ['stable', 'beta', 'nightly'],
           edition: ['2015', '2018', '2021', '2024'],
@@ -224,6 +278,8 @@ export default {
           'bertking-rust:' + this.storageKey,
           JSON.stringify({
             code: this.code,
+            fontSize: this.fontSize,
+            editorHeight: this.editorHeight,
             channel: this.channel,
             edition: this.edition,
             mode: this.mode,
