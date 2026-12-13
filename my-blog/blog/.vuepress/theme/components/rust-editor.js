@@ -6,10 +6,10 @@ import { EditorState, Compartment } from '@codemirror/state'
 import { EditorView, keymap } from '@codemirror/view'
 import { indentWithTab } from '@codemirror/commands'
 import { rust } from '@codemirror/lang-rust'
-import { autocompletion, snippet } from '@codemirror/autocomplete'
+import { autocompletion, snippetCompletion } from '@codemirror/autocomplete'
 import { syntaxHighlighting, HighlightStyle } from '@codemirror/language'
 import { tags } from '@lezer/highlight'
-import { oneDark } from '@codemirror/theme-one-dark'
+import { oneDarkHighlightStyle } from '@codemirror/theme-one-dark'
 
 const RUST_KEYWORDS = [
   'as', 'async', 'await', 'break', 'const', 'continue', 'crate', 'dyn', 'else',
@@ -29,34 +29,47 @@ const RUST_MACROS = [
   'todo!', 'unimplemented!', 'unreachable!', 'dbg!', 'matches!',
 ]
 const SNIPPETS = [
-  snippet('fn main() {\n\t${}\n}', 'fn main() { … }', 'snippet'),
-  snippet('for ${x} in ${iter} {\n\t${}\n}', 'for … in …', 'snippet'),
-  snippet('println!("${}")', 'println!(…)', 'snippet'),
-  snippet('let ${name} = ${value};', 'let binding', 'snippet'),
+  snippetCompletion('fn main() {\n\t${}\n}', { label: 'fn main() { … }', detail: 'snippet', type: 'snippet' }),
+  snippetCompletion('for ${x} in ${iter} {\n\t${}\n}', { label: 'for … in …', detail: 'snippet', type: 'snippet' }),
+  snippetCompletion('println!("${}")', { label: 'println!(…)', detail: 'snippet', type: 'snippet' }),
+  snippetCompletion('let ${name} = ${value};', { label: 'let binding', detail: 'snippet', type: 'snippet' }),
 ]
 const IDENT_RE = /[A-Za-z_][A-Za-z0-9_]*/g
 const WORD_RE = /[\w!]*/
 
-// 浅色模式语法配色（取自站点暖色系：accent #b14970 / muted #8a6b72 / ink #443034）
+// 浅色模式语法配色（取自站点暖色系：accent #b14970 / muted #8a6b72 / ink #443034）。
+// 使用静态 tok-* 类名：DOM 可读、验收脚本可稳定断言。
 const lightHighlight = HighlightStyle.define([
-  { tag: [tags.keyword, tags.modifier, tags.operatorKeyword, tags.definitionKeyword, tags.moduleKeyword, tags.controlKeyword, tags.self], color: '#7a3c8f' },
-  { tag: [tags.typeName, tags.className, tags.enumName, tags.structName, tags.namespace], color: '#8a4b12' },
-  { tag: [tags.function(tags.variableName)], color: '#3f5fa8' },
-  { tag: [tags.propertyName, tags.attributeName], color: '#9a5b1d' },
-  { tag: [tags.string, tags.special(tags.string)], color: '#2f7d4f' },
-  { tag: [tags.number, tags.bool], color: '#b14970' },
-  { tag: [tags.comment], color: '#8a6b72', fontStyle: 'italic' },
-  { tag: [tags.macroName], color: '#a03a5f' },
-  { tag: [tags.operator], color: '#443034' },
-  { tag: [tags.punctuation], color: '#8a6b72' },
+  { tag: [tags.keyword, tags.modifier, tags.operatorKeyword, tags.definitionKeyword, tags.moduleKeyword, tags.controlKeyword, tags.self], class: 'tok-keyword' },
+  { tag: [tags.typeName, tags.className, tags.namespace], class: 'tok-typeName' },
+  { tag: tags.function(tags.variableName), class: 'tok-function' },
+  { tag: [tags.propertyName, tags.attributeName], class: 'tok-propertyName' },
+  { tag: [tags.string, tags.special(tags.string)], class: 'tok-string' },
+  { tag: [tags.number, tags.bool], class: 'tok-number' },
+  { tag: tags.comment, class: 'tok-comment' },
+  { tag: tags.macroName, class: 'tok-macroName' },
+  { tag: tags.operator, class: 'tok-operator' },
+  { tag: tags.punctuation, class: 'tok-punctuation' },
 ])
+
+const lightTokens = EditorView.theme({
+  '.tok-keyword': { color: '#7a3c8f' },
+  '.tok-typeName': { color: '#8a4b12' },
+  '.tok-function': { color: '#3f5fa8' },
+  '.tok-propertyName': { color: '#9a5b1d' },
+  '.tok-string': { color: '#2f7d4f' },
+  '.tok-number': { color: '#b14970' },
+  '.tok-comment': { color: '#8a6b72', fontStyle: 'italic' },
+  '.tok-macroName': { color: '#a03a5f' },
+  '.tok-operator': { color: '#443034' },
+  '.tok-punctuation': { color: '#8a6b72' },
+})
 
 // 编辑器外观：背景/前景色来自站点 CSS 变量（--rust-editor-bg / --rust-editor-ink，
 // 在 index.css 中按 data-mode 定义），放在模式主题之后以覆盖其背景色。
 const baseChrome = EditorView.theme({
   '&': {
     height: '100%',
-    backgroundColor: 'var(--rust-editor-bg)',
     color: 'var(--rust-editor-ink)',
   },
   '&.cm-focused': { outline: 'none' },
@@ -89,6 +102,24 @@ const darkChrome = EditorView.theme({
 })
 
 const modeCompartment = new Compartment()
+const ariaCompartment = new Compartment()
+
+function contentAttrs(ariaLabel) {
+  return EditorView.contentAttributes.of({
+    role: 'textbox',
+    'aria-multiline': 'true',
+    'aria-label': ariaLabel,
+    spellcheck: 'false',
+    autocapitalize: 'off',
+    autocorrect: 'off',
+  })
+}
+
+// 底色放在模式主题内（compartment 重配置后新主题优先级最高）。
+// 暗色只取 oneDark 的高亮配色，不用其主题（其自带背景会盖过站点底色）。
+const modeBg = EditorView.theme({
+  '&': { backgroundColor: 'var(--rust-editor-bg)' },
+})
 
 function isDarkMode() {
   return document.documentElement.getAttribute('data-mode') === 'dark'
@@ -96,8 +127,8 @@ function isDarkMode() {
 
 function modeExtensions(dark) {
   return dark
-    ? [oneDark, darkChrome]
-    : [syntaxHighlighting(lightHighlight)]
+    ? [syntaxHighlighting(oneDarkHighlightStyle), darkChrome, modeBg]
+    : [syntaxHighlighting(lightHighlight), lightTokens, modeBg]
 }
 
 // 监听 <html data-mode> 变化，返回解除监听的函数
@@ -114,7 +145,8 @@ function completionSource(context) {
   const word = context.matchBefore(WORD_RE)
   if (!word || (word.from === word.to && !context.explicit)) return null
   const input = word.text
-  const use = (label) => !input || label.startsWith(input)
+  // 显式触发（Ctrl+Space）时展示全部候选，不按前缀过滤
+  const use = context.explicit ? () => true : (label) => !input || label.startsWith(input)
   const options = []
 
   for (const s of SNIPPETS) if (use(s.label)) options.push(s)
@@ -140,12 +172,14 @@ function completionSource(context) {
     const name = m[0]
     if (name.length >= 2 && !seen.has(name)) {
       seen.add(name)
-      if (use(name)) options.push({ label: name, type: 'variable' })
+      if (name !== input && use(name)) options.push({ label: name, type: 'variable' })
     }
   }
 
   if (!options.length) return null
-  return { from: word.from, options, validFor: WORD_RE }
+  // filter: false —— 选项已按前缀过滤过；CM 默认会按光标下文本再过滤一次，
+  // 会把显式补全（如光标停在数字后按 Ctrl+Space）的全部候选滤掉。
+  return { from: word.from, options, validFor: WORD_RE, filter: false }
 }
 
 /**
@@ -169,14 +203,7 @@ export function createRustEditor({ container, initialCode, ariaLabel, onDocChang
       doc: initialCode,
       extensions: [
         basicSetup,
-        EditorView.contentAttributes.of({
-          role: 'textbox',
-          'aria-multiline': 'true',
-          'aria-label': ariaLabel,
-          spellcheck: 'false',
-          autocapitalize: 'off',
-          autocorrect: 'off',
-        }),
+        ariaCompartment.of(contentAttrs(ariaLabel)),
         rust(),
         keymap.of([
           { key: 'Mod-Enter', run: () => { onRun(); return true } },
@@ -200,6 +227,9 @@ export function createRustEditor({ container, initialCode, ariaLabel, onDocChang
       if (code !== view.state.doc.toString()) {
         view.dispatch({ changes: { from: 0, to: view.state.doc.length, insert: code } })
       }
+    },
+    setAriaLabel(label) {
+      view.dispatch({ effects: ariaCompartment.reconfigure(contentAttrs(label)) })
     },
     focus() {
       view.focus()

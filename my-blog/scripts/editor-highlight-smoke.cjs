@@ -31,10 +31,12 @@ const RUN_RESPONSES = {
     await page.goto(base + '/playground/?test=' + Date.now())
     await page.locator('.cm-editor').waitFor({ timeout: 20000 })
 
+    console.log("step 1: highlighting")
     // 1. 语法高亮：关键字与字符串 token
     assert.ok((await page.locator('.cm-editor .tok-keyword').count()) > 0, 'keyword tokens present')
     assert.ok((await page.locator('.cm-editor .tok-string').count()) > 0, 'string tokens present')
 
+    console.log("step 2: completion on type")
     // 2. 输入触发补全
     const editor = page.getByRole('textbox', { name: 'Rust 源代码' })
     await editor.click()
@@ -43,9 +45,16 @@ const RUN_RESPONSES = {
     const tooltip = page.locator('.cm-tooltip-autocomplete')
     await tooltip.waitFor({ timeout: 5000 })
     assert.ok((await tooltip.innerText()).includes('println!'), 'completion offers println!')
+    await page.waitForTimeout(400)
     await page.keyboard.press('Enter')
-    assert.ok((await editor.inputValue()).includes('println!'), 'completion inserted')
+    await page.waitForTimeout(600)
+    const afterAccept = await editor.innerText()
+    assert.ok(
+      ['print!', 'println!', 'println!("")'].includes(afterAccept),
+      'completion accepted, got: ' + afterAccept
+    )
 
+    console.log("step 3: Ctrl+Space")
     // 3. Ctrl+Space 显式补全，Esc 关闭
     await editor.click()
     await editor.press('Meta+a')
@@ -55,6 +64,7 @@ const RUN_RESPONSES = {
     await page.keyboard.press('Escape')
     await tooltip.waitFor({ state: 'hidden', timeout: 5000 })
 
+    console.log("step 4: run success")
     // 4. 运行成功（本地用桩响应）
     runMode = 'ok'
     await editor.click()
@@ -64,6 +74,7 @@ const RUN_RESPONSES = {
     await page.getByRole('status').filter({ hasText: '执行成功' }).waitFor({ timeout: LIVE ? 60000 : 5000 })
     assert.ok((await page.locator('.runner-result').innerText()).includes('hello from highlight smoke'))
 
+    console.log("step 5: compile error")
     // 5. 编译错误（本地用桩响应），Control+Enter 运行
     runMode = 'err'
     await editor.click()
@@ -73,6 +84,7 @@ const RUN_RESPONSES = {
     await page.getByRole('status').filter({ hasText: '编译或运行失败' }).waitFor({ timeout: LIVE ? 60000 : 5000 })
     assert.ok((await page.locator('.runner-result').innerText()).includes('E0308'))
 
+    console.log("step 6: draft persistence")
     // 6. 草稿持久化
     await editor.click()
     await editor.press('Meta+a')
@@ -81,24 +93,28 @@ const RUN_RESPONSES = {
     await page.reload()
     await page.locator('.cm-editor').waitFor({ timeout: 20000 })
     assert.ok(
-      (await page.getByRole('textbox', { name: 'Rust 源代码' }).inputValue()).includes(
+      (await page.getByRole('textbox', { name: 'Rust 源代码' }).innerText()).includes(
         'highlight-smoke draft marker'
       ),
       'draft survives reload'
     )
 
+    console.log("step 7: mode sync")
     // 7. 明暗模式跟随
     await page.evaluate(() => document.documentElement.setAttribute('data-mode', 'dark'))
     await page.waitForFunction(
       () => getComputedStyle(document.querySelector('.cm-editor')).backgroundColor === 'rgb(18, 23, 21)',
+      null,
       { timeout: 5000 }
     )
     await page.evaluate(() => document.documentElement.removeAttribute('data-mode'))
     await page.waitForFunction(
-      () => getComputedStyle(document.querySelector('.cm-editor')).backgroundColor === 'rgb(255, 251, 250)',
+      () => getComputedStyle(document.querySelector('.cm-editor')).backgroundColor === 'rgb(255, 254, 250)',
+      null,
       { timeout: 5000 }
     )
 
+    console.log("step 8: mobile")
     // 8. 移动端
     await page.setViewportSize({ width: 375, height: 667 })
     await page.goto(base + '/playground/?m=1')

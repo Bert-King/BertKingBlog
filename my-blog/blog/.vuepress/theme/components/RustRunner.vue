@@ -203,6 +203,9 @@ export default {
     },
   },
   watch: {
+    lang() {
+      if (this.editor) this.editor.setAriaLabel(this.t('Rust 源代码', 'Rust source code'))
+    },
     fontSize() {
       this.save()
     },

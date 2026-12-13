@@ -20,11 +20,11 @@ const base = process.env.BLOG_URL || 'http://localhost:4176'
     await page.getByRole('status').filter({ hasText: '执行成功' }).waitFor({ timeout: 60000 })
     assert.ok((await page.locator('.runner-result').innerText()).includes('editor verified'))
     await page.reload()
-    assert.equal(await editor.inputValue(), 'fn main() { println!("editor verified"); }')
+    assert.equal((await editor.innerText()).trim(), 'fn main() { println!("editor verified"); }')
     const external = new URL(
       await page.getByRole('link', { name: '在官方 Playground 打开' }).getAttribute('href')
     )
-    assert.equal(external.searchParams.get('code'), await editor.inputValue())
+    assert.equal(external.searchParams.get('code'), (await editor.innerText()).trim())
     await editor.fill('fn main() { let number: u32 = "wrong"; }')
     await editor.press('Control+Enter')
     await page.getByRole('status').filter({ hasText: '编译或运行失败' }).waitFor({ timeout: 60000 })
@@ -47,7 +47,7 @@ const base = process.env.BLOG_URL || 'http://localhost:4176'
     await page.getByRole('button', { name: '停止等待' }).click()
     await page.getByRole('status').filter({ hasText: '已停止等待' }).waitFor()
     await page.getByRole('button', { name: '恢复原始代码' }).click()
-    assert.ok((await editor.inputValue()).includes('Hello,'))
+    assert.ok((await editor.innerText()).trim().includes('Hello,'))
     await page.getByRole('button', { name: 'Switch to English' }).click()
     await page.getByRole('textbox', { name: 'Rust source code' }).waitFor()
     await page.getByRole('button', { name: 'Appearance', exact: false }).click()
@@ -58,7 +58,7 @@ const base = process.env.BLOG_URL || 'http://localhost:4176'
     await page.locator('.main-nav a[href="/"]').click()
     await page.locator('.main-nav a[href="/playground/"]').click()
     assert.ok(
-      (await page.getByRole('textbox', { name: 'Rust source code' }).inputValue()).includes(
+      (await page.getByRole('textbox', { name: 'Rust source code' }).innerText()).trim().includes(
         'Hello,'
       )
     )
@@ -67,13 +67,13 @@ const base = process.env.BLOG_URL || 'http://localhost:4176'
       await page.waitForSelector('.rust-runner')
       assert.equal(await page.locator('.rust-runner').count(), 2)
       assert.ok(
-        (await page.locator('.rust-source').first().inputValue()).includes('<script> & {{ safe }}')
+        (await page.locator('.rust-runner').first().getByRole('textbox').innerText()).includes('<script> & {{ safe }}')
       )
       assert.equal(await page.locator('.article-content pre.language-java').count(), 1)
-      await page.locator('.rust-source').first().fill('fn main() { println!("draft one"); }')
+      await page.locator('.rust-runner').first().getByRole('textbox').fill('fn main() { println!("draft one"); }')
       await page.reload()
-      assert.ok((await page.locator('.rust-source').first().inputValue()).includes('draft one'))
-      assert.ok((await page.locator('.rust-source').nth(1).inputValue()).includes('second block'))
+      assert.ok((await page.locator('.rust-runner').first().getByRole('textbox').innerText()).includes('draft one'))
+      assert.ok((await page.locator('.rust-runner').nth(1).getByRole('textbox').innerText()).includes('second block'))
     }
     assert.deepEqual(errors, [])
     console.log(
