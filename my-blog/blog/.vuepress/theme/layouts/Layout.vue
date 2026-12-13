@@ -11,6 +11,9 @@
           t('文章', 'Journal')
         }}</router-link>
         <router-link to="/tag/" :class="{ active: isTags }">{{ t('标签', 'Topics') }}</router-link>
+        <router-link to="/kids/" :class="{ active: isKids }">{{
+          t('儿童乐园', 'Kids’ Park')
+        }}</router-link>
         <router-link to="/playground/" :class="{ active: isPlayground }">{{
           t('Rust 编辑器', 'Rust Editor')
         }}</router-link>
@@ -88,7 +91,8 @@
       </div>
     </header>
     <main id="main" tabindex="-1">
-      <section v-if="isPlayground" class="playground-page">
+      <KidsPark v-if="isKids" />
+      <section v-else-if="isPlayground" class="playground-page">
         <div class="eyebrow">RUST ENGINEERING / PLAYGROUND</div>
         <h1>{{ t('想法，即刻运行。', 'An idea. A working program.') }}</h1>
         <p class="playground-intro">
@@ -296,7 +300,9 @@
                         )
                   }}
                 </p>
-                <router-link v-if="isRustEmpty" class="text-link" to="/playground/">{{ t('打开 Rust 编辑器 ↗', 'Open Rust Editor ↗') }}</router-link>
+                <router-link v-if="isRustEmpty" class="text-link" to="/playground/">{{
+                  t('打开 Rust 编辑器 ↗', 'Open Rust Editor ↗')
+                }}</router-link>
                 <button v-else class="text-link" @click="clearFilters">
                   {{ t('重置筛选', 'Reset filters') }}
                 </button>
@@ -409,6 +415,9 @@ export default {
     ],
   }),
   computed: {
+    isKids() {
+      return this.$route.path === '/kids/'
+    },
     isPlayground() {
       return this.$route.path === '/playground/'
     },

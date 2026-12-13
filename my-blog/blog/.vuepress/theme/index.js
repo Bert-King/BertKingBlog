@@ -3,6 +3,7 @@ const removeMarkdown = require('remove-markdown')
 const crypto = require('crypto')
 module.exports = (config) => ({
   additionalPages: [
+    { path: '/kids/', frontmatter: { title: '儿童乐园 · 字母小探险', layout: 'Layout' } },
     { path: '/playground/', frontmatter: { title: 'Rust 在线编辑器', layout: 'Layout' } },
   ],
   extendMarkdown(md) {
