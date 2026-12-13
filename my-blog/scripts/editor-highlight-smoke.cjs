@@ -72,7 +72,11 @@ const RUN_RESPONSES = {
     await page.keyboard.insertText('fn main() { let name = "Rust"; println!("Hello, {name}!"); }')
     await page.getByRole('button', { name: '▶ 运行', exact: true }).click()
     await page.getByRole('status').filter({ hasText: '执行成功' }).waitFor({ timeout: LIVE ? 60000 : 5000 })
-    assert.ok((await page.locator('.runner-result').innerText()).includes('hello from highlight smoke'))
+    assert.ok(
+      (await page.locator('.runner-result').innerText()).includes(
+        LIVE ? 'Hello, Rust' : 'hello from highlight smoke'
+      )
+    )
 
     console.log("step 5: compile error")
     // 5. 编译错误（本地用桩响应），Control+Enter 运行
