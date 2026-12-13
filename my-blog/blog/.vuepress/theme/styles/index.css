@@ -2735,3 +2735,28 @@ input:focus-visible {
     width: 85px;
   }
 }
+
+/* CodeMirror 挂载容器与明暗变量 */
+.rust-editor-host {
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+}
+.rust-editor-host .cm-editor {
+  height: 100%;
+}
+.runner-loading {
+  padding: 20px;
+  color: var(--muted);
+  font: 13px/1.8 ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+.rust-runner {
+  --rust-editor-bg: var(--surface);
+  --rust-editor-ink: var(--ink);
+}
+:root[data-mode='dark'] .rust-runner {
+  --rust-editor-bg: var(--code);
+  --rust-editor-ink: #e8eae7;
+}
