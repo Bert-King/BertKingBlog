@@ -17,7 +17,7 @@
       <router-link to="/kids/robot/"
         ><span>🐱</span>
         <div>
-          <strong>{{ t('机器猫字母漫步', 'Robot Cat Alphabet Walk') }}</strong>
+          <strong>{{ t('哆啦美字母漫步', 'Dorami Alphabet Walk') }}</strong>
           <p>
             {{
               t('按 A–Z 顺序 · 答对前进 · 答错停留', 'A–Z in order · Correct: move · Mistake: stay')

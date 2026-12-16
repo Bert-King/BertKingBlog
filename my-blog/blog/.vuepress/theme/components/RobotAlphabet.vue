@@ -3,19 +3,19 @@
     ref="game"
     class="robot-game"
     tabindex="-1"
-    :aria-label="t('机器猫字母漫步', 'Robot Cat Alphabet Walk')"
+    :aria-label="t('哆啦美字母漫步', 'Dorami Alphabet Walk')"
   >
     <router-link class="text-link" to="/kids/"
       >← {{ t('返回儿童乐园', 'Back to Kids’ Park') }}</router-link
     >
     <header class="robot-intro">
       <span>✦ A LITTLE STEP, A BIG ADVENTURE ✦</span>
-      <h1>{{ t('机器猫字母漫步', 'Robot Cat Alphabet Walk') }}</h1>
+      <h1>{{ t('哆啦美字母漫步', 'Dorami Alphabet Walk') }}</h1>
       <p>
         {{
           t(
-            '从 A 到 Z，陪机器猫一步一步走到终点。',
-            'From A to Z, help your robot cat reach the finish!'
+            '从 A 到 Z，陪哆啦美一步一步走到终点。',
+            'From A to Z, help Dorami reach the finish!'
           )
         }}
       </p>
@@ -35,7 +35,7 @@
         <div class="robot-hill hill-two"></div>
         <span class="robot-finish">🏁</span>
         <div class="robot-walker" :style="{ left: 7 + (step / 26) * 83 + '%' }">
-          <svg viewBox="0 0 130 160" class="robot-cat" xmlns="http://www.w3.org/2000/svg">
+          <svg viewBox="0 -18 130 178" class="robot-cat" xmlns="http://www.w3.org/2000/svg">
             <ellipse cx="65" cy="153" rx="46" ry="5" fill="#29654a" opacity=".17" />
             <ellipse
               cx="39"
@@ -61,15 +61,16 @@
               width="74"
               height="60"
               rx="25"
-              fill="#259dd4"
+              fill="#f5d443"
               stroke="#244659"
               stroke-width="2"
             />
             <ellipse cx="65" cy="110" rx="28" ry="26" fill="#fff" />
-            <path d="M45 110h40a20 20 0 0 1-40 0" fill="#fff" stroke="#244659" stroke-width="2" />
+            <path d="M45 110h40a20 20 0 0 1-40 0" fill="#ef6671" stroke="#244659" stroke-width="2" />
+            <path d="M47 116h36m-33 6h30m-22-11v18m8-18v18m8-18v15" stroke="#fff" stroke-width="2" opacity=".85" />
             <path
               d="M28 97 14 115M102 97l14 18"
-              stroke="#259dd4"
+              stroke="#f5d443"
               stroke-width="15"
               stroke-linecap="round"
             />
@@ -80,40 +81,20 @@
               cy="49"
               rx="51"
               ry="46"
-              fill="#259dd4"
+              fill="#f5d443"
               stroke="#244659"
               stroke-width="2"
             />
             <ellipse cx="65" cy="59" rx="43" ry="33" fill="#fff" />
-            <ellipse
-              cx="54"
-              cy="29"
-              rx="12"
-              ry="16"
-              fill="white"
-              stroke="#244659"
-              stroke-width="2"
-            />
-            <ellipse
-              cx="77"
-              cy="29"
-              rx="12"
-              ry="16"
-              fill="white"
-              stroke="#244659"
-              stroke-width="2"
-            />
-            <ellipse cx="58" cy="32" rx="3" ry="5" fill="#244659" />
-            <ellipse cx="73" cy="32" rx="3" ry="5" fill="#244659" />
-            <circle cx="65" cy="46" r="8" fill="#ec5860" stroke="#244659" stroke-width="2" />
-            <circle cx="63" cy="43" r="2" fill="white" />
-            <path
-              d="M65 54v24M35 65q30 34 60 0M39 48l-20-4m20 13H16m23 8-20 6m72-23 20-4m-20 13h23m-23 8 20 6"
-              fill="none"
-              stroke="#244659"
-              stroke-width="2"
-              stroke-linecap="round"
-            />
+            <ellipse cx="52" cy="39" rx="4" ry="7" fill="#244659" />
+            <ellipse cx="78" cy="39" rx="4" ry="7" fill="#244659" />
+            <path d="M47 32l-3-4m6 3-1-5m31 6 3-4m-6 3 1-5" stroke="#244659" stroke-width="2" stroke-linecap="round" />
+            <ellipse cx="65" cy="51" rx="5" ry="4" fill="#e95d70" />
+            <ellipse cx="36" cy="58" rx="9" ry="6" fill="#f7b6b1" /><ellipse cx="94" cy="58" rx="9" ry="6" fill="#f7b6b1" />
+            <path d="M65 55v11m-20 0q20 23 40 0" fill="none" stroke="#244659" stroke-width="2" stroke-linecap="round" />
+            <path d="M64 6Q41-18 31-10L35 15Q49 20 64 8M66 6Q89-18 99-10L95 15Q81 20 66 8" fill="#e84f60" stroke="#244659" stroke-width="2" />
+            <path d="M44-5 54 5m32-10L76 5" stroke="#ffadb1" stroke-width="3" stroke-linecap="round" />
+            <ellipse cx="65" cy="7" rx="8" ry="9" fill="#ef6671" stroke="#244659" stroke-width="2" />
             <rect
               x="28"
               y="85"
@@ -158,7 +139,7 @@
             {{ t('开始游戏', 'Start game') }} →
           </button></template
         ><template v-else-if="phase === 'won'"
-          ><h2>🎉 {{ t('你带机器猫到达终点啦！', 'You made it to the finish!') }}</h2>
+          ><h2>🎉 {{ t('你带哆啦美到达终点啦！', 'You made it to the finish!') }}</h2>
           <p>{{ t('26 个字母全部完成，真棒！', 'All 26 letters completed. Well done!') }}</p>
           <button class="robot-primary" @click="restart">
             {{ t('再玩一次', 'Play again') }} ↻
@@ -221,7 +202,7 @@ export default {
     feedbackText() {
       if (this.feedback === 'wrong')
         return this.t(
-          `不对哦，你按了 ${this.lastLetter}。机器猫停在原地，请找 ${this.nextLetter}！`,
+          `不对哦，你按了 ${this.lastLetter}。哆啦美停在原地，请找 ${this.nextLetter}！`,
           `Oops, you pressed ${this.lastLetter}. Stay here and try ${this.nextLetter}!`
         )
       if (this.phase === 'won')
