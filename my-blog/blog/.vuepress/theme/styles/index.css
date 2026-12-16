@@ -3088,4 +3088,78 @@ input:focus-visible {
     width: 150px;
   }
 }
-.hanzi-audio-toggle{display:block;margin:0 0 18px auto;padding:10px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);min-height:44px}
+.hanzi-audio-toggle {
+  display: block;
+  margin: 0 0 18px auto;
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  min-height: 44px;
+}
+.hanzi-personal-garden {
+  padding: 20px 0;
+}
+.hanzi-personal-garden > p,
+.hanzi-review-list p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.9;
+}
+.hanzi-plant-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 14px;
+  margin: 24px 0;
+}
+.hanzi-plant-grid > div,
+.hanzi-plant-grid > button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 20px 10px;
+  background: var(--soft);
+  color: var(--ink);
+}
+.hanzi-plant-grid span {
+  font-size: 42px;
+}
+.hanzi-plant-grid strong {
+  font-family: 'Kaiti SC', KaiTi, serif;
+  font-size: 32px;
+}
+.hanzi-plant-grid small {
+  font-size: 11px;
+}
+.hanzi-plant-grid em {
+  font-style: normal;
+  font-size: 11px;
+  color: var(--accent);
+}
+.hanzi-reward {
+  padding: 16px;
+  background: var(--soft);
+  border-radius: 12px;
+  line-height: 1.9;
+}
+.hanzi-review-chips {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 18px 0;
+}
+.hanzi-review-chips button {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 16px;
+  background: var(--surface);
+  font-size: 27px;
+}
+.hanzi-review-chips small {
+  font-size: 12px;
+  color: var(--muted);
+}

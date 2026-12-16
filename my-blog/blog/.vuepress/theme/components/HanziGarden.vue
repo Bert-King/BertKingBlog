@@ -49,7 +49,34 @@
     <p v-if="audioNotice && view === 'library'" class="hanzi-notice" role="status">
       {{ audioNotice }}
     </p>
-    <template v-if="view === 'library'">
+    <section v-if="view === 'garden'" class="hanzi-personal-garden">
+      <h2>{{ t('每一个字，都有自己的小花苗', 'A little plant for every character') }}</h2>
+      <p>
+        {{
+          t(
+            '🌱 认识过：看过字卡 · 🌷 花苞：一轮首次答对 · 🌼 开花：两轮首次答对。点击小苗就能练习这个字。',
+            '🌱 Seen on a flashcard · 🌷 One first-try correct answer · 🌼 Two first-try correct answers. Tap a plant to practice.'
+          )
+        }}
+      </p>
+      <p v-if="!gardenEntries.length">
+        {{
+          t(
+            '花园还空着，先去学几个字，就会种下小苗啦！',
+            'Your garden is empty. Explore some flashcards to plant your first sprouts!'
+          )
+        }}
+      </p>
+      <div class="hanzi-plant-grid">
+        <button v-for="entry in gardenEntries" :key="entry.char" @click="start([entry], 'pinyin')">
+          <span>{{ plantIcon(entry) }}</span
+          ><strong>{{ entry.char }}</strong
+          ><small>{{ plantLabel(entry) }}</small
+          ><em v-if="progress(entry.char).missed">{{ t('待复习', 'Review') }}</em>
+        </button>
+      </div>
+    </section>
+    <template v-else-if="view === 'library'">
       <div class="hanzi-filters">
         <label
           >{{ t('搜索汉字或拼音', 'Search character or pinyin')
@@ -110,7 +137,7 @@
         <h2>
           {{
             view === 'review'
-              ? t('给小苗浇浇水', 'Water your little sprouts')
+              ? t('错字本 · 待复习', 'Missed characters · To review')
               : t('选一小关，出发吧', 'Choose a little adventure')
           }}
         </h2>
@@ -122,6 +149,26 @@
             )
           }}
         </p>
+        <div v-if="view === 'review'" class="hanzi-review-list">
+          <p>
+            {{ reviewEntries.length }}
+            {{
+              t(
+                '个待复习的字。答错后自动加入；以后某一轮首次答对，就会移出。当前题答错后重试答对，仍会保留，方便再练一次。',
+                'characters to review. Mistakes add a character; a first-try correct answer in a later round removes it. Correcting a mistake within the same question keeps it here for another practice.'
+              )
+            }}
+          </p>
+          <div class="hanzi-review-chips">
+            <button
+              v-for="entry in reviewEntries"
+              :key="entry.char"
+              @click="start([entry], 'pinyin')"
+            >
+              {{ entry.char }} <small>{{ entry.pinyin }}</small>
+            </button>
+          </div>
+        </div>
         <p v-if="view === 'review' && !reviewEntries.length">
           {{
             t(
@@ -232,7 +279,7 @@
       </div>
     </template>
     <div v-else class="hanzi-finish">
-      <span>🌻</span>
+      <span>{{ newFlowers ? '🌼' : '🌱' }}</span>
       <h2>{{ t('又长大一点点！', 'Your garden is growing!') }}</h2>
       <p>
         {{
@@ -246,11 +293,38 @@
       <p>
         {{
           t(
-            '答错的字已经加入复习花园。慢慢来，每一次尝试都很棒。',
+            '答错的字会进入错字本。慢慢来，每一次尝试都很棒。',
             'Missed characters are ready for review. Take your time; every try counts.'
           )
         }}
       </p>
+      <p class="hanzi-reward" role="status">
+        {{
+          activeGame === 'learn'
+            ? t(
+                '已种下小苗！翻字卡不会直接开花；接着玩找字，两轮首次答对就能开花。',
+                'Sprouts planted! Flashcards do not award flowers. Two first-try correct answers in matching games earn a flower.'
+              )
+            : t('本轮新开花：', 'New flowers this round: ') +
+              newFlowers +
+              t(
+                ' 朵。一次首次答对长花苞，两次首次答对开花。',
+                '. One first-try correct answer grows a bud; two earn a flower.'
+              )
+        }}
+      </p>
+      <div class="hanzi-plant-grid">
+        <div v-for="entry in deck" :key="entry.char">
+          <span>{{ plantIcon(entry) }}</span
+          ><strong>{{ entry.char }}</strong
+          ><small>{{ plantLabel(entry) }}</small
+          ><em v-if="progress(entry.char).missed">{{ t('待复习', 'Review') }}</em>
+        </div>
+      </div>
+      <button v-if="activeGame === 'learn'" class="kids-primary" @click="start(deck, 'pinyin')">
+        {{ t('用这些字玩找字游戏', 'Practice these characters') }} →
+      </button>
+      <button @click="switchView('garden')">{{ t('看看我的花园', 'See my garden') }} →</button>
       <button class="kids-primary" @click="phase = 'ready'">
         {{ t('再选一关', 'Choose another round') }}</button
       ><button @click="switchView('review')">{{ t('去复习', 'Review') }} →</button>
@@ -313,7 +387,8 @@ export default {
     tabs: [
       { id: 'adventure', zh: '🌱 闯关花园', en: '🌱 Adventures' },
       { id: 'library', zh: '📚 全部汉字', en: '📚 Character library' },
-      { id: 'review', zh: '💧 复习花园', en: '💧 Review' },
+      { id: 'garden', zh: '🌼 我的花园', en: '🌼 My garden' },
+      { id: 'review', zh: '💧 错字本', en: '💧 Review' },
     ],
     autoSound: true,
     records: {},
@@ -333,6 +408,7 @@ export default {
     showHint: false,
     feedback: '',
     correct: 0,
+    roundStartWins: {},
     audioNotice: '',
     storageNotice: '',
   }),
@@ -354,6 +430,14 @@ export default {
     learned() {
       return characters.filter((e) => this.progress(e.char).seen && this.progress(e.char).wins < 2)
         .length
+    },
+    gardenEntries() {
+      return characters.filter((e) => this.progress(e.char).seen)
+    },
+    newFlowers() {
+      return this.deck.filter(
+        (e) => this.progress(e.char).wins >= 2 && (this.roundStartWins[e.char] || 0) < 2
+      ).length
     },
     reviewEntries() {
       return characters.filter((e) => this.progress(e.char).missed)
@@ -400,6 +484,16 @@ export default {
     if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel()
   },
   methods: {
+    plantIcon(e) {
+      return this.progress(e.char).wins >= 2 ? '🌼' : this.progress(e.char).wins ? '🌷' : '🌱'
+    },
+    plantLabel(e) {
+      return this.progress(e.char).wins >= 2
+        ? this.t('已开花', 'Flower earned')
+        : this.progress(e.char).wins
+        ? this.t('首次答对 1 / 2', 'First-try correct 1 / 2')
+        : this.t('认识过，等你来练习', 'Seen; ready to practice')
+    },
     toggleAutoSound() {
       this.autoSound = !this.autoSound
       if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel()
@@ -428,6 +522,7 @@ export default {
     switchView(v) {
       this.leave()
       this.view = v
+      if (v === 'review') this.game = 'pinyin'
     },
     leave() {
       this.phase = 'ready'
@@ -438,9 +533,12 @@ export default {
       this.speak(e)
     },
     start(entries, game) {
-      if (this.view === 'library') this.view = 'adventure'
+      if (['library', 'garden'].includes(this.view)) this.view = 'adventure'
       this.deck = entries.slice()
       if (!this.deck.length) return
+      this.roundStartWins = Object.fromEntries(
+        this.deck.map((e) => [e.char, this.progress(e.char).wins])
+      )
       this.activeGame = game
       this.index = 0
       this.correct = 0
