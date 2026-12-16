@@ -10,6 +10,17 @@
         {{ t('每天认识几个字，让小花慢慢开。', 'A few characters a day. Watch your garden grow.') }}
       </p>
     </header>
+    <button
+      class="hanzi-audio-toggle"
+      :aria-pressed="autoSound.toString()"
+      @click="toggleAutoSound"
+    >
+      {{
+        autoSound
+          ? t('🔊 自动发音已开启', '🔊 Auto sound on')
+          : t('🔇 自动发音已关闭', '🔇 Auto sound off')
+      }}
+    </button>
     <div class="hanzi-summary">
       <span>📚 {{ characters.length }} {{ t('个参考常用字', 'reference characters') }}</span
       ><span>🌼 {{ mastered }} {{ t('朵小花', 'flowers earned') }}</span
@@ -35,7 +46,9 @@
       <a href="#hanzi-sources">{{ t('字库说明', 'Sources') }} ↓</a>
     </p>
     <p v-if="storageNotice" class="hanzi-notice" role="status">{{ storageNotice }}</p>
-    <p v-if="audioNotice && view === 'library'" class="hanzi-notice" role="status">{{ audioNotice }}</p>
+    <p v-if="audioNotice && view === 'library'" class="hanzi-notice" role="status">
+      {{ audioNotice }}
+    </p>
     <template v-if="view === 'library'">
       <div class="hanzi-filters">
         <label
@@ -302,6 +315,7 @@ export default {
       { id: 'library', zh: '📚 全部汉字', en: '📚 Character library' },
       { id: 'review', zh: '💧 复习花园', en: '💧 Review' },
     ],
+    autoSound: true,
     records: {},
     search: '',
     part: '',
@@ -362,6 +376,9 @@ export default {
   },
   mounted() {
     try {
+      this.autoSound = localStorage.getItem('bertking-kids-auto-sound') !== 'off'
+    } catch (_) {}
+    try {
       const saved = JSON.parse(localStorage.getItem('bertking-hanzi-v1') || '{}')
       for (const e of characters) {
         const p = saved[e.char]
@@ -383,6 +400,14 @@ export default {
     if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel()
   },
   methods: {
+    toggleAutoSound() {
+      this.autoSound = !this.autoSound
+      if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel()
+      try {
+        localStorage.setItem('bertking-kids-auto-sound', this.autoSound ? 'on' : 'off')
+      } catch (_) {}
+      if (this.autoSound && this.phase === 'playing') this.speak(this.target)
+    },
     t(zh, en) {
       return this.blogPreferences && this.blogPreferences.lang === 'en' ? en : zh
     },
@@ -434,7 +459,7 @@ export default {
         characters.filter((e) => e.char !== this.target.char && e.pinyin !== this.target.pinyin)
       ).slice(0, 3)
       this.choices = shuffle([this.target, ...others])
-      if (this.activeGame === 'listen') this.speak(this.target)
+      if (this.autoSound) this.speak(this.target)
     },
     answer(e) {
       if (this.solved) return
@@ -462,7 +487,7 @@ export default {
         ' · ' +
         e.pinyin +
         (e.word ? ' · ' + e.word : '')
-      this.speak(e)
+      if (this.autoSound) this.speak(e)
     },
     next() {
       if (this.activeGame !== 'learn' && !this.solved) return
@@ -499,7 +524,7 @@ export default {
         if (this.activeGame === 'listen') this.showHint = true
         return
       }
-      const u = new SpeechSynthesisUtterance(e.word || e.char)
+      const u = new SpeechSynthesisUtterance(e.char)
       u.lang = 'zh-CN'
       u.voice = voices[0]
       u.rate = 0.75

@@ -28,7 +28,11 @@
         <div class="arcade-toolbar">
           <span>{{ mole ? '🌼 MOLE MEADOW' : '🪷 FROG RIVER' }}</span
           ><button :aria-pressed="sound.toString()" @click="toggleSound">
-            {{ sound ? t('🔊 声音开启', '🔊 Sound on') : t('🔇 声音关闭', '🔇 Sound off') }}</button
+            {{
+              sound
+                ? t('🔊 自动发音已开启', '🔊 Auto sound on')
+                : t('🔇 自动发音已关闭', '🔇 Auto sound off')
+            }}</button
           ><button @click="fullscreen">
             {{ expanded ? t('退出全屏', 'Exit fullscreen') : t('全屏放大', 'Fullscreen') }} ↗
           </button>
@@ -129,7 +133,8 @@
             <template v-else
               ><div class="frog-goal">
                 {{ t('下一片荷叶', 'Next lily pad') }} <strong>{{ target }}</strong
-                ><button @click="speak(target)" :aria-label="t('听字母', 'Hear letter')">🔊</button
+                ><button @click="speak(target, true)" :aria-label="t('听字母', 'Hear letter')">
+                  🔊</button
                 ><span
                   >{{ t('第', 'River ') }} {{ Math.min(5, Math.floor(correct / 4) + 1) }}
                   {{ t('段河流', 'of 5') }}</span
@@ -394,6 +399,9 @@ export default {
     },
   },
   mounted() {
+    try {
+      this.sound = localStorage.getItem('bertking-kids-auto-sound') !== 'off'
+    } catch (_) {}
     try {
       const raw = JSON.parse(localStorage.getItem(STORAGE) || '[]')
       if (Array.isArray(raw))
@@ -671,14 +679,17 @@ export default {
     },
     toggleSound() {
       this.sound = !this.sound
+      try {
+        localStorage.setItem('bertking-kids-auto-sound', this.sound ? 'on' : 'off')
+      } catch (_) {}
       this.stopAudio()
       if (this.sound && !this.mole && this.phase === 'playing') this.speak(this.target)
     },
-    speak(letter) {
-      if (!this.sound || this.phase !== 'playing' || !letter) return
+    speak(letter, manual = false) {
+      if ((!manual && !this.sound) || this.phase !== 'playing' || !letter) return
       this.stopAudio()
       const token = this.audioToken
-      this.audio.src = this.$withBase('/audio/alphabet-ana-v2/' + letter.toUpperCase() + '.mp3')
+      this.audio.src = this.$withBase('/audio/alphabet-clear-v3/' + letter.toUpperCase() + '.mp3')
       this.audio.play().catch((e) => {
         if (token !== this.audioToken || e.name === 'AbortError') return
         this.audioNotice = this.t(

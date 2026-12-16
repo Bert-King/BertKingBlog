@@ -69,7 +69,9 @@
           <label
             >{{ t('音色', 'Voice')
             }}<select v-model="voiceStyle" @change="soundEnabled && speak()">
-              <option value="child">{{ t('美式童声 · Ana', 'American child · Ana') }}</option>
+              <option value="child">
+                {{ t('美式字母 · 清晰发音', 'Clear American letter names') }}
+              </option>
               <option value="device">{{ t('设备美式英语', 'Device American English') }}</option>
             </select></label
           >
@@ -400,6 +402,9 @@ export default {
   },
   mounted() {
     try {
+      this.soundEnabled = localStorage.getItem('bertking-kids-auto-sound') !== 'off'
+    } catch (_) {}
+    try {
       const raw = JSON.parse(localStorage.getItem('bertking-alphabet-scores') || '[]')
       if (Array.isArray(raw))
         this.records = raw
@@ -595,6 +600,9 @@ export default {
     },
     toggleSound() {
       this.soundEnabled = !this.soundEnabled
+      try {
+        localStorage.setItem('bertking-kids-auto-sound', this.soundEnabled ? 'on' : 'off')
+      } catch (_) {}
       this.stopAudio()
       this.audioNotice = ''
       if (this.soundEnabled && this.phase === 'playing') this.speak()
@@ -619,8 +627,8 @@ export default {
     deviceSpeak(letter) {
       if (!window.speechSynthesis) {
         this.audioNotice = this.t(
-          '当前设备无法播放语音，请尝试美式童声。',
-          'Speech is unavailable. Try the American child voice.'
+          '当前设备无法播放语音，请尝试美式字母音频。',
+          'Speech is unavailable. Try the American letter audio.'
         )
         return
       }
@@ -633,12 +641,41 @@ export default {
       })
       if (!voices.length) {
         this.audioNotice = this.t(
-          '设备未提供美式英语音色，请选择美式童声。',
-          'No American English device voice is available. Choose the American child voice.'
+          '设备未提供美式英语音色，请选择美式字母音频。',
+          'No American English device voice is available. Choose the American letter audio.'
         )
         return
       }
-      const utterance = new SpeechSynthesisUtterance(letter)
+      const utterance = new SpeechSynthesisUtterance(
+        {
+          A: 'ay',
+          B: 'bee',
+          C: 'see',
+          D: 'dee',
+          E: 'ee',
+          F: 'eff',
+          G: 'gee',
+          H: 'aitch',
+          I: 'eye',
+          J: 'jay',
+          K: 'kay',
+          L: 'ell',
+          M: 'em',
+          N: 'en',
+          O: 'oh',
+          P: 'pee',
+          Q: 'cue',
+          R: 'are',
+          S: 'ess',
+          T: 'tee',
+          U: 'you',
+          V: 'vee',
+          W: 'double you',
+          X: 'ex',
+          Y: 'why',
+          Z: 'zee',
+        }[letter]
+      )
       utterance.voice = voices[0]
       utterance.lang = 'en-US'
       utterance.rate = 0.85
@@ -655,7 +692,7 @@ export default {
         return
       }
       const request = this.audioRequest
-      this.letterAudio.src = this.$withBase('/audio/alphabet-ana-v2/' + letter + '.mp3')
+      this.letterAudio.src = this.$withBase('/audio/alphabet-clear-v3/' + letter + '.mp3')
       this.letterAudio.play().catch((err) => {
         if (request !== this.audioRequest || err.name === 'AbortError') return
         this.audioNotice =
@@ -665,8 +702,8 @@ export default {
                 'Tap the speaker beside the letter to enable sound.'
               )
             : this.t(
-                '童声音频暂时无法播放，可切换设备美式英语。',
-                'Child audio is unavailable. Try the device American English voice.'
+                '字母音频暂时无法播放，可切换设备美式英语。',
+                'Letter audio is unavailable. Try the device American English voice.'
               )
       })
     },

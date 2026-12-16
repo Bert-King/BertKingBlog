@@ -3088,3 +3088,4 @@ input:focus-visible {
     width: 150px;
   }
 }
+.hanzi-audio-toggle{display:block;margin:0 0 18px auto;padding:10px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);min-height:44px}

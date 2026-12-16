@@ -13,28 +13,26 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright')
       (process.env.BLOG_URL || 'http://localhost:4176') + '/kids/?audio=' + Date.now()
     )
     const response = page.waitForResponse(
-      (r) => r.url().includes('/audio/alphabet-ana-v2/') && r.ok()
+      (r) => r.url().includes('/audio/alphabet-clear-v3/') && r.ok()
     )
     await page.getByRole('button', { name: '开始探险' }).click()
     await response
     console.log(
       await page.evaluate(async () => {
-        const base = '/audio/alphabet-ana-v2/'
+        const base = '/audio/alphabet-clear-v3/'
         const r = await fetch(base + 'manifest.json')
         if (!r.ok) throw Error('manifest missing')
         const m = await r.json()
-        if (m.voice !== 'en-US-AnaNeural' || m.letters.length !== 26)
+        if (
+          m.voice !== 'Samantha' ||
+          Object.keys(m.utterances).length !== 26 ||
+          m.utterances.D !== 'dee'
+        )
           throw Error('incorrect voice or alphabet')
         const context = new AudioContext()
         try {
           for (const letter of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ') {
-            const entry = m.letters.find((e) => e.letter === letter)
-            if (
-              !entry ||
-              entry.context !== 'The letter ' + letter + '.' ||
-              entry.boundary.text.toUpperCase() !== letter
-            )
-              throw Error('incorrect contextual alignment ' + letter)
+            if (!m.utterances[letter]) throw Error('missing isolated utterance ' + letter)
             const response = await fetch(base + letter + '.mp3')
             if (!response.ok) throw Error('missing ' + letter)
             const clip = await context.decodeAudioData(await response.arrayBuffer())
@@ -45,7 +43,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright')
             )
               throw Error('invalid audio ' + letter)
           }
-          return 'PASS: correct US child voice, contextual word alignment, 26 decodable non-silent clips, automatic playback uses versioned assets'
+          return 'PASS: isolated US letter-name inputs, 26 decodable non-silent clips, automatic playback uses versioned assets'
         } finally {
           await context.close()
         }
