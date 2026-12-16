@@ -94,8 +94,9 @@
       </div>
     </header>
     <main id="main" tabindex="-1">
+      <HanziGarden v-if="$route.path === '/kids/hanzi/'" />
       <TypingArcade
-        v-if="isArcade"
+        v-else-if="isArcade"
         :key="$route.path"
         :game="$route.path.includes('moles') ? 'moles' : 'frog'"
       />

@@ -3,6 +3,7 @@ const removeMarkdown = require('remove-markdown')
 const crypto = require('crypto')
 module.exports = (config) => ({
   additionalPages: [
+    { path: '/kids/hanzi/', frontmatter: { title: '汉字小花园 · 儿童乐园', layout: 'Layout' } },
     { path: '/kids/moles/', frontmatter: { title: '字母打地鼠 · 儿童乐园', layout: 'Layout' } },
     { path: '/kids/frog/', frontmatter: { title: '青蛙过河 · 儿童乐园', layout: 'Layout' } },
     { path: '/kids/', frontmatter: { title: '儿童乐园 · 字母小探险', layout: 'Layout' } },

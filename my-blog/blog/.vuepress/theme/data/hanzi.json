@@ -1,0 +1,4202 @@
+[
+  {
+    "char": "天",
+    "pinyin": "tiān",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "地",
+    "pinyin": "dì",
+    "word": "大地",
+    "part": "基础篇"
+  },
+  {
+    "char": "人",
+    "pinyin": "rén",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "你",
+    "pinyin": "nǐ",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "我",
+    "pinyin": "wǒ",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "他",
+    "pinyin": "tā",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "一",
+    "pinyin": "yì",
+    "word": "一天",
+    "part": "基础篇"
+  },
+  {
+    "char": "二",
+    "pinyin": "èr",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "三",
+    "pinyin": "sān",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "四",
+    "pinyin": "sì",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "五",
+    "pinyin": "wǔ",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "上",
+    "pinyin": "shàng",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "下",
+    "pinyin": "xià",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "口",
+    "pinyin": "kǒu",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "耳",
+    "pinyin": "ěr",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "目",
+    "pinyin": "mù",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "手",
+    "pinyin": "shǒu",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "足",
+    "pinyin": "zú",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "站",
+    "pinyin": "zhàn",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "坐",
+    "pinyin": "zuò",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "日",
+    "pinyin": "rì",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "月",
+    "pinyin": "yuè",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "水",
+    "pinyin": "shuǐ",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "火",
+    "pinyin": "huǒ",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "山",
+    "pinyin": "shān",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "石",
+    "pinyin": "shí",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "田",
+    "pinyin": "tián",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "禾",
+    "pinyin": "hé",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "对",
+    "pinyin": "duì",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "云",
+    "pinyin": "yún",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "雨",
+    "pinyin": "yǔ",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "风",
+    "pinyin": "fēng",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "花",
+    "pinyin": "huā",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "鸟",
+    "pinyin": "niǎo",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "虫",
+    "pinyin": "chóng",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "六",
+    "pinyin": "liù",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "七",
+    "pinyin": "qī",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "八",
+    "pinyin": "bā",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "九",
+    "pinyin": "jiǔ",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "十",
+    "pinyin": "shí",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "爸",
+    "pinyin": "bà",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "妈",
+    "pinyin": "mā",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "马",
+    "pinyin": "mǎ",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "土",
+    "pinyin": "tǔ",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "不",
+    "pinyin": "bú",
+    "word": "不要",
+    "part": "基础篇"
+  },
+  {
+    "char": "画",
+    "pinyin": "huà",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "打",
+    "pinyin": "dǎ",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "棋",
+    "pinyin": "qí",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "鸡",
+    "pinyin": "jī",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "字",
+    "pinyin": "zì",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "词",
+    "pinyin": "cí",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "语",
+    "pinyin": "yǔ",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "句",
+    "pinyin": "jù",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "子",
+    "pinyin": "zi",
+    "word": "孩子",
+    "part": "基础篇"
+  },
+  {
+    "char": "桌",
+    "pinyin": "zhuō",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "纸",
+    "pinyin": "zhǐ",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "文",
+    "pinyin": "wén",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "数",
+    "pinyin": "shù",
+    "word": "数学",
+    "part": "基础篇"
+  },
+  {
+    "char": "学",
+    "pinyin": "xué",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "音",
+    "pinyin": "yīn",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "乐",
+    "pinyin": "lè",
+    "word": "快乐",
+    "part": "基础篇"
+  },
+  {
+    "char": "妹",
+    "pinyin": "mèi",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "奶",
+    "pinyin": "nǎi",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "小",
+    "pinyin": "xiǎo",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "桥",
+    "pinyin": "qiáo",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "台",
+    "pinyin": "tái",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "雪",
+    "pinyin": "xuě",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "儿",
+    "pinyin": "ér",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "白",
+    "pinyin": "bái",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "草",
+    "pinyin": "cǎo",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "家",
+    "pinyin": "jiā",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "是",
+    "pinyin": "shì",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "车",
+    "pinyin": "chē",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "路",
+    "pinyin": "lù",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "灯",
+    "pinyin": "dēng",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "走",
+    "pinyin": "zǒu",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "秋",
+    "pinyin": "qiū",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "气",
+    "pinyin": "qì",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "了",
+    "pinyin": "le",
+    "word": "好了",
+    "part": "基础篇"
+  },
+  {
+    "char": "树",
+    "pinyin": "shù",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "叶",
+    "pinyin": "yè",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "片",
+    "pinyin": "piàn",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "大",
+    "pinyin": "dà",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "飞",
+    "pinyin": "fēi",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "会",
+    "pinyin": "huì",
+    "word": "开会",
+    "part": "基础篇"
+  },
+  {
+    "char": "个",
+    "pinyin": "gè",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "的",
+    "pinyin": "de",
+    "word": "我的",
+    "part": "基础篇"
+  },
+  {
+    "char": "船",
+    "pinyin": "chuán",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "两",
+    "pinyin": "liǎng",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "头",
+    "pinyin": "tóu",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "在",
+    "pinyin": "zài",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "里",
+    "pinyin": "lǐ",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "看",
+    "pinyin": "kàn",
+    "word": "看见",
+    "part": "基础篇"
+  },
+  {
+    "char": "见",
+    "pinyin": "jiàn",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "闪",
+    "pinyin": "shǎn",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "星",
+    "pinyin": "xīng",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "江",
+    "pinyin": "jiāng",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "南",
+    "pinyin": "nán",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "可",
+    "pinyin": "kě",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "采",
+    "pinyin": "cǎi",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "莲",
+    "pinyin": "lián",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "鱼",
+    "pinyin": "yú",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "东",
+    "pinyin": "dōng",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "西",
+    "pinyin": "xī",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "北",
+    "pinyin": "běi",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "尖",
+    "pinyin": "jiān",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "说",
+    "pinyin": "shuō",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "春",
+    "pinyin": "chūn",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "青",
+    "pinyin": "qīng",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "蛙",
+    "pinyin": "wā",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "夏",
+    "pinyin": "xià",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "弯",
+    "pinyin": "wān",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "皮",
+    "pinyin": "pí",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "冬",
+    "pinyin": "dōng",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "男",
+    "pinyin": "nán",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "女",
+    "pinyin": "nǚ",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "开",
+    "pinyin": "kāi",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "关",
+    "pinyin": "guān",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "正",
+    "pinyin": "zhèng",
+    "word": "正在",
+    "part": "基础篇"
+  },
+  {
+    "char": "反",
+    "pinyin": "fǎn",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "远",
+    "pinyin": "yuǎn",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "有",
+    "pinyin": "yǒu",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "色",
+    "pinyin": "sè",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "近",
+    "pinyin": "jìn",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "听",
+    "pinyin": "tīng",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "无",
+    "pinyin": "wú",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "声",
+    "pinyin": "shēng",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "去",
+    "pinyin": "qù",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "还",
+    "pinyin": "hái",
+    "word": "还有",
+    "part": "基础篇"
+  },
+  {
+    "char": "来",
+    "pinyin": "lái",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "多",
+    "pinyin": "duō",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "少",
+    "pinyin": "shǎo",
+    "word": "多少",
+    "part": "基础篇"
+  },
+  {
+    "char": "黄",
+    "pinyin": "huáng",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "牛",
+    "pinyin": "niú",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "只",
+    "pinyin": "zhī",
+    "word": "一只",
+    "part": "基础篇"
+  },
+  {
+    "char": "猫",
+    "pinyin": "māo",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "边",
+    "pinyin": "biān",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "鸭",
+    "pinyin": "yā",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "苹",
+    "pinyin": "píng",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "果",
+    "pinyin": "guǒ",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "杏",
+    "pinyin": "xìng",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "桃",
+    "pinyin": "táo",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "书",
+    "pinyin": "shū",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "包",
+    "pinyin": "bāo",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "尺",
+    "pinyin": "chǐ",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "作",
+    "pinyin": "zuò",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "业",
+    "pinyin": "yè",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "本",
+    "pinyin": "běn",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "笔",
+    "pinyin": "bǐ",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "刀",
+    "pinyin": "dāo",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "课",
+    "pinyin": "kè",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "早",
+    "pinyin": "zǎo",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "校",
+    "pinyin": "xiào",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "明",
+    "pinyin": "míng",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "力",
+    "pinyin": "lì",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "尘",
+    "pinyin": "chén",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "从",
+    "pinyin": "cóng",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "众",
+    "pinyin": "zhòng",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "双",
+    "pinyin": "shuāng",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "木",
+    "pinyin": "mù",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "林",
+    "pinyin": "lín",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "森",
+    "pinyin": "sēn",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "条",
+    "pinyin": "tiáo",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "心",
+    "pinyin": "xīn",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "升",
+    "pinyin": "shēng",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "国",
+    "pinyin": "guó",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "旗",
+    "pinyin": "qí",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "中",
+    "pinyin": "zhōng",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "红",
+    "pinyin": "hóng",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "歌",
+    "pinyin": "gē",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "起",
+    "pinyin": "qǐ",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "么",
+    "pinyin": "me",
+    "word": "什么",
+    "part": "基础篇"
+  },
+  {
+    "char": "美",
+    "pinyin": "měi",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "丽",
+    "pinyin": "lì",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "立",
+    "pinyin": "lì",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "午",
+    "pinyin": "wǔ",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "晚",
+    "pinyin": "wǎn",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "昨",
+    "pinyin": "zuó",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "今",
+    "pinyin": "jīn",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "年",
+    "pinyin": "nián",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "影",
+    "pinyin": "yǐng",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "前",
+    "pinyin": "qián",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "后",
+    "pinyin": "hòu",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "黑",
+    "pinyin": "hēi",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "狗",
+    "pinyin": "gǒu",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "左",
+    "pinyin": "zuǒ",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "右",
+    "pinyin": "yòu",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "它",
+    "pinyin": "tā",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "好",
+    "pinyin": "hǎo",
+    "word": "好人",
+    "part": "基础篇"
+  },
+  {
+    "char": "朋",
+    "pinyin": "péng",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "友",
+    "pinyin": "yǒu",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "比",
+    "pinyin": "bǐ",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "尾",
+    "pinyin": "wěi",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "巴",
+    "pinyin": "bā",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "谁",
+    "pinyin": "shuí",
+    "word": "谁来",
+    "part": "基础篇"
+  },
+  {
+    "char": "长",
+    "pinyin": "cháng",
+    "word": "长短",
+    "part": "基础篇"
+  },
+  {
+    "char": "短",
+    "pinyin": "duǎn",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "把",
+    "pinyin": "bǎ",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "伞",
+    "pinyin": "sǎn",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "兔",
+    "pinyin": "tù",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "最",
+    "pinyin": "zuì",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "公",
+    "pinyin": "gōng",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "写",
+    "pinyin": "xiě",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "诗",
+    "pinyin": "shī",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "点",
+    "pinyin": "diǎn",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "要",
+    "pinyin": "yào",
+    "word": "需要",
+    "part": "基础篇"
+  },
+  {
+    "char": "过",
+    "pinyin": "guò",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "给",
+    "pinyin": "gěi",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "当",
+    "pinyin": "dāng",
+    "word": "当时",
+    "part": "基础篇"
+  },
+  {
+    "char": "串",
+    "pinyin": "chuàn",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "们",
+    "pinyin": "men",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "以",
+    "pinyin": "yǐ",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "成",
+    "pinyin": "chéng",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "彩",
+    "pinyin": "cǎi",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "半",
+    "pinyin": "bàn",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "空",
+    "pinyin": "kōng",
+    "word": "天空",
+    "part": "基础篇"
+  },
+  {
+    "char": "问",
+    "pinyin": "wèn",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "到",
+    "pinyin": "dào",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "方",
+    "pinyin": "fāng",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "没",
+    "pinyin": "méi",
+    "word": "没有",
+    "part": "基础篇"
+  },
+  {
+    "char": "更",
+    "pinyin": "gèng",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "绿",
+    "pinyin": "lǜ",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "出",
+    "pinyin": "chū",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "睡",
+    "pinyin": "shuì",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "那",
+    "pinyin": "nà",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "海",
+    "pinyin": "hǎi",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "真",
+    "pinyin": "zhēn",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "老",
+    "pinyin": "lǎo",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "师",
+    "pinyin": "shī",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "吗",
+    "pinyin": "ma",
+    "word": "好吗",
+    "part": "基础篇"
+  },
+  {
+    "char": "同",
+    "pinyin": "tóng",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "什",
+    "pinyin": "shén",
+    "word": "什么",
+    "part": "基础篇"
+  },
+  {
+    "char": "才",
+    "pinyin": "cái",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "亮",
+    "pinyin": "liàng",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "时",
+    "pinyin": "shí",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "候",
+    "pinyin": "hòu",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "觉",
+    "pinyin": "jiào",
+    "word": "睡觉",
+    "part": "基础篇"
+  },
+  {
+    "char": "得",
+    "pinyin": "dé",
+    "word": "跑得快",
+    "part": "基础篇"
+  },
+  {
+    "char": "自",
+    "pinyin": "zì",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "己",
+    "pinyin": "jǐ",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "很",
+    "pinyin": "hěn",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "穿",
+    "pinyin": "chuān",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "衣",
+    "pinyin": "yī",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "服",
+    "pinyin": "fú",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "门",
+    "pinyin": "mén",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "快",
+    "pinyin": "kuài",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "蓝",
+    "pinyin": "lán",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "又",
+    "pinyin": "yòu",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "笑",
+    "pinyin": "xiào",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "着",
+    "pinyin": "zhe",
+    "word": "看着",
+    "part": "基础篇"
+  },
+  {
+    "char": "向",
+    "pinyin": "xiàng",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "和",
+    "pinyin": "hé",
+    "word": "和平",
+    "part": "基础篇"
+  },
+  {
+    "char": "贝",
+    "pinyin": "bèi",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "娃",
+    "pinyin": "wá",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "挂",
+    "pinyin": "guà",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "活",
+    "pinyin": "huó",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "金",
+    "pinyin": "jīn",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "哥",
+    "pinyin": "gē",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "姐",
+    "pinyin": "jiě",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "弟",
+    "pinyin": "dì",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "叔",
+    "pinyin": "shū",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "爷",
+    "pinyin": "yé",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "群",
+    "pinyin": "qún",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "竹",
+    "pinyin": "zhú",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "牙",
+    "pinyin": "yá",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "用",
+    "pinyin": "yòng",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "几",
+    "pinyin": "jǐ",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "步",
+    "pinyin": "bù",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "为",
+    "pinyin": "wèi",
+    "word": "因为",
+    "part": "基础篇"
+  },
+  {
+    "char": "参",
+    "pinyin": "cān",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "加",
+    "pinyin": "jiā",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "洞",
+    "pinyin": "dòng",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "乌",
+    "pinyin": "wū",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "鸦",
+    "pinyin": "yā",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "处",
+    "pinyin": "chù",
+    "word": "到处",
+    "part": "基础篇"
+  },
+  {
+    "char": "找",
+    "pinyin": "zhǎo",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "办",
+    "pinyin": "bàn",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "旁",
+    "pinyin": "páng",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "许",
+    "pinyin": "xǔ",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "法",
+    "pinyin": "fǎ",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "放",
+    "pinyin": "fàng",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "进",
+    "pinyin": "jìn",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "高",
+    "pinyin": "gāo",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "住",
+    "pinyin": "zhù",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "孩",
+    "pinyin": "hái",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "玩",
+    "pinyin": "wán",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "吧",
+    "pinyin": "ba",
+    "word": "好吧",
+    "part": "基础篇"
+  },
+  {
+    "char": "发",
+    "pinyin": "fā",
+    "word": "发现",
+    "part": "基础篇"
+  },
+  {
+    "char": "芽",
+    "pinyin": "yá",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "爬",
+    "pinyin": "pá",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "呀",
+    "pinyin": "ya",
+    "word": "好呀",
+    "part": "基础篇"
+  },
+  {
+    "char": "久",
+    "pinyin": "jiǔ",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "回",
+    "pinyin": "huí",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "全",
+    "pinyin": "quán",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "变",
+    "pinyin": "biàn",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "工",
+    "pinyin": "gōng",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "厂",
+    "pinyin": "chǎng",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "医",
+    "pinyin": "yī",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "院",
+    "pinyin": "yuàn",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "生",
+    "pinyin": "shēng",
+    "word": "",
+    "part": "基础篇"
+  },
+  {
+    "char": "霜",
+    "pinyin": "shuāng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "吹",
+    "pinyin": "chuī",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "落",
+    "pinyin": "luò",
+    "word": "落下",
+    "part": "进阶篇"
+  },
+  {
+    "char": "降",
+    "pinyin": "jiàng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "飘",
+    "pinyin": "piāo",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "游",
+    "pinyin": "yóu",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "池",
+    "pinyin": "chí",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "入",
+    "pinyin": "rù",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "姓",
+    "pinyin": "xìng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "氏",
+    "pinyin": "shì",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "李",
+    "pinyin": "lǐ",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "张",
+    "pinyin": "zhāng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "古",
+    "pinyin": "gǔ",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "胡",
+    "pinyin": "hú",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "吴",
+    "pinyin": "wú",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "赵",
+    "pinyin": "zhào",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "钱",
+    "pinyin": "qián",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "孙",
+    "pinyin": "sūn",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "周",
+    "pinyin": "zhōu",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "王",
+    "pinyin": "wáng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "官",
+    "pinyin": "guān",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "清",
+    "pinyin": "qīng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "晴",
+    "pinyin": "qíng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "眼",
+    "pinyin": "yǎn",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "睛",
+    "pinyin": "jīng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "保",
+    "pinyin": "bǎo",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "护",
+    "pinyin": "hù",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "害",
+    "pinyin": "hài",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "做",
+    "pinyin": "zuò",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "事",
+    "pinyin": "shì",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "情",
+    "pinyin": "qíng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "请",
+    "pinyin": "qǐng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "让",
+    "pinyin": "ràng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "病",
+    "pinyin": "bìng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "相",
+    "pinyin": "xiāng",
+    "word": "相信",
+    "part": "进阶篇"
+  },
+  {
+    "char": "遇",
+    "pinyin": "yù",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "喜",
+    "pinyin": "xǐ",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "欢",
+    "pinyin": "huān",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "怕",
+    "pinyin": "pà",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "攻",
+    "pinyin": "gōng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "言",
+    "pinyin": "yán",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "互",
+    "pinyin": "hù",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "令",
+    "pinyin": "lìng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "动",
+    "pinyin": "dòng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "万",
+    "pinyin": "wàn",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "纯",
+    "pinyin": "chún",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "净",
+    "pinyin": "jìng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "阴",
+    "pinyin": "yīn",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "雷",
+    "pinyin": "léi",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "电",
+    "pinyin": "diàn",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "阵",
+    "pinyin": "zhèn",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "冰",
+    "pinyin": "bīng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "冻",
+    "pinyin": "dòng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "夹",
+    "pinyin": "jiá",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "吃",
+    "pinyin": "chī",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "忘",
+    "pinyin": "wàng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "井",
+    "pinyin": "jǐng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "村",
+    "pinyin": "cūn",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "叫",
+    "pinyin": "jiào",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "毛",
+    "pinyin": "máo",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "主",
+    "pinyin": "zhǔ",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "席",
+    "pinyin": "xí",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "乡",
+    "pinyin": "xiāng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "亲",
+    "pinyin": "qīn",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "战",
+    "pinyin": "zhàn",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "士",
+    "pinyin": "shì",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "面",
+    "pinyin": "miàn",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "想",
+    "pinyin": "xiǎng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "告",
+    "pinyin": "gào",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "诉",
+    "pinyin": "sù",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "就",
+    "pinyin": "jiù",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "京",
+    "pinyin": "jīng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "城",
+    "pinyin": "chéng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "安",
+    "pinyin": "ān",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "广",
+    "pinyin": "guǎng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "非",
+    "pinyin": "fēi",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "常",
+    "pinyin": "cháng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "壮",
+    "pinyin": "zhuàng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "观",
+    "pinyin": "guān",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "宽",
+    "pinyin": "kuān",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "太",
+    "pinyin": "tài",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "阳",
+    "pinyin": "yáng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "道",
+    "pinyin": "dào",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "送",
+    "pinyin": "sòng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "忙",
+    "pinyin": "máng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "尝",
+    "pinyin": "cháng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "香",
+    "pinyin": "xiāng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "甜",
+    "pinyin": "tián",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "温",
+    "pinyin": "wēn",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "暖",
+    "pinyin": "nuǎn",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "该",
+    "pinyin": "gāi",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "颜",
+    "pinyin": "yán",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "因",
+    "pinyin": "yīn",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "辆",
+    "pinyin": "liàng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "匹",
+    "pinyin": "pǐ",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "册",
+    "pinyin": "cè",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "支",
+    "pinyin": "zhī",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "铅",
+    "pinyin": "qiān",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "棵",
+    "pinyin": "kē",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "架",
+    "pinyin": "jià",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "块",
+    "pinyin": "kuài",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "捉",
+    "pinyin": "zhuō",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "急",
+    "pinyin": "jí",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "直",
+    "pinyin": "zhí",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "河",
+    "pinyin": "hé",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "也",
+    "pinyin": "yě",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "行",
+    "pinyin": "xíng",
+    "word": "行走",
+    "part": "进阶篇"
+  },
+  {
+    "char": "死",
+    "pinyin": "sǐ",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "信",
+    "pinyin": "xìn",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "跟",
+    "pinyin": "gēn",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "忽",
+    "pinyin": "hū",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "喊",
+    "pinyin": "hǎn",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "身",
+    "pinyin": "shēn",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "这",
+    "pinyin": "zhè",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "窝",
+    "pinyin": "wō",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "孤",
+    "pinyin": "gū",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "单",
+    "pinyin": "dān",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "种",
+    "pinyin": "zhǒng",
+    "word": "种子",
+    "part": "进阶篇"
+  },
+  {
+    "char": "都",
+    "pinyin": "dōu",
+    "word": "都有",
+    "part": "进阶篇"
+  },
+  {
+    "char": "邻",
+    "pinyin": "lín",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "居",
+    "pinyin": "jū",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "招",
+    "pinyin": "zhāo",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "呼",
+    "pinyin": "hū",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "怎",
+    "pinyin": "zěn",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "独",
+    "pinyin": "dú",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "跳",
+    "pinyin": "tiào",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "绳",
+    "pinyin": "shéng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "讲",
+    "pinyin": "jiǎng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "羽",
+    "pinyin": "yǔ",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "球",
+    "pinyin": "qiú",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "戏",
+    "pinyin": "xì",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "排",
+    "pinyin": "pái",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "篮",
+    "pinyin": "lán",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "连",
+    "pinyin": "lián",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "运",
+    "pinyin": "yùn",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "静",
+    "pinyin": "jìng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "夜",
+    "pinyin": "yè",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "思",
+    "pinyin": "sī",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "床",
+    "pinyin": "chuáng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "光",
+    "pinyin": "guāng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "疑",
+    "pinyin": "yí",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "举",
+    "pinyin": "jǔ",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "望",
+    "pinyin": "wàng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "低",
+    "pinyin": "dī",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "故",
+    "pinyin": "gù",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "胆",
+    "pinyin": "dǎn",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "敢",
+    "pinyin": "gǎn",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "往",
+    "pinyin": "wǎng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "外",
+    "pinyin": "wài",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "勇",
+    "pinyin": "yǒng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "窗",
+    "pinyin": "chuāng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "乱",
+    "pinyin": "luàn",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "偏",
+    "pinyin": "piān",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "散",
+    "pinyin": "sàn",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "原",
+    "pinyin": "yuán",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "像",
+    "pinyin": "xiàng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "微",
+    "pinyin": "wēi",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "再",
+    "pinyin": "zài",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "端",
+    "pinyin": "duān",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "粽",
+    "pinyin": "zòng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "节",
+    "pinyin": "jié",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "总",
+    "pinyin": "zǒng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "米",
+    "pinyin": "mǐ",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "间",
+    "pinyin": "jiān",
+    "word": "中间",
+    "part": "进阶篇"
+  },
+  {
+    "char": "分",
+    "pinyin": "fēn",
+    "word": "分开",
+    "part": "进阶篇"
+  },
+  {
+    "char": "样",
+    "pinyin": "yàng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "豆",
+    "pinyin": "dòu",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "肉",
+    "pinyin": "ròu",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "带",
+    "pinyin": "dài",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "传",
+    "pinyin": "chuán",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "念",
+    "pinyin": "niàn",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "虹",
+    "pinyin": "hóng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "座",
+    "pinyin": "zuò",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "浇",
+    "pinyin": "jiāo",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "如",
+    "pinyin": "rú",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "提",
+    "pinyin": "tí",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "洒",
+    "pinyin": "sǎ",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "挑",
+    "pinyin": "tiāo",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "兴",
+    "pinyin": "xìng",
+    "word": "高兴",
+    "part": "进阶篇"
+  },
+  {
+    "char": "镜",
+    "pinyin": "jìng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "拿",
+    "pinyin": "ná",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "照",
+    "pinyin": "zhào",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "千",
+    "pinyin": "qiān",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "裙",
+    "pinyin": "qún",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "眉",
+    "pinyin": "méi",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "鼻",
+    "pinyin": "bí",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "嘴",
+    "pinyin": "zuǐ",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "脖",
+    "pinyin": "bó",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "臂",
+    "pinyin": "bì",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "肚",
+    "pinyin": "dù",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "腿",
+    "pinyin": "tuǐ",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "脚",
+    "pinyin": "jiǎo",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "蜻",
+    "pinyin": "qīng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "蜓",
+    "pinyin": "tíng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "迷",
+    "pinyin": "mí",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "藏",
+    "pinyin": "cáng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "造",
+    "pinyin": "zào",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "蚂",
+    "pinyin": "mǎ",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "蚁",
+    "pinyin": "yǐ",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "食",
+    "pinyin": "shí",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "粮",
+    "pinyin": "liáng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "蜘",
+    "pinyin": "zhī",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "蛛",
+    "pinyin": "zhū",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "网",
+    "pinyin": "wǎng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "圆",
+    "pinyin": "yuán",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "严",
+    "pinyin": "yán",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "寒",
+    "pinyin": "hán",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "酷",
+    "pinyin": "kù",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "暑",
+    "pinyin": "shǔ",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "凉",
+    "pinyin": "liáng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "晨",
+    "pinyin": "chén",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "细",
+    "pinyin": "xì",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "朝",
+    "pinyin": "cháo",
+    "word": "朝阳",
+    "part": "进阶篇"
+  },
+  {
+    "char": "霞",
+    "pinyin": "xiá",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "夕",
+    "pinyin": "xī",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "柳",
+    "pinyin": "liǔ",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "杨",
+    "pinyin": "yáng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "操",
+    "pinyin": "cāo",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "场",
+    "pinyin": "chǎng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "拔",
+    "pinyin": "bá",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "拍",
+    "pinyin": "pāi",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "跑",
+    "pinyin": "pǎo",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "踢",
+    "pinyin": "tī",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "铃",
+    "pinyin": "líng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "热",
+    "pinyin": "rè",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "闹",
+    "pinyin": "nào",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "锻",
+    "pinyin": "duàn",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "炼",
+    "pinyin": "liàn",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "体",
+    "pinyin": "tǐ",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "之",
+    "pinyin": "zhī",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "初",
+    "pinyin": "chū",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "性",
+    "pinyin": "xìng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "善",
+    "pinyin": "shàn",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "习",
+    "pinyin": "xí",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "教",
+    "pinyin": "jiào",
+    "word": "教师",
+    "part": "进阶篇"
+  },
+  {
+    "char": "贵",
+    "pinyin": "guì",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "专",
+    "pinyin": "zhuān",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "幼",
+    "pinyin": "yòu",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "玉",
+    "pinyin": "yù",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "器",
+    "pinyin": "qì",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "知",
+    "pinyin": "zhī",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "义",
+    "pinyin": "yì",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "饭",
+    "pinyin": "fàn",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "能",
+    "pinyin": "néng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "饱",
+    "pinyin": "bǎo",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "茶",
+    "pinyin": "chá",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "泡",
+    "pinyin": "pào",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "轻",
+    "pinyin": "qīng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "鞭",
+    "pinyin": "biān",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "炮",
+    "pinyin": "pào",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "首",
+    "pinyin": "shǒu",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "踪",
+    "pinyin": "zōng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "迹",
+    "pinyin": "jì",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "浮",
+    "pinyin": "fú",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "萍",
+    "pinyin": "píng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "泉",
+    "pinyin": "quán",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "流",
+    "pinyin": "liú",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "爱",
+    "pinyin": "ài",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "柔",
+    "pinyin": "róu",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "荷",
+    "pinyin": "hé",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "露",
+    "pinyin": "lù",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "角",
+    "pinyin": "jiǎo",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "珠",
+    "pinyin": "zhū",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "摇",
+    "pinyin": "yáo",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "躺",
+    "pinyin": "tǎng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "晶",
+    "pinyin": "jīng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "停",
+    "pinyin": "tíng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "机",
+    "pinyin": "jī",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "展",
+    "pinyin": "zhǎn",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "透",
+    "pinyin": "tòu",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "翅",
+    "pinyin": "chì",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "膀",
+    "pinyin": "bǎng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "唱",
+    "pinyin": "chàng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "朵",
+    "pinyin": "duǒ",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "腰",
+    "pinyin": "yāo",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "坡",
+    "pinyin": "pō",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "沉",
+    "pinyin": "chén",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "伸",
+    "pinyin": "shēn",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "潮",
+    "pinyin": "cháo",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "湿",
+    "pinyin": "shī",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "呢",
+    "pinyin": "ne",
+    "word": "你呢",
+    "part": "进阶篇"
+  },
+  {
+    "char": "闷",
+    "pinyin": "mēn",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "消",
+    "pinyin": "xiāo",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "息",
+    "pinyin": "xī",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "搬",
+    "pinyin": "bān",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "响",
+    "pinyin": "xiǎng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "棍",
+    "pinyin": "gùn",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "汤",
+    "pinyin": "tāng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "扇",
+    "pinyin": "shàn",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "椅",
+    "pinyin": "yǐ",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "萤",
+    "pinyin": "yíng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "牵",
+    "pinyin": "qiān",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "织",
+    "pinyin": "zhī",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "斗",
+    "pinyin": "dòu",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "具",
+    "pinyin": "jù",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "次",
+    "pinyin": "cì",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "丢",
+    "pinyin": "diū",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "哪",
+    "pinyin": "nǎ",
+    "word": "哪里",
+    "part": "进阶篇"
+  },
+  {
+    "char": "新",
+    "pinyin": "xīn",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "每",
+    "pinyin": "měi",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "平",
+    "pinyin": "píng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "她",
+    "pinyin": "tā",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "些",
+    "pinyin": "xiē",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "仔",
+    "pinyin": "zǎi",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "所",
+    "pinyin": "suǒ",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "伙",
+    "pinyin": "huǒ",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "伴",
+    "pinyin": "bàn",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "钟",
+    "pinyin": "zhōng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "丁",
+    "pinyin": "dīng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "元",
+    "pinyin": "yuán",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "迟",
+    "pinyin": "chí",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "洗",
+    "pinyin": "xǐ",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "背",
+    "pinyin": "bèi",
+    "word": "背书",
+    "part": "进阶篇"
+  },
+  {
+    "char": "刚",
+    "pinyin": "gāng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "共",
+    "pinyin": "gòng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "汽",
+    "pinyin": "qì",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "决",
+    "pinyin": "jué",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "定",
+    "pinyin": "dìng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "已",
+    "pinyin": "yǐ",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "经",
+    "pinyin": "jīng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "物",
+    "pinyin": "wù",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "虎",
+    "pinyin": "hǔ",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "熊",
+    "pinyin": "xióng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "通",
+    "pinyin": "tōng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "注",
+    "pinyin": "zhù",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "意",
+    "pinyin": "yì",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "遍",
+    "pinyin": "biàn",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "百",
+    "pinyin": "bǎi",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "舌",
+    "pinyin": "shé",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "鬼",
+    "pinyin": "guǐ",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "脸",
+    "pinyin": "liǎn",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "准",
+    "pinyin": "zhǔn",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "第",
+    "pinyin": "dì",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "猴",
+    "pinyin": "hóu",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "结",
+    "pinyin": "jié",
+    "word": "结果",
+    "part": "进阶篇"
+  },
+  {
+    "char": "掰",
+    "pinyin": "bāi",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "扛",
+    "pinyin": "káng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "满",
+    "pinyin": "mǎn",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "扔",
+    "pinyin": "rēng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "摘",
+    "pinyin": "zhāi",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "捧",
+    "pinyin": "pěng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "瓜",
+    "pinyin": "guā",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "抱",
+    "pinyin": "bào",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "蹦",
+    "pinyin": "bèng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "追",
+    "pinyin": "zhuī",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "吵",
+    "pinyin": "chǎo",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "胖",
+    "pinyin": "pàng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "岁",
+    "pinyin": "suì",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "现",
+    "pinyin": "xiàn",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "票",
+    "pinyin": "piào",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "交",
+    "pinyin": "jiāo",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "弓",
+    "pinyin": "gōng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "甘",
+    "pinyin": "gān",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "棉",
+    "pinyin": "mián",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "娘",
+    "pinyin": "niáng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "治",
+    "pinyin": "zhì",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "燕",
+    "pinyin": "yàn",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "别",
+    "pinyin": "bié",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "干",
+    "pinyin": "gān",
+    "word": "干净",
+    "part": "进阶篇"
+  },
+  {
+    "char": "然",
+    "pinyin": "rán",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "奇",
+    "pinyin": "qí",
+    "word": "奇怪",
+    "part": "进阶篇"
+  },
+  {
+    "char": "颗",
+    "pinyin": "kē",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "瓢",
+    "pinyin": "piáo",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "碧",
+    "pinyin": "bì",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "吐",
+    "pinyin": "tǔ",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "啦",
+    "pinyin": "lā",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "咕",
+    "pinyin": "gū",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "咚",
+    "pinyin": "dōng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "熟",
+    "pinyin": "shú",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "掉",
+    "pinyin": "diào",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "吓",
+    "pinyin": "xià",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "羊",
+    "pinyin": "yáng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "鹿",
+    "pinyin": "lù",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "逃",
+    "pinyin": "táo",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "命",
+    "pinyin": "mìng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "象",
+    "pinyin": "xiàng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "野",
+    "pinyin": "yě",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "拦",
+    "pinyin": "lán",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "领",
+    "pinyin": "lǐng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "壁",
+    "pinyin": "bì",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "借",
+    "pinyin": "jiè",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "墙",
+    "pinyin": "qiáng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "蚊",
+    "pinyin": "wén",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "咬",
+    "pinyin": "yǎo",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "断",
+    "pinyin": "duàn",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "您",
+    "pinyin": "nín",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "拨",
+    "pinyin": "bō",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "甩",
+    "pinyin": "shuǎi",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "赶",
+    "pinyin": "gǎn",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "房",
+    "pinyin": "fáng",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "傻",
+    "pinyin": "shǎ",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "转",
+    "pinyin": "zhuǎn",
+    "word": "转身",
+    "part": "进阶篇"
+  },
+  {
+    "char": "卫",
+    "pinyin": "wèi",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "刷",
+    "pinyin": "shuā",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "梳",
+    "pinyin": "shū",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "巾",
+    "pinyin": "jīn",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "擦",
+    "pinyin": "cā",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "皂",
+    "pinyin": "zào",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "澡",
+    "pinyin": "zǎo",
+    "word": "",
+    "part": "进阶篇"
+  },
+  {
+    "char": "盆",
+    "pinyin": "pén",
+    "word": "",
+    "part": "进阶篇"
+  }
+]

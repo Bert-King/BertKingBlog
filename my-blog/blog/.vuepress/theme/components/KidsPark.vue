@@ -5,7 +5,7 @@
       <h1>{{ t('儿童乐园', 'Kids’ Park') }}<span>🌈</span></h1>
       <p>{{ t('每一次尝试，都是一点点成长。', 'Every little try is a step forward.') }}</p>
     </header>
-    <nav class="kids-game-cards" :aria-label="t('选择字母游戏', 'Choose a letter game')">
+    <nav class="kids-game-cards" :aria-label="t('选择学习游戏', 'Choose a learning game')">
       <a href="#alphabet-practice"
         ><span>🔤</span>
         <div>
@@ -27,6 +27,18 @@
         <div>
           <strong>{{ t('青蛙过河', 'Frog River') }}</strong>
           <p>{{ t('认荷叶 · 跳一跳 · 一起到对岸', 'Find lily pads · Hop across the river') }}</p>
+        </div>
+        <b>↗</b></router-link
+      >
+      <router-link to="/kids/hanzi/"
+        ><span>🌱</span>
+        <div>
+          <strong>{{ t('汉字小花园', 'Hanzi Garden') }}</strong>
+          <p>
+            {{
+              t('700 字参考字库 · 听读音 · 识字闯关', '700 reference characters · Listen · Play')
+            }}
+          </p>
         </div>
         <b>↗</b></router-link
       >

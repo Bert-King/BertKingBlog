@@ -2760,3 +2760,331 @@ input:focus-visible {
   --rust-editor-bg: var(--code);
   --rust-editor-ink: #e8eae7;
 }
+
+.hanzi-garden {
+  max-width: 1080px;
+  margin: 32px auto;
+}
+.hanzi-intro {
+  text-align: center;
+  padding: 28px 0;
+}
+.hanzi-intro h1 {
+  font-size: clamp(28px, 5vw, 44px);
+  margin: 14px 0;
+  color: var(--accent);
+}
+.hanzi-intro p,
+.hanzi-notice {
+  color: var(--muted);
+}
+.hanzi-summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  background: var(--soft);
+  padding: 18px;
+  border-radius: 18px;
+  font-size: 14px;
+}
+.hanzi-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 28px 0 14px;
+}
+.hanzi-tabs button,
+.hanzi-mode select,
+.hanzi-filters select,
+.hanzi-filters input {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  background: var(--surface);
+  color: var(--ink);
+}
+.hanzi-tabs button[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+}
+.hanzi-notice {
+  font-size: 12px;
+  line-height: 1.9;
+}
+.hanzi-notice a,
+.hanzi-sources a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.hanzi-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  align-items: end;
+  margin: 25px 0;
+}
+.hanzi-filters label {
+  display: grid;
+  gap: 6px;
+  font-size: 12px;
+}
+.hanzi-filters input {
+  width: 210px;
+}
+.hanzi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(95px, 1fr));
+  gap: 12px;
+}
+.hanzi-grid button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  padding: 14px 6px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--surface);
+  min-height: 130px;
+}
+.hanzi-grid small {
+  color: var(--accent);
+  font-size: 14px;
+}
+.hanzi-grid strong {
+  font-family: 'Kaiti SC', KaiTi, serif;
+  font-size: 40px;
+  line-height: 1.6;
+}
+.hanzi-grid span {
+  font-size: 11px;
+  color: var(--muted);
+}
+.hanzi-grid i {
+  position: absolute;
+  right: 5px;
+  top: 2px;
+  font-style: normal;
+  font-size: 12px;
+}
+.hanzi-grid button.bloomed {
+  border: 2px solid var(--accent);
+}
+.hanzi-selected {
+  position: sticky;
+  bottom: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 15px;
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  border-radius: 15px;
+  padding: 12px 20px;
+  margin: 20px 0;
+  box-shadow: 0 5px 25px #0002;
+}
+.hanzi-selected strong {
+  font-size: 40px;
+}
+.hanzi-selected button,
+.hanzi-game button:not(.kids-primary),
+.hanzi-finish > button:not(.kids-primary) {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  min-height: 46px;
+  padding: 8px 14px;
+  background: var(--surface);
+  color: var(--ink);
+}
+.hanzi-lessons {
+  padding: 20px 0;
+}
+.hanzi-lessons > p {
+  color: var(--muted);
+  font-size: 13px;
+}
+.hanzi-mode {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+}
+.hanzi-levels {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+  gap: 14px;
+}
+.hanzi-levels button {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px;
+  display: grid;
+  gap: 10px;
+  text-align: left;
+}
+.hanzi-levels button:hover,
+.hanzi-grid button:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+.hanzi-levels span {
+  font-size: 20px;
+  letter-spacing: 2px;
+}
+.hanzi-levels small {
+  color: var(--muted);
+}
+.hanzi-game,
+.hanzi-finish {
+  background: var(--surface);
+  padding: clamp(20px, 4vw, 42px);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  margin: 25px 0;
+  text-align: center;
+}
+.hanzi-game-top {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 13px;
+}
+.hanzi-game-top progress {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--accent);
+}
+.hanzi-big {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin: 25px auto;
+}
+.hanzi-big strong {
+  font-family: 'Kaiti SC', KaiTi, serif;
+  font-size: 120px;
+  line-height: 1.4;
+  width: 180px;
+  background: linear-gradient(
+      90deg,
+      transparent 49.5%,
+      var(--line) 49.5%,
+      var(--line) 50%,
+      transparent 50%
+    ),
+    linear-gradient(transparent 49.5%, var(--line) 49.5%, var(--line) 50%, transparent 50%);
+  border: 1px solid var(--line);
+}
+.hanzi-big small,
+.hanzi-prompt {
+  font-size: 40px;
+  color: var(--accent);
+}
+.hanzi-game h2 {
+  font-size: 21px;
+  margin: 30px 0 15px;
+}
+.hanzi-prompt {
+  margin: 20px;
+}
+.hanzi-choices {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  max-width: 600px;
+  margin: 24px auto;
+}
+.hanzi-choices button {
+  font-family: 'Kaiti SC', KaiTi, serif;
+  font-size: 58px;
+  min-height: 110px !important;
+}
+.hanzi-choices button.correct {
+  border: 3px solid var(--accent);
+  background: var(--soft);
+}
+.hanzi-choices button.incorrect {
+  border: 2px dashed var(--accent);
+}
+.hanzi-choices button:disabled {
+  opacity: 1;
+}
+.hanzi-feedback {
+  min-height: 30px;
+  color: var(--accent);
+  font-size: 18px;
+}
+.hanzi-speak {
+  margin: 10px;
+}
+.hanzi-finish > span {
+  font-size: 72px;
+}
+.hanzi-finish button {
+  margin: 10px;
+}
+.hanzi-sources {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  margin-top: 30px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.hanzi-sources summary {
+  cursor: pointer;
+  color: var(--ink);
+  font-size: 14px;
+}
+.hanzi-sources p {
+  line-height: 1.9;
+}
+@media (max-width: 600px) {
+  .hanzi-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .hanzi-choices {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .hanzi-choices button {
+    font-size: 52px;
+    min-height: 95px !important;
+  }
+  .hanzi-game-top {
+    gap: 7px;
+  }
+  .hanzi-game-top button {
+    font-size: 11px;
+  }
+  .hanzi-tabs {
+    gap: 7px;
+  }
+  .hanzi-tabs button {
+    padding: 10px;
+    font-size: 12px;
+  }
+  .hanzi-summary {
+    gap: 10px;
+    font-size: 12px;
+  }
+  .hanzi-levels {
+    grid-template-columns: 1fr;
+  }
+  .hanzi-filters input {
+    width: 100%;
+  }
+  .hanzi-filters label:first-child {
+    width: 100%;
+  }
+  .hanzi-big strong {
+    font-size: 100px;
+    width: 150px;
+  }
+}
