@@ -1,8 +1,10 @@
+import RobotAlphabet from './components/RobotAlphabet.vue'
 import HanziGarden from './components/HanziGarden.vue'
 import TypingArcade from './components/TypingArcade.vue'
 import KidsPark from './components/KidsPark.vue'
 import RustRunner from './components/RustRunner.vue'
 export default ({ Vue }) => {
+  Vue.component('RobotAlphabet', RobotAlphabet)
   Vue.component('HanziGarden', HanziGarden)
   Vue.component('TypingArcade', TypingArcade)
   Vue.component('KidsPark', KidsPark)
