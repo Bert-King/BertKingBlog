@@ -1,0 +1,8 @@
+{
+  "text": "Good job! You're the best! Congratulations!",
+  "voice": "Samantha",
+  "locale": "en-US",
+  "rate_wpm": 155,
+  "method": "macOS speech synthesis; no sentence cropping",
+  "processing": "Leading silence removed, 70 ms lead-in, -18 LUFS, -2 dB true peak, MP3"
+}
