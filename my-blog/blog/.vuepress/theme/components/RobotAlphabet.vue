@@ -14,8 +14,8 @@
       <p>
         {{
           t(
-            '从 A 到 Z，陪哆啦美一步一步走到终点。',
-            'From A to Z, help Dorami reach the finish!'
+            '沿着小路穿过森林、湖泊和群山，陪哆啦美走进字母宫殿。',
+            'Follow the trail through the forest, lake and mountains to the alphabet palace!'
           )
         }}
       </p>
@@ -29,12 +29,47 @@
         ><button @click="restart">{{ t('重新开始', 'Restart') }}</button>
       </div>
       <div class="robot-landscape" aria-hidden="true">
-        <span class="robot-cloud cloud-left">☁</span><span class="robot-cloud cloud-right">☁</span
-        ><span class="robot-sun">☀</span>
-        <div class="robot-hill hill-one"></div>
-        <div class="robot-hill hill-two"></div>
-        <span class="robot-finish">🏁</span>
-        <div class="robot-walker" :style="{ left: 7 + (step / 26) * 83 + '%' }">
+        <svg class="adventure-map" viewBox="0 0 1000 620" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="adventure-sky" x2="0" y2="1"><stop stop-color="#95d9ed"/><stop offset="1" stop-color="#f8f4d9"/></linearGradient>
+            <linearGradient id="adventure-land" x2=".3" y2="1"><stop stop-color="#b5d995"/><stop offset="1" stop-color="#519d71"/></linearGradient>
+            <linearGradient id="adventure-water" x2=".6" y2="1"><stop stop-color="#72d6dd"/><stop offset="1" stop-color="#278fb5"/></linearGradient>
+            <linearGradient id="adventure-leaf"><stop stop-color="#80ba75"/><stop offset=".5" stop-color="#39865f"/><stop offset="1" stop-color="#23634e"/></linearGradient>
+            <linearGradient id="adventure-wall"><stop stop-color="#fff2cf"/><stop offset=".65" stop-color="#efd39e"/><stop offset="1" stop-color="#cba675"/></linearGradient>
+            <radialGradient id="adventure-glow"><stop stop-color="#fff5aa" stop-opacity=".85"/><stop offset="1" stop-color="#fff5aa" stop-opacity="0"/></radialGradient>
+            <g id="adventure-tree"><ellipse cy="9" rx="27" ry="10" fill="#174f41" opacity=".18"/><path d="M-5 0V-64H6V0" fill="#89654a"/><path d="M0-130C-62-100-45-55-26-52C-56-12 42-10 32-52C65-76 34-119 0-130" fill="url(#adventure-leaf)"/><path d="M-15-103Q-34-81-22-65" fill="none" stroke="#b7d990" stroke-width="6" stroke-linecap="round" opacity=".5"/></g>
+            <g id="adventure-tower"><path d="M-22 0V-75H22V0" fill="url(#adventure-wall)"/><ellipse cy="0" rx="22" ry="7" fill="#c49f74"/><path d="M-30-73 0-123 30-73Z" fill="#be6682"/><path d="M0-123 30-73H0Z" fill="#8d496f"/><path d="M-5-48Q0-58 5-48V-31H-5Z" fill="#567782"/><path d="M0-123V-149L26-140 0-133" fill="#edbc56" stroke="#ad7d48" stroke-width="2"/></g>
+          </defs>
+          <path fill="url(#adventure-sky)" d="M0 0H1000V620H0Z"/>
+          <circle cx="775" cy="85" r="100" fill="url(#adventure-glow)"/><circle cx="775" cy="85" r="32" fill="#fff2b5"/>
+          <g fill="#fff" opacity=".7"><path d="M56 85Q65 56 92 67Q121 32 145 69Q177 65 185 85Z"/><path d="M475 54Q493 24 519 42Q548 18 567 54Z"/></g>
+          <path d="M0 231 108 117 191 203 316 87 452 242 574 110 711 240 836 130 1000 223V620H0Z" fill="#8fb9ac"/>
+          <path d="m252 160 64-73 65 76-45-18-20 16-22-25Z" fill="#f5f3df"/>
+          <path d="M0 311Q155 198 318 275T650 244T1000 260V620H0Z" fill="#94bf87"/>
+          <path d="M0 343Q216 283 376 312T719 290T1000 307V620H0Z" fill="url(#adventure-land)"/>
+          <path d="M0 601Q300 555 530 598T1000 581V620H0Z" fill="#347759"/>
+          <ellipse cx="533" cy="408" rx="158" ry="75" fill="#448865"/>
+          <ellipse cx="533" cy="399" rx="151" ry="68" fill="url(#adventure-water)"/>
+          <g fill="none" stroke="#bcf2e5" stroke-width="3" opacity=".6"><path d="M417 398q35 8 65 0m83-29 45 0m-100 57q40 9 87-2m-157 17h36"/></g>
+          <path :d="routePath" fill="none" stroke="#42785b" stroke-width="44" stroke-linecap="round" transform="translate(0 8)"/>
+          <path :d="routePath" fill="none" stroke="#c7a979" stroke-width="35" stroke-linecap="round"/>
+          <path :d="routePath" fill="none" stroke="#f6ddb0" stroke-width="27" stroke-linecap="round"/>
+          <path d="M451 418 602 380" stroke="#765e43" stroke-width="38"/>
+          <path d="M451 413 602 375" stroke="#d7aa70" stroke-width="30"/>
+          <path v-for="n in 13" :key="'plank'+n" :d="'M'+(444+n*11)+' '+(400-n*2.8)+'l7 25'" stroke="#957047" stroke-width="2"/>
+          <path d="M449 389 600 351M453 419 604 381" stroke="#f6d39a" stroke-width="4"/>
+          <path d="M449 389v25m50-38v25m50-38v25m51-37v25" stroke="#8c6949" stroke-width="5"/>
+          <g v-for="(tree, i) in trees" :key="'tree'+i" :transform="'translate('+tree[0]+' '+tree[1]+') scale('+tree[2]+')'"><use href="#adventure-tree"/></g>
+          <g transform="translate(711 313)"><ellipse rx="60" ry="18" fill="#346b55" opacity=".25"/><path d="M-57 0-24-77 3-43 23-97 64-4Z" fill="#8c9d8a"/><path d="m23-97 41 93-42-25-19-14Z" fill="#647c71"/><path d="m8-65 15-32 15 34-16-8Z" fill="#e7edda"/></g>
+          <g transform="translate(866 240)"><ellipse cy="10" rx="96" ry="24" fill="#436e58" opacity=".25"/><path d="M-78 0v-61H78V0Z" fill="url(#adventure-wall)"/><path d="M-50-61v-9h17v9h17v-9H1v9h17v-9h17v9h17v-9h17v20H-69v-20h19Z" fill="#fff0cd"/><use href="#adventure-tower" x="-67"/><use href="#adventure-tower" x="67"/><use href="#adventure-tower" y="-43"/><path d="M-18 7v-31q18-32 36 0V7" fill="#805d63"/><path d="M-12 7v-30q12-21 24 0V7" :fill="phase === 'won' ? '#ffe69a' : '#b18c70'"/></g>
+          <g v-for="(point, i) in routePoints" :key="'stone'+i">
+            <ellipse :cx="point[0]" :cy="point[1]+3" rx="8" ry="5" :fill="i <= step ? '#5a9972' : '#c6a678'"/>
+            <ellipse :cx="point[0]" :cy="point[1]" rx="8" ry="5" :fill="i <= step ? '#fff0ab' : '#fff3d2'"/>
+          </g>
+          <g fill="#f7e2a2"><circle cx="115" cy="554" r="4"/><circle cx="143" cy="572" r="3"/><circle cx="337" cy="474" r="4"/><circle cx="756" cy="394" r="4"/></g>
+        </svg>
+        <div class="journey-caption">{{ currentPlace }}</div>
+        <div class="robot-walker" :class="{ walking: feedback === 'correct', arrived: phase === 'won' }" :style="walkerStyle">
           <svg viewBox="0 -18 130 178" class="robot-cat" xmlns="http://www.w3.org/2000/svg">
             <ellipse cx="65" cy="153" rx="46" ry="5" fill="#29654a" opacity=".17" />
             <ellipse
@@ -112,8 +147,11 @@
             phase === 'won' ? '🎉' : phase === 'ready' ? 'Hi!' : nextLetter
           }}</span>
         </div>
-        <div class="robot-ground"></div>
+
       </div>
+      <ol class="journey-chapters" :aria-label="t('探险路线', 'Adventure route')">
+        <li v-for="(place, i) in places" :key="i" :class="{ reached: step >= place.at, active: chapterIndex === i }" :aria-current="chapterIndex === i ? 'step' : null"><span>{{ place.icon }}</span>{{ t(place.zh, place.en) }}</li>
+      </ol>
       <div
         class="robot-progress"
         role="progressbar"
@@ -194,8 +232,31 @@ export default {
     feedback: '',
     lastLetter: '',
     letters: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''),
+    routePoints: [[90,548],[120,532],[151,516],[180,496],[192,474],[187,451],[208,432],[242,424],[279,430],[317,443],[353,447],[387,437],[420,425],[454,412],[490,403],[527,393],[564,384],[601,375],[629,360],[644,340],[639,319],[659,299],[696,287],[735,283],[775,271],[815,255],[866,247]],
+    trees: [[64,457,.8],[117,437,1],[246,360,.95],[304,375,.7],[66,550,1.1],[282,530,1.1],[337,376,.6],[380,346,.65],[941,329,.9],[974,397,1.2],[794,368,.65]],
+    places: [
+      { at: 0, icon: '🌼', zh: '花间小路', en: 'Meadow' },
+      { at: 4, icon: '🌳', zh: '精灵森林', en: 'Forest' },
+      { at: 12, icon: '💧', zh: '湖上木桥', en: 'Lake bridge' },
+      { at: 18, icon: '⛰️', zh: '云朵山谷', en: 'Mountains' },
+      { at: 26, icon: '🏰', zh: '字母宫殿', en: 'Palace' },
+    ],
   }),
   computed: {
+    routePath() {
+      return this.routePoints.map((p, i) => `${i ? 'L' : 'M'}${p[0]} ${p[1]}`).join(' ')
+    },
+    walkerStyle() {
+      const [x, y] = this.routePoints[this.step]
+      return { left: x / 10 + '%', top: y / 6.2 + '%', '--actor-scale': .96 - this.step * .012 }
+    },
+    chapterIndex() {
+      return this.places.reduce((last, place, i) => this.step >= place.at ? i : last, 0)
+    },
+    currentPlace() {
+      const place = this.places[this.chapterIndex]
+      return `${place.icon} ${this.t(place.zh, place.en)}`
+    },
     nextLetter() {
       return this.letters[this.step] || ''
     },
@@ -206,10 +267,10 @@ export default {
           `Oops, you pressed ${this.lastLetter}. Stay here and try ${this.nextLetter}!`
         )
       if (this.phase === 'won')
-        return this.t('太棒了！A 到 Z，全部通过！', 'Wonderful! A to Z, all done!')
+        return this.t('宫殿的大门打开啦！26 颗字母宝石全部收集完成！', 'The palace gates are open! All 26 alphabet gems collected!')
       if (this.feedback === 'correct')
         return this.t(
-          `${this.lastLetter} 答对啦！前进一步，接下来是 ${this.nextLetter}。`,
+          `${this.lastLetter} 答对啦！${this.currentPlace}，继续寻找 ${this.nextLetter}。`,
           `${this.lastLetter} is right! One step forward. Next is ${this.nextLetter}.`
         )
       return this.t('慢慢来，每一步都算数。', 'Take your time. Every step counts.')
@@ -540,4 +601,31 @@ export default {
     transition: none;
   }
 }
+</style>
+
+<style scoped>
+.robot-landscape { height: auto; aspect-ratio: 1000 / 620; background: #a4d7d9; isolation: isolate; }
+.adventure-map { position: absolute; inset: 0; width: 100%; height: 100%; }
+.journey-caption { position: absolute; left: 22px; top: 20px; padding: 10px 18px; border: 1px solid #ffffff9c; border-radius: 30px; background: #fff9e9e8; color: #365f50; box-shadow: 0 5px 16px #2b654515; font-weight: 700; font-size: 14px; }
+.robot-walker { top: auto; bottom: auto; width: 90px; height: 123px; transform: translate(-50%, -94%) scale(var(--actor-scale)); transform-origin: 50% 100%; transition: left .65s ease-in-out, top .65s ease-in-out, transform .65s; filter: drop-shadow(3px 6px 2px #274a4933); }
+.robot-cat { filter: drop-shadow(-2px -2px 1px #fff6); }
+.robot-walker.walking .robot-cat { animation: adventure-hop .65s ease-in-out; }
+.robot-walker.arrived .robot-speech { background: #fff2a7; }
+.robot-speech { font-size: 21px; top: -4px; right: -16px; box-shadow: 0 4px 0 #417b6020; }
+.journey-chapters { display: flex; list-style: none; margin: 0; padding: 18px 12px; gap: 8px; background: var(--surface); }
+.journey-chapters li { flex: 1; text-align: center; font-size: 12px; color: var(--muted); opacity: .6; }
+.journey-chapters li span { display: block; font-size: 23px; margin-bottom: 5px; }
+.journey-chapters li.reached { opacity: 1; }
+.journey-chapters li.active { color: var(--accent); font-weight: 750; }
+@keyframes adventure-hop { 0%,100% { transform: translateY(0) rotate(0); } 30% { transform: translateY(-10px) rotate(-4deg); } 70% { transform: translateY(-4px) rotate(4deg); } }
+@media(max-width:760px) {
+ .robot-landscape { aspect-ratio: 1.25; }
+ .robot-walker { width: 60px; height: 83px; }
+ .robot-speech { font-size: 16px; right: -6px; padding: 2px 7px; }
+ .journey-caption { top: 12px; left: 12px; padding: 7px 12px; font-size: 12px; }
+ .journey-chapters { padding: 12px 5px; gap: 3px; }
+ .journey-chapters li { font-size: 10px; }
+ .journey-chapters li span { font-size: 19px; }
+}
+@media(prefers-reduced-motion:reduce) { .robot-walker { transition: none; } .robot-walker.walking .robot-cat { animation: none; } }
 </style>
