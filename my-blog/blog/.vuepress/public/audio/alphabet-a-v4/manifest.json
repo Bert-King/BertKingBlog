@@ -1,0 +1,10 @@
+{
+  "letter": "A",
+  "ipa": "e\u026a",
+  "locale": "en-US",
+  "author": "Muke Tever",
+  "license": "Public domain (PD-self)",
+  "source": "https://commons.wikimedia.org/wiki/File:En-us-A.ogg",
+  "source_audio": "https://upload.wikimedia.org/wikipedia/commons/4/42/En-us-A.ogg",
+  "processing": "High-pass at 65 Hz, leading silence removed, 70 ms lead-in, -3 dB gain to match existing clips, MP3 encoding; no pitch or speed change"
+}

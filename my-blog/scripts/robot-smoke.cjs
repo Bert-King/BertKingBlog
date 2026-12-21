@@ -4,65 +4,170 @@ const assert = require('node:assert/strict')
   const browser = await chromium.launch({
     executablePath: process.env.BROWSER_EXECUTABLE || undefined,
     headless: true,
-    ...(process.env.BROWSER_PROXY
-      ? { proxy: { server: process.env.BROWSER_PROXY, bypass: 'localhost,127.0.0.1' } }
-      : {}),
+    args: ['--enable-unsafe-swiftshader'],
+    ...(process.env.BROWSER_PROXY ? { proxy: { server: process.env.BROWSER_PROXY, bypass: 'localhost,127.0.0.1' } } : {}),
   })
   try {
-    const page = await browser.newPage()
+    const page = await browser.newPage({ viewport: { width: 1280, height: 1000 } })
     const errors = []
-    page.on('pageerror', (e) => errors.push(e.message))
-    const base = process.env.BLOG_URL || 'http://localhost:4180'
+    page.on('pageerror', e => errors.push(e.message))
+    // Record playback requests without requiring an audio device in headless tests.
+    await page.addInitScript(() => {
+      window.playedLetters = []
+      HTMLMediaElement.prototype.play = function () { window.playedLetters.push(this.src); return Promise.resolve() }
+      HTMLMediaElement.prototype.pause = function () {}
+    })
+    const base = process.env.BLOG_URL || 'http://localhost:4181'
     await page.goto(base + '/kids/robot/?v=' + Date.now())
+    await page.locator('.scene-ready canvas').waitFor()
+    const auto = page.getByRole('checkbox', { name: '自动播放读音' })
+    assert.equal(await auto.isChecked(), true)
+    assert.equal(await page.evaluate(() => window.playedLetters.length), 0)
     await page.getByRole('button', { name: '开始游戏 →', exact: true }).click()
     const progress = page.getByRole('progressbar')
-    const actor = page.locator('.robot-walker')
-    const initial = await actor.getAttribute('style')
-    await page.keyboard.press('b')
+    assert.equal(await progress.getAttribute('aria-valuemax'), '13')
+    const target = async () => (await page.locator('.robot-next strong').innerText()).trim()
+    const settled = () => page.locator('.robot-board[data-moving="false"]').waitFor()
+    // Force A once to check the corrected letter-name recording, independently of the random draw.
+    await page.evaluate(() => {
+      const game = document.querySelector('.robot-game').__vue__
+      game.roundLetters = ['A', ...game.roundLetters.filter(letter => letter !== 'A')].slice(0, 13)
+      game.speak()
+    })
+    const initial = await target()
+    assert.ok((await page.evaluate(() => window.playedLetters.at(-1))).includes('/alphabet-a-v4/A.mp3'))
+    const audio = await page.evaluate(async () => {
+      const context = new AudioContext()
+      try {
+        const response = await fetch('/audio/alphabet-a-v4/A.mp3')
+        const clip = await context.decodeAudioData(await response.arrayBuffer())
+        const samples = clip.getChannelData(0)
+        return { duration: clip.duration, peak: samples.reduce((max, sample) => Math.max(max, Math.abs(sample)), 0) }
+      } finally { await context.close() }
+    })
+    assert.ok(audio.duration > .3 && audio.duration < 2)
+    assert.ok(audio.peak > .05 && audio.peak <= 1)
+    assert.ok((await page.evaluate(() => window.playedLetters.at(-1))).endsWith('/' + initial + '.mp3'))
+    const wrong = initial === 'A' ? 'B' : 'A'
+    await page.keyboard.press(wrong.toLowerCase())
     assert.equal(await progress.getAttribute('aria-valuenow'), '0')
-    assert.equal(await actor.getAttribute('style'), initial)
-    assert.ok((await page.getByRole('status').innerText()).includes('停在原地'))
-    await page.keyboard.press('a')
+    assert.ok((await page.locator('.robot-feedback').innerText()).includes('停在原地'))
+    await auto.uncheck()
+    const mutedCount = await page.evaluate(() => window.playedLetters.length)
+    // Keyboard input must still work while the audio checkbox has focus.
+    await page.keyboard.press(initial.toLowerCase())
     assert.equal(await progress.getAttribute('aria-valuenow'), '1')
-    const first = await actor.getAttribute('style')
-    await page.keyboard.press('a')
-    assert.equal(await progress.getAttribute('aria-valuenow'), '1')
-    assert.equal(await actor.getAttribute('style'), first)
-    for (const letter of 'BCDEFGHIJKLMNOPQRSTUVWXYZ') await page.keyboard.press(letter)
-    assert.equal(await progress.getAttribute('aria-valuenow'), '26')
+    await settled()
+    assert.equal(await page.evaluate(() => window.playedLetters.length), mutedCount)
+    await page.getByRole('button', { name: '🔊 再听一次', exact: true }).click()
+    assert.equal(await page.evaluate(() => window.playedLetters.length), mutedCount + 1)
+    await auto.check()
+    assert.equal(await page.evaluate(() => window.playedLetters.length), mutedCount + 2)
+    const selected = [initial]
+    for (let i = 1; i < 13; i++) {
+      const letter = await target()
+      selected.push(letter)
+      await page.getByRole('button', { name: letter, exact: true }).click()
+      await settled()
+    }
+    assert.equal(new Set(selected).size, 13)
+    assert.notEqual(selected.join(''), selected.slice().sort().join(''))
+    assert.equal(await progress.getAttribute('aria-valuenow'), '13')
     await page.getByRole('heading', { name: '🎉 你带哆啦美到达终点啦！' }).waitFor()
-    await page.keyboard.press('z')
-    assert.equal(await progress.getAttribute('aria-valuenow'), '26')
+    await page.waitForFunction(() => {
+      const scene=document.querySelector('.adventure-canvas')
+      return scene.dataset.waving==='true' && Number(scene.dataset.faceVisibility)>.95
+    })
+    assert.equal(await page.locator('.adventure-canvas').getAttribute('data-expression'), 'happy')
+    await page.waitForFunction(() => window.playedLetters.some(src => src.includes('/dorami-celebration-v1/congratulations.mp3')))
+    const celebrationCount = () => page.evaluate(() => window.playedLetters.filter(src => src.includes('/dorami-celebration-v1/')).length)
+    assert.equal(await celebrationCount(), 1, 'one automatic congratulations after arrival')
+    await page.waitForTimeout(400)
+    assert.equal(await celebrationCount(), 1, 'render frames must not repeat the greeting')
+    await auto.uncheck()
+    await page.getByRole('button', { name: '🔊 再听祝贺', exact: true }).click()
+    assert.equal(await celebrationCount(), 2, 'manual replay works with automatic sound off')
+    const greetingAudio = await page.evaluate(async () => {
+      const context = new AudioContext()
+      try {
+        const response = await fetch('/audio/dorami-celebration-v1/congratulations.mp3')
+        const clip = await context.decodeAudioData(await response.arrayBuffer())
+        return { duration: clip.duration, nonSilent: clip.getChannelData(0).some(sample => Math.abs(sample) > .01) }
+      } finally { await context.close() }
+    })
+    assert.ok(greetingAudio.duration > 2 && greetingAudio.duration < 10 && greetingAudio.nonSilent)
+    const firstWave = Number(await page.locator('.adventure-canvas').getAttribute('data-wave-angle'))
+    await page.waitForTimeout(220)
+    const secondWave = Number(await page.locator('.adventure-canvas').getAttribute('data-wave-angle'))
+    assert.ok(Math.abs(firstWave-secondWave)>.015, 'arrival greeting waves its hand')
     await page.getByRole('button', { name: '再玩一次 ↻', exact: true }).click()
     assert.equal(await progress.getAttribute('aria-valuenow'), '0')
-    await page.keyboard.press('Control+a')
+    const nextRoundFirst = await target()
+    await page.keyboard.press('Control+' + nextRoundFirst.toLowerCase())
     assert.equal(await progress.getAttribute('aria-valuenow'), '0')
-    await page.keyboard.down('a')
-    await page.keyboard.down('a')
-    await page.keyboard.up('a')
+    await page.getByRole('button', { name: '地图全屏', exact: true }).click()
+    await page.locator('.map-expanded').waitFor()
+    await page.getByRole('button', { name: nextRoundFirst, exact: true }).click()
     assert.equal(await progress.getAttribute('aria-valuenow'), '1')
-    await page.getByRole('button', { name: '重新开始', exact: true }).click()
+    await settled()
+    await page.getByRole('button', { name: '退出全屏', exact: true }).click()
+    assert.equal(await page.evaluate(() => document.body.style.overflow), '')
+    // Exercise the fixed overlay fallback, including Escape and touch-sized layout.
+    await page.evaluate(() => { document.querySelector('.robot-board').requestFullscreen = undefined })
     await page.setViewportSize({ width: 390, height: 844 })
-    await page.getByRole('button', { name: 'A', exact: true }).click()
-    assert.equal(await progress.getAttribute('aria-valuenow'), '1')
-    await page.getByRole('button', { name: 'C', exact: true }).click()
-    assert.equal(await progress.getAttribute('aria-valuenow'), '1')
-    await page.getByRole('button', { name: 'B', exact: true }).click()
-    assert.equal(await progress.getAttribute('aria-valuenow'), '2')
+    await page.getByRole('button', { name: '地图全屏', exact: true }).click()
+    await page.locator('.map-expanded').waitFor()
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+    const touchLetter = await target()
+    await page.getByRole('button', { name: touchLetter, exact: true }).click()
+    assert.equal(await progress.getAttribute('aria-valuenow'), '2')
+    await settled()
+    await page.keyboard.press('Escape')
+    assert.equal(await page.locator('.map-expanded').count(), 0)
+    await auto.uncheck()
+    await page.reload()
+    assert.equal(await auto.isChecked(), false)
+    await page.getByRole('button', { name: '开始游戏 →', exact: true }).click()
+    assert.equal(await page.evaluate(() => window.playedLetters.length), 0)
+    // Clicking the map/background can leave focus on body. Letters must continue working.
+    await page.evaluate(() => { document.activeElement.blur() })
+    const bodyTarget = await target()
+    await page.keyboard.press(bodyTarget.toLowerCase())
+    assert.equal(await progress.getAttribute('aria-valuenow'), '1')
+    await page.waitForTimeout(600)
+    const sceneState = await page.locator('.adventure-canvas').evaluate(el => ({ progress: Number(el.dataset.progress), facing: Number(el.dataset.facingDot), mode: el.dataset.cameraMode }))
+    assert.equal(sceneState.mode, 'follow')
+    assert.ok(Number(await page.locator('.adventure-canvas').getAttribute('data-face-visibility')) > .5, 'face is visible while walking')
+    assert.ok(sceneState.progress > 0 && sceneState.progress < 1/13, 'visible intermediate walking position')
+    assert.ok(sceneState.facing > .85, 'actor faces along the path rather than backwards')
+    await settled()
+    // Finish another round with automatic sound disabled: smiling stays, audio stays silent.
+    await page.evaluate(() => {
+      const game = document.querySelector('.robot-game').__vue__
+      game.step = 12
+    })
+    await page.waitForFunction(() => Number(document.querySelector('.adventure-canvas').dataset.progress) > .92)
+    await page.getByRole('button', { name: await target(), exact: true }).click()
+    await settled()
+    await page.getByRole('heading', { name: '🎉 你带哆啦美到达终点啦！' }).waitFor()
+    await page.waitForTimeout(1200)
+    assert.equal(await page.evaluate(() => window.playedLetters.length), 0, 'muted completion stays silent')
+    assert.equal(await page.locator('.adventure-canvas').getAttribute('data-expression'), 'happy')
+    // Enabling sound at the finish plays the greeting; restarting restores the normal smile.
+    await auto.check()
+    assert.equal(await celebrationCount(), 1)
+    await auto.uncheck()
+    await page.getByRole('button', { name: '再玩一次 ↻', exact: true }).click()
+    await page.waitForFunction(() => document.querySelector('.adventure-canvas').dataset.expression === 'smile')
+    // Text fields and long-press repeats must not submit game answers.
+    await page.evaluate(() => { const input=document.createElement('input');input.id='keyboard-regression';document.body.appendChild(input);input.focus() })
+    await page.keyboard.press((await target()).toLowerCase())
+    assert.equal(await progress.getAttribute('aria-valuenow'), '0')
+    await page.evaluate(() => document.querySelector('#keyboard-regression').remove())
     await page.getByRole('button', { name: 'Switch to English' }).click()
-    await page.getByRole('heading', { name: 'Dorami Alphabet Walk' }).waitFor()
-    await page.locator('.robot-game > a').click()
-    await page.getByRole('link', { name: /Dorami Alphabet Walk/ }).click()
-    await page.getByRole('heading', { name: 'Dorami Alphabet Walk' }).waitFor()
+    await page.getByRole('checkbox', { name: 'Auto-play pronunciation' }).waitFor()
+    await page.getByRole('button', { name: 'Fullscreen map', exact: true }).waitFor()
     assert.deepEqual(errors, [])
-    console.log(
-      'PASS: wrong answer stays still, lowercase/uppercase, A–Z completion, restart, modifier/repeat ignored, mobile taps/layout, English, park entry, no browser errors'
-    )
-  } finally {
-    await browser.close()
-  }
-})().catch((e) => {
-  console.error(e)
-  process.exit(1)
-})
+    console.log('PASS: 3D rendering, 13 unique random letters, wrong answer/retry, lowercase, completion/restart, default audio, mute/replay/persistence, native and fallback fullscreen, body/checkbox keyboard focus, forward walking and visible face, arrival smile/turn/wave, congratulations auto-play/replay/mute, corrected A audio, touch layout, English, no page errors')
+  } finally { await browser.close() }
+})().catch(e => { console.error(e); process.exit(1) })

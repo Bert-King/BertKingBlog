@@ -20,16 +20,23 @@
         }}
       </p>
     </header>
-    <div class="robot-board">
+    <div ref="board" :data-moving="moving ? 'true' : 'false'" class="robot-board" :class="{ 'map-expanded': expanded }">
       <div class="robot-score">
         <span
-          >{{ t('前进步数', 'Steps') }} <strong>{{ step }} / 26</strong></span
+          >{{ t('前进步数', 'Steps') }} <strong>{{ step }} / {{ roundSize }}</strong></span
         ><span
           >{{ t('错误次数', 'Mistakes') }} <strong>{{ mistakes }}</strong></span
-        ><button @click="restart">{{ t('重新开始', 'Restart') }}</button>
+        ><button @click="toggleFullscreen" :aria-pressed="expanded">{{ expanded ? t('退出全屏', 'Exit fullscreen') : t('地图全屏', 'Fullscreen map') }}</button><button @click="restart">{{ t('重新开始', 'Restart') }}</button>
       </div>
-      <div class="robot-landscape" aria-hidden="true">
-        <svg class="adventure-map" viewBox="0 0 1000 620" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <div class="robot-settings">
+        <label><input type="checkbox" v-model="autoSound" @change="changeAutoSound" /> {{ t('自动播放读音', 'Auto-play pronunciation') }}</label>
+        <button @click="speak" :disabled="phase !== 'playing' || moving">🔊 {{ t('再听一次', 'Hear again') }}</button>
+        <span>{{ t('每轮随机 13 个字母 · 不重复', '13 random letters per round · no repeats') }}</span>
+      </div>
+      <p v-if="audioNotice" class="audio-notice" role="status">{{ audioNotice }}</p>
+      <div class="robot-landscape" :class="{ 'scene-ready': sceneReady }">
+        <AdventureScene :progress="step / roundSize" @ready="sceneReady = true" @arrived="finishMove" @unavailable="sceneFailed" />
+        <svg aria-hidden="true" class="adventure-map" viewBox="0 0 1000 620" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="adventure-sky" x2="0" y2="1"><stop stop-color="#95d9ed"/><stop offset="1" stop-color="#f8f4d9"/></linearGradient>
             <linearGradient id="adventure-land" x2=".3" y2="1"><stop stop-color="#b5d995"/><stop offset="1" stop-color="#519d71"/></linearGradient>
@@ -63,13 +70,25 @@
           <g transform="translate(711 313)"><ellipse rx="60" ry="18" fill="#346b55" opacity=".25"/><path d="M-57 0-24-77 3-43 23-97 64-4Z" fill="#8c9d8a"/><path d="m23-97 41 93-42-25-19-14Z" fill="#647c71"/><path d="m8-65 15-32 15 34-16-8Z" fill="#e7edda"/></g>
           <g transform="translate(866 240)"><ellipse cy="10" rx="96" ry="24" fill="#436e58" opacity=".25"/><path d="M-78 0v-61H78V0Z" fill="url(#adventure-wall)"/><path d="M-50-61v-9h17v9h17v-9H1v9h17v-9h17v9h17v-9h17v20H-69v-20h19Z" fill="#fff0cd"/><use href="#adventure-tower" x="-67"/><use href="#adventure-tower" x="67"/><use href="#adventure-tower" y="-43"/><path d="M-18 7v-31q18-32 36 0V7" fill="#805d63"/><path d="M-12 7v-30q12-21 24 0V7" :fill="phase === 'won' ? '#ffe69a' : '#b18c70'"/></g>
           <g v-for="(point, i) in routePoints" :key="'stone'+i">
-            <ellipse :cx="point[0]" :cy="point[1]+3" rx="8" ry="5" :fill="i <= step ? '#5a9972' : '#c6a678'"/>
-            <ellipse :cx="point[0]" :cy="point[1]" rx="8" ry="5" :fill="i <= step ? '#fff0ab' : '#fff3d2'"/>
+            <ellipse :cx="point[0]" :cy="point[1]+3" rx="8" ry="5" :fill="i <= step * 2 ? '#5a9972' : '#c6a678'"/>
+            <ellipse :cx="point[0]" :cy="point[1]" rx="8" ry="5" :fill="i <= step * 2 ? '#fff0ab' : '#fff3d2'"/>
           </g>
           <g fill="#f7e2a2"><circle cx="115" cy="554" r="4"/><circle cx="143" cy="572" r="3"/><circle cx="337" cy="474" r="4"/><circle cx="756" cy="394" r="4"/></g>
         </svg>
         <div class="journey-caption">{{ currentPlace }}</div>
-        <div class="robot-walker" :class="{ walking: feedback === 'correct', arrived: phase === 'won' }" :style="walkerStyle">
+        <div v-if="phase === 'playing'" class="trail-target" :class="{ travelling: moving }">
+          <span>{{ moving ? t('正在前进', 'Walking') : t('找到这个字母', 'Find this letter') }}</span>
+          <strong>{{ moving ? '👣' : nextLetter }}</strong>
+          <small>{{ moving ? t('看看沿途的风景', 'Enjoy the scenery') : t('直接按键盘字母', 'Type the letter') }}</small>
+          <button v-if="!moving" @click="speak" :aria-label="t('播放当前字母', 'Play current letter')">🔊</button>
+        </div>
+        <div v-if="phase === 'won'" class="celebration-banner">
+          <strong>Congratulations!</strong>
+          <span>Good job! You're the best!</span>
+          <button @click="congratulate">🔊 {{ t('再听祝贺', 'Hear congratulations') }}</button>
+        </div>
+        <button v-if="phase === 'ready'" class="trail-start robot-primary" @click="start">{{ t('出发探险', 'Begin adventure') }} →</button>
+        <div aria-hidden="true" class="robot-walker" :class="{ walking: feedback === 'correct', arrived: phase === 'won' }" :style="walkerStyle">
           <svg viewBox="0 -18 130 178" class="robot-cat" xmlns="http://www.w3.org/2000/svg">
             <ellipse cx="65" cy="153" rx="46" ry="5" fill="#29654a" opacity=".17" />
             <ellipse
@@ -150,7 +169,7 @@
 
       </div>
       <ol class="journey-chapters" :aria-label="t('探险路线', 'Adventure route')">
-        <li v-for="(place, i) in places" :key="i" :class="{ reached: step >= place.at, active: chapterIndex === i }" :aria-current="chapterIndex === i ? 'step' : null"><span>{{ place.icon }}</span>{{ t(place.zh, place.en) }}</li>
+        <li v-for="(place, i) in places" :key="i" :class="{ reached: step * 2 >= place.at, active: chapterIndex === i }" :aria-current="chapterIndex === i ? 'step' : null"><span>{{ place.icon }}</span>{{ t(place.zh, place.en) }}</li>
       </ol>
       <div
         class="robot-progress"
@@ -158,9 +177,9 @@
         :aria-label="t('字母进度', 'Alphabet progress')"
         :aria-valuenow="step"
         aria-valuemin="0"
-        aria-valuemax="26"
+        :aria-valuemax="roundSize"
       >
-        <span :style="{ width: (step / 26) * 100 + '%' }"></span>
+        <span :style="{ width: (step / roundSize) * 100 + '%' }"></span>
       </div>
       <div class="robot-prompt">
         <template v-if="phase === 'ready'"
@@ -168,8 +187,8 @@
           <p>
             {{
               t(
-                '按 A、B、C… 的顺序输入。答对前进一步，答错停在原地，再试一次！',
-                'Enter A, B, C… in order. Correct answers move forward. A mistake means stay and try again!'
+                '每轮随机抽取 13 个不同的字母。听读音、找字母，答对就沿小路前进！',
+                'Find 13 randomly chosen letters. Listen, find the letter and move along the trail!'
               )
             }}
           </p>
@@ -178,7 +197,7 @@
           </button></template
         ><template v-else-if="phase === 'won'"
           ><h2>🎉 {{ t('你带哆啦美到达终点啦！', 'You made it to the finish!') }}</h2>
-          <p>{{ t('26 个字母全部完成，真棒！', 'All 26 letters completed. Well done!') }}</p>
+          <p>{{ t('13 个随机字母全部完成，真棒！', 'All 13 random letters completed. Well done!') }}</p>
           <button class="robot-primary" @click="restart">
             {{ t('再玩一次', 'Play again') }} ↻
           </button></template
@@ -190,8 +209,8 @@
           <p>
             {{
               t(
-                '按键盘字母，或点击下方按钮。大小写都可以。',
-                'Press a letter key or tap a button below. Uppercase and lowercase both work.'
+                moving ? '哆啦美正在向前走，马上到下一站！' : '直接按键盘上的字母即可，也可以点击下方按钮。',
+                moving ? 'Walking to the next stop!' : 'Type a letter on your keyboard or tap a button below.'
               )
             }}
           </p></template
@@ -210,10 +229,10 @@
         <button
           v-for="(letter, i) in letters"
           :key="letter"
-          :disabled="phase !== 'playing'"
-          :class="{ completed: i < step, current: i === step && phase === 'playing' }"
+          :disabled="phase !== 'playing' || moving"
+          :class="{ completed: roundLetters.slice(0, step).includes(letter) }"
           :aria-label="letter"
-          :aria-current="i === step && phase === 'playing' ? 'step' : null"
+
           @click="answer(letter)"
         >
           {{ letter }}<small>{{ letter.toLowerCase() }}</small>
@@ -223,11 +242,20 @@
   </section>
 </template>
 <script>
+import AdventureScene from './AdventureScene.vue'
 export default {
+  components: { AdventureScene },
   inject: { blogPreferences: { default: null } },
   data: () => ({
     phase: 'ready',
+    roundSize: 13,
+    roundLetters: [],
+    autoSound: true,
+    audioNotice: '',
+    sceneReady: false,
+    expanded: false,
     step: 0,
+    moving: false,
     mistakes: 0,
     feedback: '',
     lastLetter: '',
@@ -247,18 +275,18 @@ export default {
       return this.routePoints.map((p, i) => `${i ? 'L' : 'M'}${p[0]} ${p[1]}`).join(' ')
     },
     walkerStyle() {
-      const [x, y] = this.routePoints[this.step]
-      return { left: x / 10 + '%', top: y / 6.2 + '%', '--actor-scale': .96 - this.step * .012 }
+      const [x, y] = this.routePoints[this.step * 2]
+      return { left: x / 10 + '%', top: y / 6.2 + '%', '--actor-scale': .96 - this.step * .024 }
     },
     chapterIndex() {
-      return this.places.reduce((last, place, i) => this.step >= place.at ? i : last, 0)
+      return this.places.reduce((last, place, i) => this.step * 2 >= place.at ? i : last, 0)
     },
     currentPlace() {
       const place = this.places[this.chapterIndex]
       return `${place.icon} ${this.t(place.zh, place.en)}`
     },
     nextLetter() {
-      return this.letters[this.step] || ''
+      return this.roundLetters[this.step] || ''
     },
     feedbackText() {
       if (this.feedback === 'wrong')
@@ -267,7 +295,7 @@ export default {
           `Oops, you pressed ${this.lastLetter}. Stay here and try ${this.nextLetter}!`
         )
       if (this.phase === 'won')
-        return this.t('宫殿的大门打开啦！26 颗字母宝石全部收集完成！', 'The palace gates are open! All 26 alphabet gems collected!')
+        return this.t('宫殿的大门打开啦！13 颗字母宝石全部收集完成！', 'The palace gates are open! All 13 alphabet gems collected!')
       if (this.feedback === 'correct')
         return this.t(
           `${this.lastLetter} 答对啦！${this.currentPlace}，继续寻找 ${this.nextLetter}。`,
@@ -277,20 +305,35 @@ export default {
     },
   },
   mounted() {
+    this.letterAudio = new Audio()
+    this.letterAudio.preload = 'auto'
+    try { this.autoSound = localStorage.getItem('bertking-dorami-auto-sound') !== 'off' } catch (_) {}
     window.addEventListener('keydown', this.onKey)
+    document.addEventListener('fullscreenchange', this.onFullscreenChange)
   },
   beforeDestroy() {
     window.removeEventListener('keydown', this.onKey)
+    document.removeEventListener('fullscreenchange', this.onFullscreenChange)
+    this.stopAudio()
+    clearTimeout(this.moveFallback)
+    if (document.fullscreenElement === this.$refs.board) document.exitFullscreen().catch(() => {})
+    this.restoreScroll()
   },
   methods: {
     t(zh, en) {
       return this.blogPreferences && this.blogPreferences.lang === 'en' ? en : zh
     },
     start() {
+      if (this.phase === 'ready') this.newRound()
       this.phase = 'playing'
       this.$refs.game.focus({ preventScroll: true })
+      if (this.autoSound) this.speak()
     },
     restart() {
+      this.stopAudio()
+      this.newRound()
+      this.moving = false
+      clearTimeout(this.moveFallback)
       this.step = 0
       this.mistakes = 0
       this.feedback = ''
@@ -298,18 +341,109 @@ export default {
       this.start()
     },
     answer(letter) {
-      if (this.phase !== 'playing') return
+      if (this.phase !== 'playing' || this.moving) return
       this.lastLetter = letter.toUpperCase()
       if (this.lastLetter !== this.nextLetter) {
         this.mistakes++
         this.feedback = 'wrong'
+        if (this.autoSound) this.speak()
         return
       }
+      this.moving = true
+      this.stopAudio()
       this.step++
       this.feedback = 'correct'
-      if (this.step === 26) this.phase = 'won'
+      // Also complete the step if WebGL is unavailable or its context was lost.
+      this.moveFallback = setTimeout(this.finishMove, this.sceneReady ? 10000 : 1800)
+    },
+    finishMove() {
+      if (!this.moving) return
+      clearTimeout(this.moveFallback)
+      this.moving = false
+      if (this.step === this.roundSize) {
+        this.phase = 'won'
+        this.stopAudio()
+        // Let the companion turn and smile before the greeting begins.
+        if (this.autoSound) this.congratulationTimer = setTimeout(() => {
+          if (this.autoSound && this.phase === 'won') this.congratulate()
+        }, 1000)
+      }
+      else if (this.autoSound) this.speak()
+    },
+    sceneFailed() {
+      this.sceneReady = false
+    },
+    newRound() {
+      const pool = this.letters.slice()
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1))
+        ;[pool[i], pool[j]] = [pool[j], pool[i]]
+      }
+      this.roundLetters = pool.slice(0, this.roundSize)
+    },
+    stopAudio() {
+      clearTimeout(this.congratulationTimer)
+      this.audioRequest = (this.audioRequest || 0) + 1
+      if (this.letterAudio) { this.letterAudio.pause(); this.letterAudio.currentTime = 0 }
+    },
+    speak() {
+      if (this.phase !== 'playing' || !this.nextLetter || !this.letterAudio) return
+      const directory = this.nextLetter === 'A' ? 'alphabet-a-v4' : 'alphabet-clear-v3'
+      this.playClip('/audio/' + directory + '/' + this.nextLetter + '.mp3', false)
+    },
+    congratulate() {
+      if (this.phase !== 'won' || !this.letterAudio) return
+      this.playClip('/audio/dorami-celebration-v1/congratulations.mp3', true)
+    },
+    playClip(path, celebration) {
+      this.stopAudio()
+      this.audioNotice = ''
+      const request = this.audioRequest
+      this.letterAudio.src = this.$withBase(path)
+      this.letterAudio.play().catch(error => {
+        if (request !== this.audioRequest || error.name === 'AbortError') return
+        this.audioNotice = celebration
+          ? this.t('祝贺语音未能播放，请点击“再听祝贺”重试。', 'Greeting could not play. Tap Hear congratulations to retry.')
+          : this.t('读音未能播放，请点击“再听一次”重试。', 'Audio could not play. Tap Hear again to retry.')
+      })
+    },
+    changeAutoSound() {
+      try { localStorage.setItem('bertking-dorami-auto-sound', this.autoSound ? 'on' : 'off') } catch (_) {}
+      this.stopAudio()
+      this.audioNotice = ''
+      if (this.autoSound) {
+        if (this.phase === 'won') this.congratulate()
+        else this.speak()
+      }
+    },
+    restoreScroll() {
+      if (this.previousOverflow !== undefined) {
+        document.body.style.overflow = this.previousOverflow
+        this.previousOverflow = undefined
+      }
+    },
+    onFullscreenChange() {
+      if (!document.fullscreenElement) { this.expanded = false; this.restoreScroll() }
+    },
+    async toggleFullscreen() {
+      if (this.expanded) {
+        if (document.fullscreenElement === this.$refs.board) await document.exitFullscreen().catch(() => {})
+        this.expanded = false
+        this.restoreScroll()
+        return
+      }
+      this.previousOverflow = document.body.style.overflow
+      document.body.style.overflow = 'hidden'
+      this.expanded = true
+      if (this.$refs.board.requestFullscreen) {
+        try { await this.$refs.board.requestFullscreen() } catch (_) { /* Fixed overlay on browsers without native fullscreen. */ }
+      }
+      this.$refs.game.focus({ preventScroll: true })
     },
     onKey(e) {
+      if (e.key === 'Escape' && this.expanded && !document.fullscreenElement) {
+        this.expanded = false; this.restoreScroll(); return
+      }
       if (
         this.phase !== 'playing' ||
         e.repeat ||
@@ -321,8 +455,8 @@ export default {
       )
         return
       if (
-        !this.$el.contains(document.activeElement) ||
-        document.activeElement.closest('input,textarea,select,[contenteditable="true"]')
+        e.target instanceof Element &&
+        e.target.closest('textarea,select,[contenteditable="true"],input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="range"])')
       )
         return
       e.preventDefault()
@@ -628,4 +762,77 @@ export default {
  .journey-chapters li span { font-size: 19px; }
 }
 @media(prefers-reduced-motion:reduce) { .robot-walker { transition: none; } .robot-walker.walking .robot-cat { animation: none; } }
+</style>
+
+<style scoped>
+.scene-ready .adventure-map, .scene-ready .robot-walker { display: none; }
+.robot-landscape { aspect-ratio: 16 / 10; }
+.robot-settings { display:flex; align-items:center; flex-wrap:wrap; gap:12px 20px; padding:0 24px 14px; font-size:12px; }
+.robot-settings label { display:flex; align-items:center; gap:8px; cursor:pointer; }
+.robot-settings input { accent-color:var(--accent); width:18px; height:18px; }
+.robot-settings button { border:1px solid var(--line); padding:8px 12px; border-radius:10px; min-height:40px; }
+.robot-settings span { color:var(--muted); }
+.audio-notice { padding:0 24px; font-size:13px; }
+.robot-score button { min-height:40px; }
+.robot-board.map-expanded { position:fixed; inset:0; z-index:1000; border:0; border-radius:0; width:100%; height:100dvh; overflow:auto; background:var(--surface); }
+.robot-board:fullscreen { width:100%;height:100%; }
+.map-expanded .robot-score { padding:10px 20px; }
+.map-expanded .robot-settings { padding-bottom:8px; }
+.map-expanded .robot-landscape { height: min(60dvh, calc(100dvh - 330px)); min-height:220px; aspect-ratio:auto; }
+.map-expanded .journey-chapters { display:none; }
+.map-expanded .robot-prompt { min-height:0; padding:12px 16px 0; }
+.map-expanded .robot-prompt p { margin:6px 0; }
+.map-expanded .robot-next strong { font-size:36px; }
+.map-expanded .robot-feedback { min-height:20px; margin:8px 16px; }
+.map-expanded .robot-letters { padding:6px 16px 16px; }
+.map-expanded .robot-letters button { min-height:44px; }
+@media(max-width:760px) {
+ .robot-landscape { aspect-ratio:1; }
+ .robot-settings { padding:0 14px 12px; gap:8px 14px; }
+ .robot-settings span { width:100%; }
+ .robot-score { gap:8px; }
+ .robot-score button { margin-left:0; }
+ .map-expanded .robot-landscape { min-height:200px; height:calc(100dvh - 440px); }
+ .map-expanded .robot-score { padding:8px 12px; }
+ .map-expanded .robot-settings span { display:none; }
+ .map-expanded .robot-prompt p { display:none; }
+}
+</style>
+
+<style scoped>
+.robot-game { max-width:1440px; }
+.robot-intro { margin:16px 0; }
+.robot-intro h1 { font-size:28px; }
+.robot-intro p { margin-bottom:12px; }
+.robot-landscape { height: min(76dvh, 820px); min-height:480px; aspect-ratio:auto; }
+.robot-prompt { min-height:0; padding:14px 20px 0; }
+.journey-chapters { padding:10px; }
+.journey-chapters li span { display:inline; margin-right:7px; font-size:17px; }
+.map-expanded .robot-landscape { height:calc(100dvh - 300px); min-height:300px; }
+@media(max-width:760px) {
+ .robot-landscape { height:65dvh; min-height:390px; }
+ .robot-intro > span, .robot-intro p { display:none; }
+ .robot-intro { margin:10px 0; }
+ .robot-intro h1 { font-size:24px; }
+ .map-expanded .robot-landscape { height:calc(100dvh - 365px); min-height:260px; }
+}
+</style>
+
+<style scoped>
+.trail-target { position:absolute;z-index:3;right:22px;top:20px;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:130px;padding:15px 20px;border-radius:20px;background:#fffaf0f2;color:#2d5244;box-shadow:0 8px 30px #183e4422; }
+.trail-target > span { font-size:13px; }
+.trail-target strong { font:750 76px/1.1 ui-rounded,system-ui,sans-serif; }
+.trail-target small { font-size:11px; }
+.trail-target button { margin-top:4px;border-radius:50%;background:#e6ecda;font-size:23px;width:42px;height:42px; }
+.trail-target.travelling strong { font-size:42px;padding:10px; }
+.trail-start { position:absolute;z-index:3;bottom:24px;left:50%;transform:translateX(-50%);box-shadow:0 8px 22px #243b3d44; }
+@media(max-width:760px) { .trail-target { top:12px;right:12px;padding:10px;min-width:100px; } .trail-target strong { font-size:56px; } .trail-target small { font-size:10px; } }
+</style>
+
+<style scoped>
+.celebration-banner { position:absolute;z-index:3;bottom:20px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 26px;border-radius:20px;background:#fff8e8f0;box-shadow:0 6px 30px #233b4533;color:#355348;text-align:center;max-width:calc(100% - 24px); }
+.celebration-banner strong { font-size:26px;color:#a95c35; }
+.celebration-banner span { font-size:15px; }
+.celebration-banner button { padding:7px 14px;min-height:40px;border-radius:20px;background:#e8ecd7;font-size:12px; }
+@media(max-width:760px) { .celebration-banner { padding:10px 16px;bottom:12px;width:max-content; } .celebration-banner strong { font-size:22px; } .celebration-banner span { font-size:13px; } }
 </style>
