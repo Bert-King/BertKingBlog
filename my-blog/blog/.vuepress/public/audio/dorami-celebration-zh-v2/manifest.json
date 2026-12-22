@@ -1,0 +1,9 @@
+{
+  "text": "你是最棒的！ Congratulations!",
+  "voices": {
+    "zh-CN": "Tingting",
+    "en-US": "Samantha"
+  },
+  "method": "macOS speech synthesis; full utterances joined with a short pause",
+  "processing": "22.05 kHz MP3, -18 LUFS, -2 dB true peak"
+}

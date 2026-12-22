@@ -20,6 +20,13 @@
         }}
       </p>
     </header>
+    <div class="robot-achievements">
+      <label>{{ t('你的昵称', 'Your nickname') }}<input v-model="nickname" maxlength="12" list="dorami-players" :disabled="phase === 'playing'" @change="selectName" autocomplete="off" :placeholder="t('小探险家', 'Explorer')" /></label>
+      <datalist id="dorami-players"><option v-for="player in flowerPlayers" :key="player.name" :value="player.name" /></datalist>
+      <div class="my-flower-total"><span aria-hidden="true">🌺</span><strong>{{ currentFlowers }}</strong><span>{{ t('累计小红花', 'flowers earned') }}</span></div>
+      <small>{{ t('通关 1 朵 · 最多错 2 次再加 1 朵 · 全对再加 1 朵', 'Finish +1 · At most 2 mistakes +1 · Perfect +1') }}</small>
+      <p v-if="!flowersSaved" class="flower-storage-note" role="status">{{ t('本次小红花暂时无法保存，关闭页面后可能丢失。', 'Flowers could not be saved and may be lost when this page closes.') }}</p>
+    </div>
     <div ref="board" :data-moving="moving ? 'true' : 'false'" class="robot-board" :class="{ 'map-expanded': expanded }">
       <div class="robot-score">
         <span
@@ -82,9 +89,11 @@
           <small>{{ moving ? t('看看沿途的风景', 'Enjoy the scenery') : t('直接按键盘字母', 'Type the letter') }}</small>
           <button v-if="!moving" @click="speak" :aria-label="t('播放当前字母', 'Play current letter')">🔊</button>
         </div>
+        <RewardFireworks v-if="phase === 'won'" :flowers="earnedFlowers" />
         <div v-if="phase === 'won'" class="celebration-banner">
-          <strong>Congratulations!</strong>
-          <span>Good job! You're the best!</span>
+          <strong>{{ t('你是最棒的！', 'You’re the best!') }}</strong>
+          <span>Congratulations!</span>
+          <div class="round-flowers"><span v-for="n in earnedFlowers" :key="n" class="reward-flower-badge" :style="{ animationDelay: (1.3 + n * .22) + 's' }">🌺</span><span>{{ t('本次获得', 'Earned') }} {{ earnedFlowers }} {{ t('朵小红花', 'flowers') }}</span></div>
           <button @click="congratulate">🔊 {{ t('再听祝贺', 'Hear congratulations') }}</button>
         </div>
         <button v-if="phase === 'ready'" class="trail-start robot-primary" @click="start">{{ t('出发探险', 'Begin adventure') }} →</button>
@@ -198,6 +207,7 @@
         ><template v-else-if="phase === 'won'"
           ><h2>🎉 {{ t('你带哆啦美到达终点啦！', 'You made it to the finish!') }}</h2>
           <p>{{ t('13 个随机字母全部完成，真棒！', 'All 13 random letters completed. Well done!') }}</p>
+          <p class="flower-win-summary">{{ roundName }} · {{ t('本局获得', 'This round') }} 🌺 {{ earnedFlowers }} · {{ t('累计', 'Total') }} 🌺 {{ currentFlowers }}</p>
           <button class="robot-primary" @click="restart">
             {{ t('再玩一次', 'Play again') }} ↻
           </button></template
@@ -242,12 +252,20 @@
   </section>
 </template>
 <script>
+import { EVENT as FLOWER_EVENT, KEY as FLOWER_KEY, loadFlowers, selectPlayer, nameOf, awardFlowers } from './flower-rewards'
 import AdventureScene from './AdventureScene.vue'
+import RewardFireworks from './RewardFireworks.vue'
 export default {
-  components: { AdventureScene },
+  components: { AdventureScene, RewardFireworks },
   inject: { blogPreferences: { default: null } },
   data: () => ({
     phase: 'ready',
+    nickname: '',
+    roundName: '',
+    roundId: '',
+    earnedFlowers: 0,
+    flowerPlayers: [],
+    flowersSaved: true,
     roundSize: 13,
     roundLetters: [],
     autoSound: true,
@@ -271,6 +289,11 @@ export default {
     ],
   }),
   computed: {
+    currentFlowers() {
+      const name = nameOf(this.phase === 'ready' ? this.nickname : this.roundName)
+      const player = this.flowerPlayers.find(player => player.name === name)
+      return player ? player.flowers : 0
+    },
     routePath() {
       return this.routePoints.map((p, i) => `${i ? 'L' : 'M'}${p[0]} ${p[1]}`).join(' ')
     },
@@ -305,6 +328,11 @@ export default {
     },
   },
   mounted() {
+    const flowers = loadFlowers()
+    this.nickname = flowers.data.activeName || ''
+    this.refreshFlowers()
+    window.addEventListener(FLOWER_EVENT, this.refreshFlowers)
+    window.addEventListener('storage', this.onFlowerStorage)
     this.letterAudio = new Audio()
     this.letterAudio.preload = 'auto'
     try { this.autoSound = localStorage.getItem('bertking-dorami-auto-sound') !== 'off' } catch (_) {}
@@ -315,6 +343,8 @@ export default {
     window.removeEventListener('keydown', this.onKey)
     document.removeEventListener('fullscreenchange', this.onFullscreenChange)
     this.stopAudio()
+    window.removeEventListener(FLOWER_EVENT, this.refreshFlowers)
+    window.removeEventListener('storage', this.onFlowerStorage)
     clearTimeout(this.moveFallback)
     if (document.fullscreenElement === this.$refs.board) document.exitFullscreen().catch(() => {})
     this.restoreScroll()
@@ -362,6 +392,10 @@ export default {
       this.moving = false
       if (this.step === this.roundSize) {
         this.phase = 'won'
+        const reward = awardFlowers({ roundId: this.roundId, name: this.roundName, mistakes: this.mistakes, completed: this.step === this.roundSize })
+        this.earnedFlowers = reward.earned
+        this.flowersSaved = reward.saved
+        this.flowerPlayers = reward.data.players
         this.stopAudio()
         // Let the companion turn and smile before the greeting begins.
         if (this.autoSound) this.congratulationTimer = setTimeout(() => {
@@ -373,7 +407,22 @@ export default {
     sceneFailed() {
       this.sceneReady = false
     },
+    refreshFlowers() {
+      const result = loadFlowers()
+      this.flowerPlayers = result.data.players
+      this.flowersSaved = result.saved
+    },
+    onFlowerStorage(e) { if (e.key === FLOWER_KEY || e.key === null) this.refreshFlowers() },
+    selectName() {
+      this.nickname = nameOf(this.nickname)
+      const result = selectPlayer(this.nickname)
+      this.flowersSaved = result.saved
+    },
     newRound() {
+      this.selectName()
+      this.roundName = nameOf(this.nickname)
+      this.roundId = window.crypto && window.crypto.randomUUID ? window.crypto.randomUUID() : Date.now() + '-' + Math.random().toString(36).slice(2)
+      this.earnedFlowers = 0
       const pool = this.letters.slice()
       for (let i = pool.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1))
@@ -393,7 +442,7 @@ export default {
     },
     congratulate() {
       if (this.phase !== 'won' || !this.letterAudio) return
-      this.playClip('/audio/dorami-celebration-v1/congratulations.mp3', true)
+      this.playClip('/audio/dorami-celebration-zh-v2/congratulations.mp3', true)
     },
     playClip(path, celebration) {
       this.stopAudio()
@@ -835,4 +884,22 @@ export default {
 .celebration-banner span { font-size:15px; }
 .celebration-banner button { padding:7px 14px;min-height:40px;border-radius:20px;background:#e8ecd7;font-size:12px; }
 @media(max-width:760px) { .celebration-banner { padding:10px 16px;bottom:12px;width:max-content; } .celebration-banner strong { font-size:22px; } .celebration-banner span { font-size:13px; } }
+</style>
+
+<style scoped>
+.robot-achievements { display:flex;align-items:center;flex-wrap:wrap;gap:14px 24px;padding:16px 20px;margin:16px 0;border:1px solid var(--line);border-radius:16px;background:var(--surface); }
+.robot-achievements label { display:flex;align-items:center;gap:10px;font-size:13px; }
+.robot-achievements input { width:140px;min-height:40px;border:1px solid var(--line);border-radius:9px;padding:6px 10px;color:var(--text);background:var(--bg); }
+.my-flower-total { display:flex;align-items:center;gap:8px;color:var(--accent); }.my-flower-total > span:first-child { font-size:26px; }.my-flower-total strong { font-size:26px; }.my-flower-total > span:last-child { font-size:12px; }
+.robot-achievements > small { font-size:11px;color:var(--muted); }.flower-storage-note { width:100%;font-size:12px;color:#ae4b3b;margin:0; }
+.round-flowers,.flower-win-summary { color:var(--accent);font-weight:650; }
+@media(max-width:760px) { .robot-achievements { padding:12px;gap:10px 16px; }.robot-achievements input { width:120px; }.robot-achievements > small { width:100%; } }
+</style>
+
+<style scoped>
+.round-flowers { display:flex;align-items:center;justify-content:center;gap:3px;flex-wrap:wrap; }
+.reward-flower-badge { display:inline-block;transform-origin:50% 80%;animation:flower-badge-pop .85s cubic-bezier(.18,.75,.3,1.3) both; }
+.celebration-banner .reward-flower-badge { font-size:24px; }
+@keyframes flower-badge-pop { 0% { transform:translateY(14px) scale(0) rotate(-35deg);opacity:0; } 55% { transform:translateY(-6px) scale(1.35) rotate(12deg);opacity:1; } 80% { transform:translateY(2px) scale(.92) rotate(-5deg); } 100% { transform:translateY(0) scale(1) rotate(0);opacity:1; } }
+@media(prefers-reduced-motion:reduce) { .reward-flower-badge { animation:none; } }
 </style>

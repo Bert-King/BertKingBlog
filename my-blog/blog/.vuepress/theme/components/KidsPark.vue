@@ -5,6 +5,7 @@
       <h1>{{ t('儿童乐园', 'Kids’ Park') }}<span>🌈</span></h1>
       <p>{{ t('每一次尝试，都是一点点成长。', 'Every little try is a step forward.') }}</p>
     </header>
+    <FlowerBoard />
     <nav class="kids-game-cards" :aria-label="t('选择学习游戏', 'Choose a learning game')">
       <a href="#alphabet-practice"
         ><span>🔤</span>
@@ -20,7 +21,7 @@
           <strong>{{ t('哆啦美字母漫步', 'Dorami Alphabet Walk') }}</strong>
           <p>
             {{
-              t('按 A–Z 顺序 · 答对前进 · 答错停留', 'A–Z in order · Correct: move · Mistake: stay')
+              t('随机 13 个字母 · 3D 探险 · 累计小红花', '13 random letters · 3D adventure · Earn flowers')
             }}
           </p>
         </div>
@@ -339,6 +340,7 @@
   </section>
 </template>
 <script>
+import FlowerBoard from './FlowerBoard.vue'
 const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')
 const MODES = [
   { id: 'upper', symbol: 'ABC', zh: '大写字母', en: 'Uppercase' },
@@ -346,6 +348,7 @@ const MODES = [
   { id: 'mixed', symbol: 'Aa', zh: '混合挑战', en: 'Mixed' },
 ]
 export default {
+  components: { FlowerBoard },
   inject: { blogPreferences: { default: null } },
   data: () => ({
     showKeyboard: false,
