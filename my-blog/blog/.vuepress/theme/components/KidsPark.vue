@@ -7,6 +7,7 @@
     </header>
     <FlowerBoard />
     <nav class="kids-game-cards" :aria-label="t('选择学习游戏', 'Choose a learning game')">
+      <router-link to="/kids/math/"><span>🪐</span><div><strong>{{ t('数学星球', 'Math Planet') }}</strong><p>{{ t('5 / 10 / 20 以内加减法 · 集星星 · 升段位', 'Addition & subtraction · Stars · Ranks') }}</p></div><b>↗</b></router-link>
       <a href="#alphabet-practice"
         ><span>🔤</span>
         <div>
