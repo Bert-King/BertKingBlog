@@ -5,7 +5,6 @@
       <h1>{{ t('儿童乐园', 'Kids’ Park') }}<span>🌈</span></h1>
       <p>{{ t('每一次尝试，都是一点点成长。', 'Every little try is a step forward.') }}</p>
     </header>
-    <FlowerBoard />
     <nav class="kids-game-cards" :aria-label="t('选择学习游戏', 'Choose a learning game')">
       <router-link to="/kids/math/"><span>🪐</span><div><strong>{{ t('数学星球', 'Math Planet') }}</strong><p>{{ t('5 / 10 / 20 以内加减法 · 集星星 · 升段位', 'Addition & subtraction · Stars · Ranks') }}</p></div><b>↗</b></router-link>
       <a href="#alphabet-practice"
@@ -273,6 +272,7 @@
         </template>
       </section>
       <aside class="kids-sidebar">
+        <FlowerBoard class="kids-flower-board" />
         <section class="kids-rankboard">
           <div class="kids-kicker">HALL OF LITTLE STARS</div>
           <h2>🏆 {{ t('小小荣誉榜', 'Little stars leaderboard') }}</h2>
@@ -726,3 +726,8 @@ export default {
   },
 }
 </script>
+
+<style scoped>
+.kids-flower-board { margin: 0 0 24px; padding: 20px; }
+@media (max-width: 1050px) { .kids-flower-board { padding: 18px; } }
+</style>
