@@ -1,0 +1,43 @@
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE || 'playwright')
+const assert=require('node:assert/strict')
+;(async()=>{
+ const browser=await chromium.launch({headless:true,executablePath:process.env.BROWSER_EXECUTABLE || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',args:['--use-angle=swiftshader','--enable-webgl']})
+ try{
+  const page=await browser.newPage({viewport:{width:1440,height:1100}}),errors=[]
+  page.on('pageerror',e=>errors.push(e.message))
+  const base=process.env.BLOG_URL || 'http://localhost:4192'
+  await page.goto(base+'/kids/space/');await page.locator('.space-canvas canvas').waitFor();await page.waitForTimeout(1800)
+  assert.equal(await page.locator('.space-fallback').count(),0)
+  await page.screenshot({path:'/tmp/space-desktop.png',fullPage:true})
+  await page.getByRole('button',{name:'乘飞船出发'}).click()
+  assert.equal(await page.locator('.space-destinations button:disabled').count(),5)
+  await page.waitForFunction(()=>document.querySelector('.space-flight b')?.textContent!=='0%')
+  await page.getByRole('button',{name:'直接抵达'}).click()
+  assert.match(await page.locator('.space-location h2').innerText(),/火星/)
+  for(const name of ['月球','土星','海王星']){
+    await page.locator('.space-destinations button').filter({hasText:name}).click()
+    await page.getByRole('button',{name:'乘飞船出发'}).click()
+    if(name==='月球'){await page.waitForTimeout(10000)}else await page.getByRole('button',{name:'直接抵达'}).click()
+    assert.equal(await page.locator('.space-location h2').innerText(),name)
+  }
+  assert.match(await page.locator('.space-passport').innerText(),/5 \/ 5/)
+  assert.match(await page.locator('.space-arrival').innerText(),/五枚印章/)
+  await page.reload();await page.locator('.space-canvas canvas').waitFor()
+  assert.match(await page.locator('.space-passport').innerText(),/5 \/ 5/)
+  await page.getByRole('button',{name:'放大'}).click();assert.equal(await page.locator('.space-expanded').count(),1)
+  await page.keyboard.press('Escape');assert.equal(await page.locator('.space-expanded').count(),0)
+  await page.setViewportSize({width:390,height:844});await page.waitForTimeout(400)
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+  await page.screenshot({path:'/tmp/space-mobile.png',fullPage:true})
+  await page.getByRole('button',{name:'Switch to English'}).click();await page.getByRole('heading',{name:'Next stop, the cosmos.'}).waitFor()
+  await page.locator('.space-top a').click();await page.locator('a[href="/kids/space/"]').waitFor();await page.waitForTimeout(300)
+  await page.locator('a[href="/kids/space/"]').click();await page.locator('.space-canvas canvas').waitFor()
+  const fallback=await browser.newPage()
+  await fallback.addInitScript(()=>{const original=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(kind,...args){return /webgl/.test(kind)?null:original.call(this,kind,...args)}})
+  await fallback.goto(base+'/kids/space/');await fallback.locator('.space-fallback').waitFor()
+  await fallback.getByRole('button',{name:'乘飞船出发'}).click();await fallback.getByRole('button',{name:'直接抵达'}).click()
+  assert.equal(await fallback.locator('.space-location h2').innerText(),'火星');await fallback.close()
+  assert.deepEqual(errors,[])
+  console.log('PASS: 3D canvas, launch lock, skip arrival, timed flight, all five stamps, persistence, fullscreen/Escape, mobile overflow, English, park link, scene cleanup/re-entry; no page errors')
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exit(1)})

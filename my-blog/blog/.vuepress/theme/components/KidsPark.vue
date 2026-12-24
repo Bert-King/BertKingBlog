@@ -7,6 +7,9 @@
     </header>
     <nav class="kids-game-cards" :aria-label="t('选择学习游戏', 'Choose a learning game')">
       <router-link to="/kids/math/"><span>🪐</span><div><strong>{{ t('数学星球', 'Math Planet') }}</strong><p>{{ t('5 / 10 / 20 以内加减法 · 集星星 · 升段位', 'Addition & subtraction · Stars · Ranks') }}</p></div><b>↗</b></router-link>
+      <router-link to="/kids/space/">
+        <span>🚀</span><div><strong>{{ t('星际旅行', 'Space Journey') }}</strong><p>{{ t('乘飞船 · 探索 3D 星球 · 收集探索印章', 'Fly a spaceship · Explore 3D worlds · Collect stamps') }}</p></div><b>↗</b>
+      </router-link>
       <a href="#alphabet-practice"
         ><span>🔤</span>
         <div>

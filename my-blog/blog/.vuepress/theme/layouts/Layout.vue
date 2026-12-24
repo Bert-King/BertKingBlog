@@ -106,7 +106,8 @@
       </div>
     </header>
     <main id="main" tabindex="-1">
-      <MathPlanet v-if="$route.path === '/kids/math/'" />
+      <SpaceJourney v-if="$route.path === '/kids/space/'" />
+      <MathPlanet v-else-if="$route.path === '/kids/math/'" />
       <RobotAlphabet v-else-if="$route.path === '/kids/robot/'" />
       <HanziGarden v-else-if="$route.path === '/kids/hanzi/'" />
       <TypingArcade
