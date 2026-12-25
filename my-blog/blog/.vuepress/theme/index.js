@@ -3,6 +3,7 @@ const removeMarkdown = require("remove-markdown");
 const crypto = require("crypto");
 module.exports = (config) => ({
   additionalPages: [
+    { path: '/kids/star-alphabet/', frontmatter: { title: '星际学字母 · 儿童乐园', layout: 'Layout' } },
     { path: '/kids/space/', frontmatter: { title: '星际旅行 · 儿童乐园', layout: 'Layout' } },
     {
       path: "/kids/math/",

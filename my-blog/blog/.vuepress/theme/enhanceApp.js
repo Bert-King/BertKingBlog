@@ -1,3 +1,4 @@
+import StarAlphabet from './components/StarAlphabet.vue'
 import SpaceJourney from './components/SpaceJourney.vue'
 import MathPlanet from "./components/MathPlanet.vue";
 import RobotAlphabet from "./components/RobotAlphabet.vue";
@@ -6,6 +7,7 @@ import TypingArcade from "./components/TypingArcade.vue";
 import KidsPark from "./components/KidsPark.vue";
 import RustRunner from "./components/RustRunner.vue";
 export default ({ Vue }) => {
+  Vue.component('StarAlphabet', StarAlphabet)
   Vue.component('SpaceJourney', SpaceJourney)
   Vue.component("MathPlanet", MathPlanet);
   Vue.component("RobotAlphabet", RobotAlphabet);

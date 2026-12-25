@@ -1,0 +1,10 @@
+# Kids’ Park illustration
+
+- Asset: `park-world-v1.png` (1536 × 1024 PNG).
+- Generated using the built-in `image_gen.imagegen` tool, not the CLI.
+- Used by `ParkLobby.vue` for the welcome map and game-card illustrations. Labels and interactive controls are HTML, not baked into the image.
+- Created and reviewed in local preview before publication.
+
+## Generation prompt
+
+Create a polished children's educational website hero illustration, wide landscape composition 3:2 ratio. A delightful miniature storybook adventure park made from soft matte clay and hand-painted paper textures, rounded forms, gentle morning light. A winding warm cream footpath connects several tiny inviting places: on left foreground a pastel powder-blue lily pond with a very cute round sage green frog smiling on a lily pad and blush pink flowers; on upper right a small lavender planet and a white-peach toy rocket launch station with a few tiny stars; on lower right a small peach orchard with friendly apple characters and colorful wooden number blocks with no legible writing; in the middle a small rounded mole peeking from a flower meadow; in back a cozy treehouse with bunting and books and a little friendly yellow cat. One friendly honey-colored five-point star mascot with small dark eyes and a smile near the center, all faces extremely gentle and friendly. Soft painterly 3D diorama, premium children's storybook editorial art, detailed but uncluttered, lots of rounded landscaping and breathing room. Muted warm cream background, pale peach, dusty lilac, sage, soft butter yellow, very restrained powder blue, colors separated and balanced. NO overwhelming green/cyan, NO neon, NO harsh contrast, NO realistic animals, NO creepy eyes, NO dark background, NO text, NO letters, NO logos, NO watermark, NO UI or borders. All elements must be fully inside the frame with generous cream margins. This will be used as actual website artwork behind interactive HTML destination labels. Aim for a beautiful professional picture-book illustration, cozy, welcoming, playful, and visually clear.

@@ -1,12 +1,20 @@
 <template>
-  <div class="site-shell">
+  <div class="site-shell" :class="{ 'site-kids': isKids }">
     <a class="skip-link" href="#main">{{ t("跳至正文", "Skip to content") }}</a>
     <header class="site-header">
-      <router-link to="/" class="brand"
-        ><span class="brand-icon">B<span>↗</span></span
-        ><span>BertKing<span class="brand-dot">.</span></span></router-link
+      <router-link :to="isKids ? '/kids/' : '/'" class="brand"
+        ><span class="brand-icon">{{ isKids ? '✦' : 'B' }}<span v-if="!isKids">↗</span></span
+        ><span>{{ isKids ? t('小小探险家', 'Little Explorers') : 'BertKing' }}<span v-if="!isKids" class="brand-dot">.</span></span></router-link
       >
       <nav class="main-nav" :aria-label="t('主导航', 'Main navigation')">
+        <template v-if="isKids">
+          <router-link to="/kids/" :class="{ active: $route.path === '/kids/' }">{{ t('乐园首页', 'The park') }}</router-link>
+          <router-link to="/kids/star-alphabet/" :class="{ active: $route.path === '/kids/star-alphabet/' }">{{ t('开飞船', 'Fly') }}</router-link>
+          <router-link to="/kids/frog/" :class="{ active: $route.path === '/kids/frog/' }">{{ t('跳荷叶', 'Hop') }}</router-link>
+          <router-link to="/kids/math/" :class="{ active: $route.path === '/kids/math/' }">{{ t('玩数学', 'Count') }}</router-link>
+          <router-link class="park-grownup-link" to="/">{{ t('返回博客', 'Journal') }}</router-link>
+        </template>
+        <template v-else>
         <router-link
           to="/"
           :class="{ active: !isArticle && $route.path === '/' }"
@@ -30,6 +38,7 @@
           rel="noopener noreferrer"
           >GitHub ↗</a
         >
+        </template>
       </nav>
       <div class="header-tools">
         <button
@@ -106,7 +115,8 @@
       </div>
     </header>
     <main id="main" tabindex="-1">
-      <SpaceJourney v-if="$route.path === '/kids/space/'" />
+      <StarAlphabet v-if="$route.path === '/kids/star-alphabet/'" />
+      <SpaceJourney v-else-if="$route.path === '/kids/space/'" />
       <MathPlanet v-else-if="$route.path === '/kids/math/'" />
       <RobotAlphabet v-else-if="$route.path === '/kids/robot/'" />
       <HanziGarden v-else-if="$route.path === '/kids/hanzi/'" />
@@ -702,3 +712,7 @@ export default {
   },
 };
 </script>
+
+<style>
+.site-kids .site-header{gap:32px;border-bottom-color:#e8dfd0}.site-kids .brand{font-family:ui-rounded,'Arial Rounded MT Bold','PingFang SC',sans-serif;font-size:21px;letter-spacing:1px;color:#857154}.site-kids .brand-icon{background:#e9d7b5;color:#ad8e57;border-radius:13px;font-family:inherit;font-size:24px}.site-kids .main-nav{gap:20px}.site-kids .main-nav a{font-family:ui-rounded,'PingFang SC',sans-serif;font-size:12px;color:#9e907a}.site-kids .main-nav a.active{color:#a58b64}.site-kids .main-nav .park-grownup-link{font-size:10px;color:#b9ac96}.site-kids .header-tools .tool-button{border-color:#e5dccb;color:#a29075;border-radius:20px;font-size:10px}.site-kids .site-footer{border-color:#e8dfd0;color:#b2a38e;font-size:10px}@media(max-width:1050px){.site-kids .site-header{gap:24px}.site-kids .brand{font-size:18px}.site-kids .main-nav{gap:15px}}@media(max-width:760px){.site-kids .site-header{gap:20px 12px}.site-kids .brand{font-size:18px;gap:10px}.site-kids .brand-icon{font-size:22px}.site-kids .main-nav{gap:18px;justify-content:space-between}.site-kids .main-nav a{font-size:11px;white-space:nowrap}.site-kids .main-nav .park-grownup-link{font-size:9px}.site-kids .header-tools .tool-button{font-size:9px}}
+</style>

@@ -1,64 +1,8 @@
 <template>
   <section class="kids-park">
-    <header class="kids-intro">
-      <span class="kids-kicker">✦ LITTLE EXPLORERS CLUB ✦</span>
-      <h1>{{ t('儿童乐园', 'Kids’ Park') }}<span>🌈</span></h1>
-      <p>{{ t('每一次尝试，都是一点点成长。', 'Every little try is a step forward.') }}</p>
-    </header>
-    <nav class="kids-game-cards" :aria-label="t('选择学习游戏', 'Choose a learning game')">
-      <router-link to="/kids/math/"><span>🪐</span><div><strong>{{ t('数学星球', 'Math Planet') }}</strong><p>{{ t('5 / 10 / 20 以内加减法 · 集星星 · 升段位', 'Addition & subtraction · Stars · Ranks') }}</p></div><b>↗</b></router-link>
-      <router-link to="/kids/space/">
-        <span>🚀</span><div><strong>{{ t('星际旅行', 'Space Journey') }}</strong><p>{{ t('乘飞船 · 探索 3D 星球 · 收集探索印章', 'Fly a spaceship · Explore 3D worlds · Collect stamps') }}</p></div><b>↗</b>
-      </router-link>
-      <a href="#alphabet-practice"
-        ><span>🔤</span>
-        <div>
-          <strong>{{ t('字母小探险', 'Alphabet adventure') }}</strong>
-          <p>{{ t('大字母 · 慢慢学 · 26 字母闯关', 'Big letters · Learn at your pace') }}</p>
-        </div>
-        <b>↘</b></a
-      >
-      <router-link to="/kids/robot/"
-        ><span>🐱</span>
-        <div>
-          <strong>{{ t('哆啦美字母漫步', 'Dorami Alphabet Walk') }}</strong>
-          <p>
-            {{
-              t('随机 13 个字母 · 3D 探险 · 累计小红花', '13 random letters · 3D adventure · Earn flowers')
-            }}
-          </p>
-        </div>
-        <b>↗</b></router-link
-      >
-      <router-link to="/kids/moles/"
-        ><span>🐹</span>
-        <div>
-          <strong>{{ t('字母打地鼠', 'Mole Meadow') }}</strong>
-          <p>{{ t('找字母 · 敲按键 · 草地大挑战', 'Spot letters · Tap keys · Play!') }}</p>
-        </div>
-        <b>↗</b></router-link
-      >
-      <router-link to="/kids/frog/"
-        ><span>🐸</span>
-        <div>
-          <strong>{{ t('青蛙过河', 'Frog River') }}</strong>
-          <p>{{ t('认荷叶 · 跳一跳 · 一起到对岸', 'Find lily pads · Hop across the river') }}</p>
-        </div>
-        <b>↗</b></router-link
-      >
-      <router-link to="/kids/hanzi/"
-        ><span>🌱</span>
-        <div>
-          <strong>{{ t('汉字小花园', 'Hanzi Garden') }}</strong>
-          <p>
-            {{
-              t('700 字参考字库 · 听读音 · 识字闯关', '700 reference characters · Listen · Play')
-            }}
-          </p>
-        </div>
-        <b>↗</b></router-link
-      >
-    </nav>
+    <ParkLobby @practice="openPractice" />
+    <details ref="practicePanel" class="park-practice-panel" :open="practiceOpen" @toggle="onPracticeToggle">
+      <summary><span class="park-practice-summary-icon">Aa</span><div><strong>{{ t('字母练习角', 'The letter practice corner') }}</strong><small>{{ t('安静认字母 · 小红花 · 我的练习记录', 'Quiet letter practice · Flowers · My records') }}</small></div><b aria-hidden="true">＋</b></summary>
     <div id="alphabet-practice" class="kids-layout">
       <section
         ref="game"
@@ -341,10 +285,12 @@
         </section>
       </aside>
     </div>
+    </details>
   </section>
 </template>
 <script>
 import FlowerBoard from './FlowerBoard.vue'
+import ParkLobby from './ParkLobby.vue'
 const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')
 const MODES = [
   { id: 'upper', symbol: 'ABC', zh: '大写字母', en: 'Uppercase' },
@@ -352,9 +298,10 @@ const MODES = [
   { id: 'mixed', symbol: 'Aa', zh: '混合挑战', en: 'Mixed' },
 ]
 export default {
-  components: { FlowerBoard },
+  components: { FlowerBoard, ParkLobby },
   inject: { blogPreferences: { default: null } },
   data: () => ({
+    practiceOpen: false,
     showKeyboard: false,
     soundEnabled: true,
     voiceStyle: 'child',
@@ -486,6 +433,14 @@ export default {
     window.removeEventListener('keydown', this.keyHandler)
   },
   methods: {
+    openPractice() {
+      this.practiceOpen = true
+      this.$nextTick(() => this.$refs.practicePanel.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }))
+    },
+    onPracticeToggle(event) {
+      this.practiceOpen = event.target.open
+      if (!event.target.open && this.phase === 'playing') this.quit()
+    },
     t(zh, en) {
       return this.blogPreferences && this.blogPreferences.lang === 'en' ? en : zh
     },
@@ -711,7 +666,8 @@ export default {
         return
       }
       const request = this.audioRequest
-      this.letterAudio.src = this.$withBase('/audio/alphabet-clear-v3/' + letter + '.mp3')
+      const directory = letter === 'A' ? 'alphabet-a-v4' : 'alphabet-clear-v3'
+      this.letterAudio.src = this.$withBase('/audio/' + directory + '/' + letter + '.mp3')
       this.letterAudio.play().catch((err) => {
         if (request !== this.audioRequest || err.name === 'AbortError') return
         this.audioNotice =
@@ -733,4 +689,9 @@ export default {
 <style scoped>
 .kids-flower-board { margin: 0 0 24px; padding: 20px; }
 @media (max-width: 1050px) { .kids-flower-board { padding: 18px; } }
+</style>
+
+<style>
+.kids-park{padding-top:28px}.park-practice-panel{border:1px solid #e7e0d3;border-radius:20px;background:#fbf8f1;margin:10px 0 20px;scroll-margin-top:25px}.park-practice-panel>summary{display:flex;align-items:center;gap:15px;cursor:pointer;padding:20px 24px;list-style:none;color:#99876e}.park-practice-panel>summary::-webkit-details-marker{display:none}.park-practice-summary-icon{display:grid;place-items:center;width:43px;height:43px;border-radius:14px;background:#e9dfcf;color:#a58d6c;font:600 18px Georgia,serif}.park-practice-panel>summary>div{flex:1}.park-practice-panel>summary strong{display:block;font-size:14px;font-weight:600}.park-practice-panel>summary small{display:block;font-size:10px;color:#b0a28e;margin-top:6px;line-height:1.7}.park-practice-panel>summary>b{font-size:23px;font-weight:400}.park-practice-panel[open]>summary>b{rotate:45deg}.park-practice-panel[open]>summary{border-bottom:1px solid #e7e0d3}.park-practice-panel .kids-layout{padding:24px}.park-practice-panel .alphabet-game{min-width:0}.park-practice-panel summary:focus-visible{outline:3px solid #c9b88e;outline-offset:4px}@media(max-width:760px){.kids-park{padding-top:22px}.park-practice-panel>summary{padding:17px 16px;gap:12px}.park-practice-panel>summary strong{font-size:12px}.park-practice-panel>summary small{font-size:9px}.park-practice-summary-icon{width:36px;height:36px;border-radius:11px;font-size:16px}.park-practice-panel .kids-layout{padding:12px}.park-practice-panel .alphabet-game{padding:18px 14px}.park-practice-panel{border-radius:17px}}
+html[data-mode=dark] .park-practice-panel{background:var(--surface);border-color:var(--line)}
 </style>

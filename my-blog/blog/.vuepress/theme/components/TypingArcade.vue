@@ -1,10 +1,10 @@
 <template>
-  <section class="typing-arcade">
+  <section class="typing-arcade" :class="{ 'frog-storybook': !mole }">
     <router-link to="/kids/" class="arcade-back"
       >← {{ t('返回儿童乐园', 'Back to Kids’ Park') }}</router-link
     >
     <header class="arcade-title">
-      <span>{{ mole ? '🌻' : '🐸' }}</span>
+      <span v-if="mole">🌻</span><span v-else class="frog-title-friend" aria-hidden="true"><i></i><i></i><b>⌣</b></span>
       <div class="kids-kicker">LITTLE EXPLORERS / {{ mole ? 'MOLE MEADOW' : 'FROG RIVER' }}</div>
       <h1>{{ title }}</h1>
       <p>
@@ -39,7 +39,8 @@
         </div>
         <template v-if="phase === 'ready'">
           <div class="arcade-welcome">
-            <div class="arcade-mascot">{{ mole ? '🐹' : '🐸' }}</div>
+            <div v-if="mole" class="arcade-mascot">🐹</div>
+            <FrogRiverScene v-else :interactive="false" />
             <h2>
               {{
                 mole
@@ -140,30 +141,7 @@
                   {{ t('段河流', 'of 5') }}</span
                 >
               </div>
-              <div class="frog-river" :class="{ 'frog-hop': locked }">
-                <span class="river-ripple ripple-one" aria-hidden="true">≈ ≈ ≈</span
-                ><span class="river-ripple ripple-two" aria-hidden="true">≈ ≈ ≈</span
-                ><span class="frog-bank" aria-hidden="true">🌾</span
-                ><button
-                  v-for="(letter, i) in pads"
-                  :key="segment + '-' + i"
-                  class="lily-pad"
-                  :class="{ 'lily-next': i === position, 'lily-passed': i < position }"
-                  :style="{ left: 23 + i * 21 + '%' }"
-                  :disabled="phase !== 'playing' || locked"
-                  :aria-label="t('荷叶 ', 'Lily pad ') + letter"
-                  :aria-current="i === position ? 'step' : null"
-                  @click="answer(letter)"
-                >
-                  {{ letter }}</button
-                ><span
-                  class="jumping-frog"
-                  :class="{ 'frog-reset': resetting, 'frog-lower': position % 2 === 1 }"
-                  :style="{ left: (position === 0 ? 4 : 23 + (position - 1) * 21) + '%' }"
-                  aria-hidden="true"
-                  >🐸</span
-                >
-              </div>
+              <FrogRiverScene :letters="pads" :correct="correct" :segment="segment" :current-pad="position" :locked="locked" :paused="phase === 'paused'" @answer="answer" />
               <div class="frog-progress">
                 <progress
                   :value="correct"
@@ -322,9 +300,11 @@
   </section>
 </template>
 <script>
+import FrogRiverScene from './FrogRiverScene.vue'
 const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
 const STORAGE = 'bertking-typing-arcade-v1'
 export default {
+  components: { FrogRiverScene },
   inject: { blogPreferences: { default: null } },
   props: { game: { type: String, required: true } },
   data: () => ({
@@ -538,7 +518,7 @@ export default {
           this.resetting = true
           this.position = 0
           this.segment++
-          this.pads = this.letters(4)
+          this.pads = this.letters(4, [this.pads[3]])
           this.$nextTick(() => {
             // Settle the new river section before restoring the hop transition.
             if (this.$refs.arena) void this.$refs.arena.offsetWidth
@@ -577,7 +557,6 @@ export default {
       } else {
         if (letter === this.target) {
           this.reward()
-          this.speak(letter)
           this.position++
           this.locked = true
           this.unlockAt = this.elapsed + 600
@@ -619,7 +598,6 @@ export default {
       if (this.phase !== 'paused') return
       this.lastTick = Date.now()
       this.phase = 'playing'
-      if (!this.mole) this.speak(this.target)
     },
     quit() {
       this.cleanup()
@@ -689,7 +667,9 @@ export default {
       if ((!manual && !this.sound) || this.phase !== 'playing' || !letter) return
       this.stopAudio()
       const token = this.audioToken
-      this.audio.src = this.$withBase('/audio/alphabet-clear-v3/' + letter.toUpperCase() + '.mp3')
+      const upper = letter.toUpperCase()
+      const directory = upper === 'A' ? 'alphabet-a-v4' : 'alphabet-clear-v3'
+      this.audio.src = this.$withBase('/audio/' + directory + '/' + upper + '.mp3')
       this.audio.play().catch((e) => {
         if (token !== this.audioToken || e.name === 'AbortError') return
         this.audioNotice = this.t(
@@ -718,3 +698,11 @@ export default {
   },
 }
 </script>
+
+<style>
+.frog-storybook{font-family:ui-rounded,'Arial Rounded MT Bold','PingFang SC',sans-serif}.frog-storybook .arcade-title{padding-top:6px;margin-bottom:28px}.frog-storybook .arcade-title h1{color:#38694e;font-weight:800;letter-spacing:2px}.frog-storybook .arcade-title .kids-kicker{color:#77a878;letter-spacing:2px}.frog-storybook .arcade-title>p{color:#699477}.frog-storybook .frog-title-friend{position:relative;display:block;margin:0 auto 14px;width:64px;height:42px;border-radius:40% 40% 45% 45%;background:#9bd35c;border:3px solid #79b549;box-shadow:inset 0 -5px #7fbd4a33;line-height:1}.frog-title-friend i{position:absolute;top:-10px;width:22px;height:24px;background:#9bd35c;border:3px solid #79b549;border-radius:50%}.frog-title-friend i:first-child{left:2px}.frog-title-friend i:nth-child(2){right:2px}.frog-title-friend i:after{content:'';position:absolute;top:4px;left:5px;width:6px;height:9px;border-radius:50%;background:#34584b;box-shadow:1px -1px 0 2px #fff7}.frog-title-friend b{font-size:28px;position:absolute;left:19px;top:11px;color:#426849}.frog-storybook .arcade-arena{border:2px solid #dceac8;background:#fffef7;box-shadow:0 12px 30px #72a0740a}.frog-storybook .arcade-toolbar{border-bottom:1px dashed #d7e6c9;color:#699477}.frog-storybook .arcade-toolbar button{background:#f4fae9;border-color:#dfebcf;border-radius:15px;color:#5b865d}.frog-storybook .frog-goal{background:#eef7dc;color:#689155;border-radius:18px 18px 0 0}.frog-storybook .frog-goal strong{color:#53935b}.frog-storybook .game-stats{border-color:#e1ebd3}.frog-storybook .game-stats strong{color:#45734f}.frog-storybook .kids-primary{background:linear-gradient(135deg,#8acb6d,#62ac76);color:white;border-radius:25px;box-shadow:0 5px 0 #4d8c6255;font-weight:700}.frog-storybook .game-feedback{color:#609261}.frog-storybook .kids-rankboard{background:#fffcf0;border:1px solid #eee7c9;border-radius:22px}.frog-storybook .frog-progress{background:#eef7dc}.frog-storybook .arcade-welcome h2{color:#45734f}.frog-storybook .arcade-session-actions button{border-color:#dce8d0;background:#f4f9ea;border-radius:18px;color:#64845d}
+</style>
+
+<style>
+.frog-storybook .arcade-title h1{color:#596e51}.frog-storybook .arcade-title .kids-kicker,.frog-storybook .arcade-title>p{color:#89917c}.frog-storybook .arcade-arena{background:#fffdf7;border-color:#e5dfce;box-shadow:0 10px 30px #8d826908}.frog-storybook .arcade-toolbar{color:#818875;border-color:#e2dece}.frog-storybook .arcade-toolbar button,.frog-storybook .arcade-session-actions button{background:#f4f1e7;border-color:#e2dfd0;color:#727d64}.frog-storybook .frog-goal,.frog-storybook .frog-progress{background:#f0ecdf;color:#7d856d}.frog-storybook .frog-goal strong,.frog-storybook .game-stats strong{color:#607154}.frog-storybook .game-stats{border-color:#e5e0d3}.frog-storybook .kids-primary{background:linear-gradient(135deg,#a1ae87,#849a73);box-shadow:0 4px 0 #6b805d44}.frog-storybook .game-feedback{color:#788569}.frog-storybook .kids-rankboard{background:#fffcf3;border-color:#e9e1cb}.frog-storybook .arcade-welcome h2{color:#657356}.frog-storybook .frog-title-friend,.frog-title-friend i{background:#afbf89;border-color:#92a36f}.frog-title-friend b{color:#687b51}
+</style>
