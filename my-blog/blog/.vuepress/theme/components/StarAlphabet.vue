@@ -10,30 +10,30 @@
       <div ref="canvas" class="star-universe-canvas" aria-hidden="true"></div>
       <div class="star-nebula" aria-hidden="true"></div>
       <p v-if="audioNotice" class="star-audio-notice" role="status">{{ audioNotice }}</p>
-      <div class="star-mission-bar"><span>✦ {{ t('第', 'LEVEL ') }}{{ level }}{{ t('关', '') }} <b>{{ t('随机字母探险', 'RANDOM LETTER WORLDS') }}</b></span><span class="star-count">🚀 {{ completedFlights }} / 13 {{ t('次飞行', 'flights') }}</span><button v-if="expanded" class="star-exit" @click="expanded = false">{{ t('退出放大', 'Minimize') }} ↙</button></div>
-      <div class="star-current-stop"><span>{{ flying ? t('下一站', 'NEXT STOP') : t('你来到了', 'YOU ARE ON') }}</span><h2>{{ name(flying ? nextStop : currentStop) }}</h2><p v-if="!flying && phase !== 'complete'">{{ t('点击字母，驾驶飞船出发', 'Tap the letter and take off') }} <b>{{ target }}</b></p></div>
+      <div class="star-mission-bar"><span>✦ {{ t('第', 'LEVEL ') }}{{ level }}{{ t('关', '') }} <b>{{ t('顺序星球探险', 'WORLDS IN ORDER') }}</b></span><span class="star-count">🚀 {{ completedFlights }} / 13 {{ t('次飞行', 'flights') }}</span><button v-if="expanded" class="star-exit" @click="expanded = false">{{ t('退出放大', 'Minimize') }} ↙</button></div>
+      <div class="star-current-stop" :data-world-id="(flying ? nextStop : currentStop).id"><span>{{ flying ? t('下一站', 'NEXT STOP') : t('你来到了', 'YOU ARE ON') }}</span><h2>{{ name(flying ? nextStop : currentStop) }}</h2><p v-if="!flying && phase !== 'complete'">{{ t('点击字母，驾驶飞船出发', 'Tap the letter and take off') }} <b>{{ target }}</b></p></div>
       <div v-if="unavailable" class="star-fallback-world" :style="{ background: currentStop.color }" aria-hidden="true"></div>
-      <button v-if="phase === 'finding' || phase === 'correct'" class="star-letter" :class="{ 'star-letter-correct': phase === 'correct' }" :style="letterStyle" :disabled="phase !== 'finding' || !ready" :aria-label="t('驾驶飞船离开 ', 'Depart Planet ') + target" @click="collect(target)"><span>{{ target }}</span><small>{{ phase === 'correct' ? '✓' : '✦' }}</small></button>
+      <button v-if="phase === 'finding' || phase === 'correct'" class="star-letter" :class="{ 'star-letter-correct': phase === 'correct', 'star-letter-fallback': unavailable }" :style="letterStyle" :disabled="phase !== 'finding' || !ready" :aria-label="t('点击字母 ', 'Tap letter ') + target" @click="collect(target)"><span>{{ target }}</span><small>{{ phase === 'correct' ? '✓' : '✦' }}</small></button>
       <div class="star-message" :class="{ 'star-message-success': phase === 'correct' }" role="status" aria-live="polite"><template v-if="phase === 'correct'">{{ t('答对啦！开飞船去 ' + nextStop.letter + ' 星球！', 'You got it! Let’s fly to Planet ' + nextStop.letter + '!') }} 🚀</template><template v-else-if="flying">{{ t('正在驾驶飞船：' + currentStop.letter + ' 星球 → ' + nextStop.letter + ' 星球', 'Flying from Planet ' + currentStop.letter + ' to Planet ' + nextStop.letter) }}</template><template v-else-if="phase === 'landing'">{{ t('抵达 ' + currentStop.letter + ' 星球啦！', 'Welcome to Planet ' + currentStop.letter + '!') }}</template><template v-else-if="phase === 'finding'">{{ feedback || t('点 ' + target + '，开飞船去 ' + nextStop.letter + ' 星球！', 'Tap ' + target + ' to fly to Planet ' + nextStop.letter + '!') }}</template></div>
 
       <RewardFireworks v-if="phase === 'complete'" class="star-fireworks" :flowers="3" />
-      <div v-if="phase === 'complete'" class="star-level-complete" role="status"><span class="star-complete-stars">✧ ★ ✧</span><p>{{ t('已飞抵 ' + currentStop.letter + ' 星球 · 完成 13 次飞行', 'Arrived at Planet ' + currentStop.letter + ' · 13 flights complete') }}</p><h2>{{ t('太棒啦，小小宇航员！', 'Amazing work, little astronaut!') }}</h2><p class="star-praise">{{ t('13 个字母朋友，都被你找到啦！认真观察、勇敢探索的你，真棒！', 'You found all 13 letter friends! You looked carefully and explored bravely. Well done!') }}</p><div class="star-collected-letters">{{ letters.join(' ') }}</div><button @click="startLevel(level + 1, true)">{{ t('下一关 · 再飞 13 次', 'Next level · 13 more flights') }} →</button><button class="star-replay" :disabled="!soundEnabled" @click="congratulate">🔊 {{ t('再听夸奖', 'Hear your praise again') }}</button><button class="star-replay" @click="startLevel(level)">{{ t('重新抽字母，再玩一次', 'Shuffle letters and play again') }}</button></div>
-      <footer class="star-map" :aria-label="t('本关 14 个星球，13 次飞行', '14 worlds and 13 flights in this level')"><div v-for="(stop, i) in stops" :key="stop.id" class="star-map-stop" :class="{ reached: i <= completedFlights, active: i === completedFlights }"><i :style="{ background: stop.color }">{{ i < completedFlights ? '✓' : '' }}</i><small>{{ stop.letter }}</small></div></footer>
+      <div v-if="phase === 'complete'" class="star-level-complete" role="status"><span class="star-complete-stars">✧ ★ ✧</span><p>{{ t('已飞抵 ' + currentStop.letter + ' 星球 · 完成 13 次飞行', 'Arrived at Planet ' + currentStop.letter + ' · 13 flights complete') }}</p><h2>{{ t('太棒啦，小小宇航员！', 'Amazing work, little astronaut!') }}</h2><p class="star-praise">{{ t('13 个字母朋友，都被你找到啦！认真观察、勇敢探索的你，真棒！', 'You found all 13 letter friends! You looked carefully and explored bravely. Well done!') }}</p><div class="star-collected-letters">{{ letters.join(' ') }}</div><button @click="startLevel(level + 1, true)">{{ t('下一关 · 再飞 13 次', 'Next level · 13 more flights') }} →</button><button class="star-replay" :disabled="!soundEnabled" @click="congratulate">🔊 {{ t('再听夸奖', 'Hear your praise again') }}</button><button class="star-replay" @click="startLevel(level)">{{ t('本关重玩 · 字母换一换', 'Replay this route · New letters') }}</button></div>
+      <footer class="star-map" :aria-label="t('本关 14 个星球，13 次飞行', '14 worlds and 13 flights in this level')"><div v-for="(stop, i) in stops" :key="stop.id" class="star-map-stop" :data-world-id="stop.id" :class="{ reached: i <= completedFlights, active: i === completedFlights }"><i :style="{ background: stop.color }">{{ i < completedFlights ? '✓' : '' }}</i><small>{{ stop.letter }}</small></div></footer>
       <small class="star-art-note">{{ t('欢迎来到字母宇宙 · 每一颗星球，都是一位字母朋友', 'Welcome to the alphabet universe · A letter friend on every world') }}</small>
     </section>
-    <div class="star-parent-controls"><p>{{ t('每关随机遇见 13 个不重复的字母朋友。点对字母，飞船就带你去下一颗星球！', 'Meet 13 random letter friends each level. Tap the letter and fly to the next world!') }}</p><button :disabled="phase === 'correct' || flying || !ready" @click="startLevel(level)">{{ t('↻ 重新抽取字母', '↻ Shuffle letters') }}</button></div>
+    <div class="star-parent-controls"><p>{{ t('沿着星球的排列顺序逐颗前进，每关飞行 13 次。字母在旅程开始时就放好了，飞近和落地后都不会变。', 'Visit neighboring worlds in order, with 13 flights per level. Letters are placed before the journey and stay the same as you approach and land.') }}</p><button :disabled="phase === 'correct' || flying || !ready" @click="startLevel(level)">{{ t('↻ 本关重玩 · 换字母', '↻ Replay this route · New letters') }}</button></div>
   </section>
 </template>
 <script>
-import { STAR_STOPS, STAR_FLIGHT_MS, createStarRoute } from './star-alphabet-data'
+import { STAR_STOPS, STAR_FLIGHT_MS, createStarRoute, createStarWorlds } from './star-alphabet-data'
 import RewardFireworks from './RewardFireworks.vue'
 export default {
   components: { RewardFireworks },
   inject: { blogPreferences: { default: null } },
-  data: () => ({ route: STAR_STOPS.slice(0, 14), soundEnabled: true, audioNotice: '', level: 1, completedFlights: 0, phase: 'finding', ready: false, unavailable: false, expanded: false, feedback: '', anchor: { x: 50, y: 47 } }),
+  data: () => ({ worlds: STAR_STOPS.slice(), route: STAR_STOPS.slice(0, 14), soundEnabled: true, audioNotice: '', level: 1, completedFlights: 0, phase: 'finding', ready: false, unavailable: false, expanded: false, feedback: '', anchor: { x: 50, y: 47 } }),
   computed: {
     stops() { return this.route },
-    letters() { return this.route.slice(0,13).map(stop => stop.letter) },
+    letters() { return this.route.slice(0,13).map(stop=>stop.letter) },
     target() { return this.letters[Math.min(this.completedFlights, 12)] },
     currentStop() { return this.stops[this.completedFlights] },
     nextStop() { return this.stops[Math.min(this.completedFlights + 1, 13)] },
@@ -42,7 +42,8 @@ export default {
   },
   async mounted() {
     this.disposed = false
-    this.route = createStarRoute()
+    this.worlds = createStarWorlds()
+    this.route = createStarRoute('A', this.worlds)
     try { this.soundEnabled = localStorage.getItem('bertking-star-alphabet-sound') !== 'off' } catch (_) {}
     this.letterAudio = new Audio()
     this.letterAudio.preload = 'auto'
@@ -56,7 +57,7 @@ export default {
     try {
       const { createAlphabetSpaceScene } = await import(/* webpackChunkName: "star-alphabet-3d" */ './alphabet-space-scene')
       if (this.disposed) return
-      this.space = createAlphabetSpaceScene(this.$refs.canvas, STAR_STOPS, () => this.arrive(), position => {
+      this.space = createAlphabetSpaceScene(this.$refs.canvas, this.worlds, () => this.arrive(), position => {
         if (Math.abs(this.anchor.x - position.x) > .05 || Math.abs(this.anchor.y - position.y) > .05) this.anchor = position
       })
       this.space.finish(this.currentStop.id)
@@ -134,9 +135,11 @@ export default {
     },
     startLevel(level, continueFromHere = false) {
       if (!this.ready || this.flying || this.phase === 'correct') return
-      const startId = continueFromHere ? this.currentStop.id : null
+      const startId = continueFromHere ? this.currentStop.id : this.route[0].id
       this.clearTimers(); this.stopAudio()
-      this.route = createStarRoute(startId, this.route)
+      if (!continueFromHere) this.worlds = createStarWorlds(this.worlds)
+      this.route = createStarRoute(startId, this.worlds)
+      if (this.space) this.space.setWorlds(this.worlds)
       this.level = level; this.completedFlights = 0; this.phase = 'finding'; this.feedback = ''; this.audioNotice = ''; this.lastSpokenTarget = ''
       if (this.space) this.space.finish(this.currentStop.id)
       if (this.soundEnabled) this.speakLetter()
@@ -152,4 +155,8 @@ export default {
 .star-audio-controls{display:flex;align-items:center;gap:6px}.star-audio-controls button{font:inherit;border:1px solid #8a959b55;border-radius:24px;background:transparent;color:inherit;padding:10px 12px;font-size:12px;cursor:pointer}.star-audio-controls button:disabled{opacity:.4;cursor:default}.star-audio-controls .star-hear-letter{padding:10px;min-width:38px}.star-audio-notice{position:absolute;top:60px;right:28px;left:28px;text-align:right;color:#d3dfb4;font-size:11px;z-index:3;pointer-events:none}.star-fireworks.reward-fireworks{z-index:5}.star-praise{max-width:470px;line-height:1.9;margin:0 0 16px!important;color:#c1eadb!important;font-size:15px!important}.star-level-complete{inset:60px 10% 110px;padding:24px}.star-level-complete h2{margin-bottom:12px}.star-level-complete .star-collected-letters{font-size:19px;letter-spacing:4px}.star-level-complete button:disabled{opacity:.45;cursor:default}.star-parent-controls>button{white-space:nowrap}@media(max-width:760px){.star-page-header{gap:10px}.star-page-header>div:first-of-type{min-width:130px}.star-audio-controls{margin-left:auto}.star-audio-controls button{padding:8px 10px;font-size:10px}.star-audio-controls .star-hear-letter{padding:8px;min-width:32px}.star-expand{font-size:10px}.star-level-complete{inset:56px 14px 105px;padding:20px 16px}.star-level-complete h2{font-size:23px}.star-complete-stars{font-size:30px}.star-praise{font-size:12px!important;line-height:1.8;margin-bottom:8px!important}.star-level-complete .star-collected-letters{font-size:15px;letter-spacing:3px}.star-level-complete button{margin-top:16px;font-size:12px;padding:12px 16px}.star-level-complete button.star-replay{font-size:11px;padding:8px 12px;margin-top:2px}.star-audio-notice{font-size:9px;top:56px;left:20px;right:20px}}
 
 .star-page-header>div.star-audio-controls{flex:0 0 auto}.star-audio-controls button{white-space:nowrap}@media(max-width:760px){.star-page-header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px}.star-page-header>a{grid-row:1;grid-column:1}.star-page-header>div:first-of-type{grid-row:2;grid-column:1;min-width:0}.star-page-header>div.star-audio-controls{grid-row:2;grid-column:2;margin:0}.star-expand{grid-row:1;grid-column:2;justify-self:end}.star-audio-controls .star-sound-toggle{min-width:86px}}
+
+/* Keep the actual 3D glyph visible throughout flight and landing. The DOM
+   button supplies the accessible hit area, not a second letter renderer. */
+.star-letter>span{opacity:0}.star-letter.star-letter-fallback>span{opacity:1}
 </style>

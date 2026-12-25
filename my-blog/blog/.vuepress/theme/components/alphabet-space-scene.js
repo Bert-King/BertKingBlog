@@ -60,8 +60,8 @@ export function createAlphabetSpaceScene(host, planets, onArrival, onAnchor) {
     }
     // The letter is part of its world, and remains visible on both worlds in flight.
     const badge = new T.Sprite(new T.SpriteMaterial({ map: labelTexture(planet.letter), transparent: true, depthTest: true, depthWrite: false }))
-    badge.scale.set(2.6, 2.6, 1); badge.renderOrder = 2; group.add(badge)
-    return { group, ball, badge, radius }
+    badge.scale.set(3.8, 3.8, 1); badge.renderOrder = 2; group.add(badge)
+    return { group, ball, badge, radius, letter:planet.letter }
   })
   const starVertices = [], colors = []
   for (let i = 0; i < 2600; i++) {
@@ -133,7 +133,7 @@ export function createAlphabetSpaceScene(host, planets, onArrival, onAnchor) {
     }
     camera.lookAt(look); camera.updateMatrixWorld()
     bodies.forEach((body, index) => {
-      body.badge.visible = Boolean(flight) || index !== current
+      body.badge.visible = true
       front.copy(camera.position).sub(positions[index]).normalize()
       body.badge.position.copy(front).multiplyScalar(body.radius * 1.03)
     })
@@ -154,7 +154,15 @@ export function createAlphabetSpaceScene(host, planets, onArrival, onAnchor) {
   frame = requestAnimationFrame(render)
   const find = id => planets.findIndex(planet => planet.id === id)
   return {
-    travel(from, to) { const a = find(from), b = find(to); if (a < 0 || b < 0) return; zoom = 1; flight = { from: a, to: b, start: performance.now() } },
+    setWorlds(worlds) {
+      worlds.forEach(world => {
+        const index = find(world.id); if (index < 0 || bodies[index].letter === world.letter) return
+        const badge = bodies[index].badge; badge.material.map.dispose()
+        badge.material.map = labelTexture(world.letter); badge.material.needsUpdate = true
+        bodies[index].letter = world.letter
+      })
+    },
+    travel(from, to) { const a = find(from), b = find(to); if (a < 0 || b !== (a + 1) % planets.length) return; zoom = 1; flight = { from: a, to: b, start: performance.now() } },
     finish(id) { const index = find(id); if (index < 0) return; current = index; flight = null; zoom = 1; dock(current) },
     dispose() {
       disposed = true; cancelAnimationFrame(frame); observer.disconnect(); canvas.removeEventListener('wheel', wheel); canvas.removeEventListener('webglcontextlost', contextLost)

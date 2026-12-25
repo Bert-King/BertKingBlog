@@ -3,6 +3,10 @@ const removeMarkdown = require("remove-markdown");
 const crypto = require("crypto");
 module.exports = (config) => ({
   additionalPages: [
+    { path: '/kids/supermarket/', frontmatter: { title: '小熊的大超市 · 儿童乐园', layout: 'Layout' } },
+    { path: '/kids/bakery/', frontmatter: { title: '小熊点心铺 · 儿童乐园', layout: 'Layout' } },
+    { path: '/kids/post/', frontmatter: { title: '森林小邮差 · 儿童乐园', layout: 'Layout' } },
+    { path: '/kids/garden/', frontmatter: { title: '神奇小花匠 · 儿童乐园', layout: 'Layout' } },
     { path: '/kids/star-alphabet/', frontmatter: { title: '星际学字母 · 儿童乐园', layout: 'Layout' } },
     { path: '/kids/space/', frontmatter: { title: '星际旅行 · 儿童乐园', layout: 'Layout' } },
     {

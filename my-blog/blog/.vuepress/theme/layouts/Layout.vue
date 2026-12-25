@@ -115,7 +115,9 @@
       </div>
     </header>
     <main id="main" tabindex="-1">
-      <StarAlphabet v-if="$route.path === '/kids/star-alphabet/'" />
+      <Supermarket v-if="$route.path === '/kids/supermarket/'" />
+      <LittleWorlds v-else-if="['/kids/bakery/','/kids/post/','/kids/garden/'].includes($route.path)" :key="$route.path" :game="$route.path.split('/')[2]" />
+      <StarAlphabet v-else-if="$route.path === '/kids/star-alphabet/'" />
       <SpaceJourney v-else-if="$route.path === '/kids/space/'" />
       <MathPlanet v-else-if="$route.path === '/kids/math/'" />
       <RobotAlphabet v-else-if="$route.path === '/kids/robot/'" />

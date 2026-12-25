@@ -26,9 +26,9 @@
     <section id="park-worlds" class="lobby-world-section">
       <div class="lobby-section-heading"><div><span class="lobby-eyebrow">PICK A LITTLE ADVENTURE</span><h2>{{ t('选一个喜欢的世界', 'Pick a world you love') }}</h2></div><p>{{ t('不用赶时间，喜欢哪个就点哪个。', 'Take your time. Choose whatever makes you smile.') }}</p></div>
       <div class="lobby-filters" role="group" :aria-label="t('按兴趣选择游戏', 'Choose games by interest')"><button v-for="option in categories" :key="option.id" :aria-pressed="String(category === option.id)" @click="category = option.id">{{ t(option.zh, option.en) }}</button></div>
-      <nav class="park-world-grid kids-game-cards" :class="{ 'world-grid-filtered': visibleWorlds.length === 4, 'world-grid-single': visibleWorlds.length === 1 }" :aria-label="t('选择学习游戏', 'Choose a learning game')">
+      <nav class="park-world-grid kids-game-cards" :class="{ 'world-grid-filtered': [2,4].includes(visibleWorlds.length) || category === 'life', 'world-grid-single': visibleWorlds.length === 1 }" :aria-label="t('选择学习游戏', 'Choose a learning game')">
         <router-link v-for="world in visibleWorlds" :key="world.id" :to="world.path" class="park-world-card" :class="'park-card-' + world.id" @click.native="remember(world)">
-          <div class="park-world-preview" :style="{ backgroundPosition: world.crop }" aria-hidden="true"><span class="world-art-tag">{{ t(world.tag, world.tagEn) }}</span><span v-if="world.id === 'math'" class="world-number-block">1 + 2</span><span v-if="world.id === 'hanzi'" class="world-word-block">花</span><span class="world-preview-spark">✧</span></div>
+          <div class="park-world-preview" :style="{ backgroundPosition: world.crop }" aria-hidden="true"><ParkActivityArt v-if="world.activity" :kind="world.activity"/><span class="world-art-tag">{{ t(world.tag, world.tagEn) }}</span><span v-if="world.id === 'math'" class="world-number-block">1 + 2</span><span v-if="world.id === 'hanzi'" class="world-word-block">花</span><span class="world-preview-spark">✧</span></div>
           <div class="park-world-copy"><span class="world-small-label">{{ t(world.place, world.placeEn) }}</span><h3>{{ t(world.title, world.en) }}</h3><p>{{ t(world.description, world.descriptionEn) }}</p><div class="world-card-bottom"><span>{{ t(world.action, world.actionEn) }}</span><b aria-hidden="true">→</b></div></div>
         </router-link>
       </nav>
@@ -38,7 +38,12 @@
   </div>
 </template>
 <script>
+import ParkActivityArt from './ParkActivityArt.vue'
 const WORLDS = [
+ {id:'supermarket',activity:'supermarket',path:'/kids/supermarket/',title:'小熊的大超市',en:'Little Bear’s Big Supermarket',place:'真正能逛的 3D 大超市',placeEn:'A BIG WALKABLE 3D SUPERMARKET',tag:'推着购物车，逛一大圈',tagEn:'PUSH YOUR TROLLEY AND EXPLORE',description:'推车穿过货架，挑选各种商品，最后去收银台结账。',descriptionEn:'Steer through the aisles, pick groceries and visit the checkout.',action:'推车去逛逛',actionEn:'Let’s go shopping',crop:'50% 50%',category:'life'},
+ {id:'bakery',activity:'bakery',path:'/kids/bakery/',title:'小熊点心铺',en:'Bear’s Little Bakery',place:'甜甜的小厨房',placeEn:'THE LITTLE BAKERY',tag:'新伙伴 · 给朋友做点心',tagEn:'NEW · BAKE FOR A FRIEND',description:'数数水果，装饰蛋糕，招待小动物朋友。',descriptionEn:'Count fruit, decorate a cake and treat a friend.',action:'开张做点心',actionEn:'Let’s bake',crop:'50% 50%',category:'life'},
+ {id:'post',activity:'post',path:'/kids/post/',title:'森林小邮差',en:'The Woodland Post',place:'森林里的小邮局',placeEn:'THE WOODLAND POST',tag:'新伙伴 · 送一份小礼物',tagEn:'NEW · DELIVER A GIFT',description:'看看图形和颜色，把小包裹送到家。',descriptionEn:'Match shapes and colors to deliver a gift.',action:'开邮车出发',actionEn:'Let’s deliver',crop:'50% 50%',category:'life'},
+ {id:'garden',activity:'garden',path:'/kids/garden/',title:'神奇小花匠',en:'Bunny’s Little Garden',place:'小兔的想象花园',placeEn:'BUNNY’S LITTLE GARDEN',tag:'新伙伴 · 种出自己的花',tagEn:'NEW · GROW YOUR FLOWER',description:'选种子、浇水、晒太阳，看小花绽放。',descriptionEn:'Plant, water and add sunshine. Watch a flower bloom.',action:'去种一颗种子',actionEn:'Let’s plant',crop:'50% 50%',category:'create'},
  {id:'space',path:'/kids/star-alphabet/',title:'星际学字母',en:'Alphabet Odyssey',place:'星星飞船站',placeEn:'THE ROCKET STATION',tag:'乘上你的飞船',tagEn:'YOUR SHIP IS READY',description:'找到星球上的字母，坐飞船去下一站。',descriptionEn:'Find a letter, then fly to the next world.',action:'开飞船去',actionEn:'Let’s fly',crop:'100% 0%',category:'letters'},
  {id:'frog',path:'/kids/frog/',title:'青蛙过河',en:'Frog River',place:'小青蛙的荷塘',placeEn:'THE LILY POND',tag:'陪小青蛙回家',tagEn:'HELP FROGGY HOME',description:'认一片荷叶，跳一步，溅起小水花。',descriptionEn:'Find a lily pad. Hop over with a splash.',action:'跳上荷叶',actionEn:'Let’s hop',crop:'0% 100%',category:'letters'},
  {id:'math',path:'/kids/math/',title:'数学星球',en:'Math Planet',place:'数一数小果园',placeEn:'THE COUNTING ORCHARD',tag:'小数字，大冒险',tagEn:'LITTLE NUMBERS, BIG FUN',description:'和数字做朋友，算出属于你的星星。',descriptionEn:'Make friends with numbers and earn stars.',action:'去数一数',actionEn:'Let’s count',crop:'100% 100%',category:'math'},
@@ -55,8 +60,9 @@ const GREETINGS = [
  {zh:'嘘，地图上藏了 3 颗小星星，找找看！',en:'Psst… three little stars are hiding on the map!'},
 ]
 export default {
+ components:{ParkActivityArt},
  inject: {blogPreferences:{default:null}},
- data:()=>({category:'all',greetingIndex:0,found:[],discoveryKey:'',storageFailed:false,recommendation:null,lastId:'',stickers:STICKERS,categories:[{id:'all',zh:'全部乐园',en:'All worlds'},{id:'letters',zh:'认字母',en:'Letters'},{id:'math',zh:'玩数学',en:'Numbers'},{id:'hanzi',zh:'认汉字',en:'Characters'}]}),
+ data:()=>({category:'all',greetingIndex:0,found:[],discoveryKey:'',storageFailed:false,recommendation:null,lastId:'',stickers:STICKERS,categories:[{id:'all',zh:'全部乐园',en:'All worlds'},{id:'letters',zh:'认字母',en:'Letters'},{id:'math',zh:'玩数学',en:'Numbers'},{id:'hanzi',zh:'认汉字',en:'Characters'},{id:'life',zh:'小生活',en:'Little helpers'},{id:'create',zh:'种花花',en:'Grow & create'}]}),
  computed:{greeting(){return GREETINGS[this.greetingIndex % GREETINGS.length]},visibleWorlds(){return WORLDS.filter(w=>this.category==='all'||w.category===this.category)},lastWorld(){return WORLDS.find(w=>w.id===this.lastId)},discoveryMessage(){
     let message=''
     if(this.discoveryKey==='again')message=this.t('这颗星星已经收好啦，去看看别的地方吧。','This star is safe in your sticker book. Look for another!')
@@ -89,4 +95,8 @@ export default {
 html[data-mode=dark] .park-lobby{--park-ink:#e0d4be;--park-muted:#bdb19f}html[data-mode=dark] .park-lobby :is(h1,h2,h3){color:#d9c6a5}html[data-mode=dark] .park-lobby :is(.lobby-friend-bubble,.lobby-discovery,.lobby-practice-link){background:#292c29;border-color:#4e4c40}html[data-mode=dark] .park-world-grid.kids-game-cards>a.park-world-card{background:#292c29;border-color:#4e4c40}html[data-mode=dark] .park-lobby .lobby-filters button[aria-pressed=true]{background:#544d3e;color:#e0d1b6}html[data-mode=dark] .lobby-parent-note details[open]{background:#292c29}
 
 .lobby-subtitle,.park-world-grid .park-world-copy>p,.lobby-parent-note>p,.lobby-practice-link p{color:#827560}.lobby-friend-bubble{color:#82735d}.lobby-discovery p{color:#8e7c60}.lobby-world-section{scroll-margin-top:28px}html[data-mode=dark] .park-lobby :is(.lobby-subtitle,.lobby-friend-bubble,.park-world-copy>p,.lobby-parent-note>p,.lobby-practice-link p,.lobby-discovery p){color:#bcb09a}html[data-mode=dark] .park-lobby :is(.lobby-discovery strong,.lobby-practice-link strong){color:#d4c3a4}
+
+.park-card-bakery .park-world-preview,.park-card-post .park-world-preview,.park-card-garden .park-world-preview{background-image:none}.park-world-preview>.park-activity-art+.world-art-tag{font-size:8px;background:#fff9e9d9}@media(max-width:760px){.park-world-preview>.park-activity-art+.world-art-tag{font-size:6px;max-width:95%;padding:4px 5px}.park-activity-art{width:112%;max-width:none;left:-6%}}
+
+.park-card-supermarket .park-world-preview{background-image:none;background:#eae5d6}.park-world-grid.kids-game-cards>a.park-card-supermarket{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:stretch}.park-card-supermarket .park-world-preview{height:218px}.park-card-supermarket .park-world-copy{display:flex;flex-direction:column;justify-content:center;padding:24px 32px}.park-card-supermarket .park-world-copy h3{font-size:25px}.park-card-supermarket .park-world-copy>p{font-size:12px;line-height:1.9}.park-card-supermarket .world-card-bottom{margin-top:auto}@media(max-width:760px){.park-world-grid.kids-game-cards>a.park-card-supermarket{grid-template-columns:1fr}.park-card-supermarket .park-world-preview{height:160px}.park-card-supermarket .park-world-copy{padding:19px 20px}.park-card-supermarket .park-world-copy h3{font-size:21px}.park-card-supermarket .park-world-copy>p{font-size:11px;min-height:0}.park-card-supermarket .world-card-bottom{margin-top:5px}}
 </style>

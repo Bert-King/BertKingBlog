@@ -8,7 +8,7 @@ const assert=require('node:assert/strict')
   await p.addInitScript(()=>{HTMLMediaElement.prototype.play=function(){return Promise.resolve()}})
   const base=process.env.BLOG_URL || 'http://localhost:4192'
   await p.goto(base+'/kids/');await p.waitForFunction(()=>document.querySelector('.lobby-map-art')?.naturalWidth>0)
-  assert.equal(await p.locator('.park-world-card').count(),6)
+  assert.equal(await p.locator('.park-world-card').count(),10)
   assert.equal(await p.locator('.park-practice-panel').getAttribute('open'),null)
   assert.equal(await p.locator('.site-kids .main-nav a[href="/playground/"]').count(),0)
   assert.equal(await p.locator('.brand-icon').innerText(),'✦')
@@ -22,7 +22,7 @@ const assert=require('node:assert/strict')
   assert.equal(await p.locator('.lobby-sticker-book .filled').count(),3)
   assert.equal(await p.evaluate(()=>localStorage.getItem('bertking-kids-flowers-v1')),null)
   await p.reload();assert.equal(await p.locator('.lobby-sticker-book .filled').count(),3)
-  for(const [category,count] of [['玩数学',1],['认汉字',1],['认字母',4],['全部乐园',6]]){
+  for(const [category,count] of [['玩数学',1],['认汉字',1],['认字母',4],['全部乐园',10],['小生活',3],['种花花',1]]){
    await p.getByRole('button',{name:category,exact:true}).click();assert.equal(await p.locator('.park-world-card').count(),count)
   }
   await p.getByRole('button',{name:'玩数学',exact:true}).click();await p.getByRole('button',{name:'帮我选一个',exact:false}).click()
