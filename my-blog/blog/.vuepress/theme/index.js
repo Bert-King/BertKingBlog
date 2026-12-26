@@ -1,8 +1,11 @@
+const algorithmGroups = require('./data/algorithm-map.json')
 const path = require("path");
 const removeMarkdown = require("remove-markdown");
 const crypto = require("crypto");
 module.exports = (config) => ({
   additionalPages: [
+    { path: '/interview/map/', frontmatter: { title: '刷题地图 · 一种方法解决一类题', layout: 'Layout' } },
+    ...algorithmGroups.map(g => ({ path: '/interview/map/' + g.id + '/', frontmatter: { title: g.title + ' · 刷题地图', layout: 'Layout' } })),
     { path: '/kids/supermarket/', frontmatter: { title: '小熊的大超市 · 儿童乐园', layout: 'Layout' } },
     { path: '/kids/bakery/', frontmatter: { title: '小熊点心铺 · 儿童乐园', layout: 'Layout' } },
     { path: '/kids/post/', frontmatter: { title: '森林小邮差 · 儿童乐园', layout: 'Layout' } },

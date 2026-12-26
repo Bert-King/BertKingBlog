@@ -1,0 +1,1214 @@
+[
+  {
+    "id": "level-bfs",
+    "title": "按层 BFS",
+    "stage": 0,
+    "signal": "逐层输出、每层统计、最近的叶子节点。",
+    "framework": "队列保存待处理节点；先固定本层节点数，再逐个处理并加入下一层。",
+    "pitfall": "662 的宽度包含空位，需要维护位置编号；965 单值二叉树只需遍历检查，不依赖分层。",
+    "problems": [
+      {
+        "id": 102,
+        "title": "二叉树的层序遍历",
+        "slug": "binary-tree-level-order-traversal",
+        "change": "母题：保存每一层",
+        "star": true
+      },
+      {
+        "id": 107,
+        "title": "二叉树的层序遍历 II",
+        "slug": "binary-tree-level-order-traversal-ii",
+        "change": "反转层的顺序",
+        "star": false
+      },
+      {
+        "id": 103,
+        "title": "二叉树的锯齿形层序遍历",
+        "slug": "binary-tree-zigzag-level-order-traversal",
+        "change": "奇偶层改变结果排列方向",
+        "star": false
+      },
+      {
+        "id": 199,
+        "title": "二叉树的右视图",
+        "slug": "binary-tree-right-side-view",
+        "change": "每层取最后一个节点",
+        "star": false
+      },
+      {
+        "id": 637,
+        "title": "二叉树的层平均值",
+        "slug": "average-of-levels-in-binary-tree",
+        "change": "每层求和并计数",
+        "star": false
+      },
+      {
+        "id": 515,
+        "title": "在每个树行中找最大值",
+        "slug": "find-largest-value-in-each-tree-row",
+        "change": "每层维护最大值",
+        "star": false
+      },
+      {
+        "id": 104,
+        "title": "二叉树的最大深度",
+        "slug": "maximum-depth-of-binary-tree",
+        "change": "统计层数",
+        "star": false
+      },
+      {
+        "id": 111,
+        "title": "二叉树的最小深度",
+        "slug": "minimum-depth-of-binary-tree",
+        "change": "首次遇到叶子节点就返回",
+        "star": false
+      },
+      {
+        "id": 116,
+        "title": "填充每个节点的下一个右侧节点指针",
+        "slug": "populating-next-right-pointers-in-each-node",
+        "change": "连接完美二叉树的同层节点",
+        "star": false
+      },
+      {
+        "id": 117,
+        "title": "填充每个节点的下一个右侧节点指针 II",
+        "slug": "populating-next-right-pointers-in-each-node-ii",
+        "change": "普通二叉树的同层连接",
+        "star": false
+      },
+      {
+        "id": 662,
+        "title": "二叉树最大宽度",
+        "slug": "maximum-width-of-binary-tree",
+        "change": "节点编号计算含空位的跨度",
+        "star": false
+      }
+    ]
+  },
+  {
+    "id": "shortest-bfs",
+    "title": "最短路 BFS",
+    "stage": 0,
+    "signal": "最少操作次数、最短步数；每一步的代价相同。",
+    "framework": "起点入队；枚举合法的相邻状态；入队时标记访问；首次到达目标即得最短距离。",
+    "pitfall": "需要去重防止重复搜索；转移代价不相同时，普通 BFS 通常不适用。",
+    "problems": [
+      {
+        "id": 1091,
+        "title": "二进制矩阵中的最短路径",
+        "slug": "shortest-path-in-binary-matrix",
+        "change": "坐标作为状态，八方向移动",
+        "star": true
+      },
+      {
+        "id": 752,
+        "title": "打开转盘锁",
+        "slug": "open-the-lock",
+        "change": "数字字符串作为状态，转动一个位置",
+        "star": false
+      },
+      {
+        "id": 127,
+        "title": "单词接龙",
+        "slug": "word-ladder",
+        "change": "单词作为状态，每次改变一个字母",
+        "star": false
+      },
+      {
+        "id": 1926,
+        "title": "迷宫中离入口最近的出口",
+        "slug": "nearest-exit-from-entrance-in-maze",
+        "change": "四方向搜索，入口本身不是出口",
+        "star": false
+      },
+      {
+        "id": 433,
+        "title": "最小基因变化",
+        "slug": "minimum-genetic-mutation",
+        "change": "基因字符串作为状态",
+        "star": false
+      }
+    ]
+  },
+  {
+    "id": "multi-bfs",
+    "title": "多源 BFS",
+    "stage": 0,
+    "signal": "同时扩散、到最近的某类位置的距离。",
+    "framework": "把所有源点同时放入队列，再统一向外扩展。",
+    "pitfall": "不要对每个目标分别做一次 BFS；没有源点或无法到达时要处理特殊结果。",
+    "problems": [
+      {
+        "id": 994,
+        "title": "腐烂的橘子",
+        "slug": "rotting-oranges",
+        "change": "所有腐烂橘子同时入队",
+        "star": true
+      },
+      {
+        "id": 542,
+        "title": "01 矩阵",
+        "slug": "01-matrix",
+        "change": "从所有 0 出发",
+        "star": false
+      },
+      {
+        "id": 1162,
+        "title": "地图分析",
+        "slug": "as-far-from-land-as-possible",
+        "change": "从所有陆地出发",
+        "star": false
+      }
+    ]
+  },
+  {
+    "id": "hash",
+    "title": "哈希表",
+    "stage": 1,
+    "signal": "快速判断是否出现、查找配对、统计频次、按特征分组。",
+    "framework": "一边遍历，一边保存后续查找需要的信息；从查找目标反推键和值。",
+    "pitfall": "1 先查再存，避免同一元素使用两次；128 只从连续段的起点扩展，才能保持线性复杂度。",
+    "problems": [
+      {
+        "id": 1,
+        "title": "两数之和",
+        "slug": "two-sum",
+        "change": "数值映射到下标",
+        "star": true
+      },
+      {
+        "id": 217,
+        "title": "存在重复元素",
+        "slug": "contains-duplicate",
+        "change": "集合记录已出现元素",
+        "star": false
+      },
+      {
+        "id": 242,
+        "title": "有效的字母异位词",
+        "slug": "valid-anagram",
+        "change": "统计字符频次",
+        "star": false
+      },
+      {
+        "id": 49,
+        "title": "字母异位词分组",
+        "slug": "group-anagrams",
+        "change": "字符特征映射到同组字符串",
+        "star": false
+      },
+      {
+        "id": 128,
+        "title": "最长连续序列",
+        "slug": "longest-consecutive-sequence",
+        "change": "集合查找，从连续段起点扩展",
+        "star": false
+      }
+    ]
+  },
+  {
+    "id": "opposite",
+    "title": "相向双指针",
+    "stage": 1,
+    "signal": "两端比较、有序数组配对、利用大小关系缩小范围。",
+    "framework": "左右指针从两端出发；每一步根据条件排除不可能的候选。",
+    "pitfall": "必须解释为什么可以移动某一侧；15 需要排序与去重，42 还需维护左右最大高度。",
+    "problems": [
+      {
+        "id": 167,
+        "title": "两数之和 II - 输入有序数组",
+        "slug": "two-sum-ii-input-array-is-sorted",
+        "change": "根据两数之和移动指针",
+        "star": true
+      },
+      {
+        "id": 125,
+        "title": "验证回文串",
+        "slug": "valid-palindrome",
+        "change": "跳过无效字符，比较两端",
+        "star": false
+      },
+      {
+        "id": 15,
+        "title": "三数之和",
+        "slug": "3sum",
+        "change": "固定一个数，再做两数之和",
+        "star": false
+      },
+      {
+        "id": 11,
+        "title": "盛最多水的容器",
+        "slug": "container-with-most-water",
+        "change": "移动较短的一侧",
+        "star": false
+      },
+      {
+        "id": 42,
+        "title": "接雨水",
+        "slug": "trapping-rain-water",
+        "change": "进阶：维护左右最大高度",
+        "star": false
+      }
+    ]
+  },
+  {
+    "id": "same-direction",
+    "title": "同向双指针",
+    "stage": 1,
+    "signal": "原地移除、去重、把有效元素整理到前面。",
+    "framework": "读指针扫描；写指针维护已经符合要求的有效前缀。",
+    "pitfall": "返回有效长度；写指针之前的区域必须始终满足题目条件。",
+    "problems": [
+      {
+        "id": 26,
+        "title": "删除有序数组中的重复项",
+        "slug": "remove-duplicates-from-sorted-array",
+        "change": "读指针扫描，写指针保存新元素",
+        "star": true
+      },
+      {
+        "id": 27,
+        "title": "移除元素",
+        "slug": "remove-element",
+        "change": "只写入需要保留的元素",
+        "star": false
+      },
+      {
+        "id": 283,
+        "title": "移动零",
+        "slug": "move-zeroes",
+        "change": "非零元素向前写入，再补零",
+        "star": false
+      },
+      {
+        "id": 80,
+        "title": "删除有序数组中的重复项 II",
+        "slug": "remove-duplicates-from-sorted-array-ii",
+        "change": "控制每个数最多保留两次",
+        "star": false
+      }
+    ]
+  },
+  {
+    "id": "window",
+    "title": "滑动窗口",
+    "stage": 1,
+    "signal": "连续子串或子数组，窗口状态可随左右端点增删维护。",
+    "framework": "右端加入元素；更新计数或总和；根据合法性收缩左端；在正确时机更新答案。",
+    "pitfall": "最长合法窗口与最短达标窗口更新答案的时机不同；209 依赖正数条件，负数下不能直接套用。",
+    "problems": [
+      {
+        "id": 1456,
+        "title": "定长子串中元音的最大数目",
+        "slug": "maximum-number-of-vowels-in-a-substring-of-given-length",
+        "change": "定长窗口：维护元音数量",
+        "star": true
+      },
+      {
+        "id": 643,
+        "title": "子数组最大平均数 I",
+        "slug": "maximum-average-subarray-i",
+        "change": "定长窗口：维护区间和",
+        "star": false
+      },
+      {
+        "id": 3,
+        "title": "无重复字符的最长子串",
+        "slug": "longest-substring-without-repeating-characters",
+        "change": "最长合法窗口：重复时收缩",
+        "star": true
+      },
+      {
+        "id": 1004,
+        "title": "最大连续1的个数 III",
+        "slug": "max-consecutive-ones-iii",
+        "change": "限制窗口内 0 的数量",
+        "star": false
+      },
+      {
+        "id": 209,
+        "title": "长度最小的子数组",
+        "slug": "minimum-size-subarray-sum",
+        "change": "最短达标窗口：达标后继续收缩",
+        "star": true
+      },
+      {
+        "id": 76,
+        "title": "最小覆盖子串",
+        "slug": "minimum-window-substring",
+        "change": "维护字符需求，覆盖后尝试收缩",
+        "star": false
+      },
+      {
+        "id": 438,
+        "title": "找到字符串中所有字母异位词",
+        "slug": "find-all-anagrams-in-a-string",
+        "change": "定长字符计数匹配",
+        "star": false
+      },
+      {
+        "id": 567,
+        "title": "字符串的排列",
+        "slug": "permutation-in-string",
+        "change": "判断是否存在一次匹配",
+        "star": false
+      }
+    ]
+  },
+  {
+    "id": "prefix",
+    "title": "前缀和",
+    "stage": 1,
+    "signal": "区间求和、和为 K、整除计数、0 与 1 数量相等。",
+    "framework": "用两个前缀之差表达区间，再查找满足条件的历史前缀。",
+    "pitfall": "560 初始化前缀和 0 的次数为 1，先查询再更新；974 要注意负余数的标准化。",
+    "problems": [
+      {
+        "id": 303,
+        "title": "区域和检索 - 数组不可变",
+        "slug": "range-sum-query-immutable",
+        "change": "两个前缀相减求区间和",
+        "star": true
+      },
+      {
+        "id": 304,
+        "title": "二维区域和检索 - 矩阵不可变",
+        "slug": "range-sum-query-2d-immutable",
+        "change": "二维前缀和与容斥",
+        "star": false
+      },
+      {
+        "id": 560,
+        "title": "和为 K 的子数组",
+        "slug": "subarray-sum-equals-k",
+        "change": "前缀和加哈希表统计次数",
+        "star": true
+      },
+      {
+        "id": 974,
+        "title": "和可被 K 整除的子数组",
+        "slug": "subarray-sums-divisible-by-k",
+        "change": "统计余数相同的前缀",
+        "star": false
+      },
+      {
+        "id": 525,
+        "title": "连续数组",
+        "slug": "contiguous-array",
+        "change": "把 0 视为 -1，寻找相同前缀和",
+        "star": false
+      }
+    ]
+  },
+  {
+    "id": "binary",
+    "title": "二分查找",
+    "stage": 2,
+    "signal": "有序范围、查边界、答案满足单调的可行性条件。",
+    "framework": "维护答案所在的区间；每次判定中点并缩小区间。二分答案先写 check(x)。",
+    "pitfall": "统一开闭区间；证明 check 的单调性。旋转数组题要判断哪一半有序。",
+    "problems": [
+      {
+        "id": 704,
+        "title": "二分查找",
+        "slug": "binary-search",
+        "change": "有序数组中的基本定位",
+        "star": true
+      },
+      {
+        "id": 35,
+        "title": "搜索插入位置",
+        "slug": "search-insert-position",
+        "change": "查找第一个不小于目标的位置",
+        "star": false
+      },
+      {
+        "id": 34,
+        "title": "在排序数组中查找元素的第一个和最后一个位置",
+        "slug": "find-first-and-last-position-of-element-in-sorted-array",
+        "change": "分别寻找左右边界",
+        "star": true
+      },
+      {
+        "id": 33,
+        "title": "搜索旋转排序数组",
+        "slug": "search-in-rotated-sorted-array",
+        "change": "利用某一半的有序性",
+        "star": false
+      },
+      {
+        "id": 153,
+        "title": "寻找旋转排序数组中的最小值",
+        "slug": "find-minimum-in-rotated-sorted-array",
+        "change": "判断最小值所在半区",
+        "star": false
+      },
+      {
+        "id": 875,
+        "title": "爱吃香蕉的珂珂",
+        "slug": "koko-eating-bananas",
+        "change": "二分速度，检查耗时",
+        "star": true
+      },
+      {
+        "id": 1011,
+        "title": "在 D 天内送达包裹的能力",
+        "slug": "capacity-to-ship-packages-within-d-days",
+        "change": "二分容量，检查天数",
+        "star": false
+      },
+      {
+        "id": 410,
+        "title": "分割数组的最大值",
+        "slug": "split-array-largest-sum",
+        "change": "二分最大段和，检查分段数量",
+        "star": false
+      }
+    ]
+  },
+  {
+    "id": "linked",
+    "title": "链表操作",
+    "stage": 2,
+    "signal": "节点重连、找中点或环、头节点可能变化。",
+    "framework": "按子模式组合：反转使用前驱与后继；快慢指针寻找位置；虚拟头节点统一边界。",
+    "pitfall": "修改 next 前先保存后继。反转、快慢指针和虚拟头节点是不同子模式，不能混成一个模板。",
+    "problems": [
+      {
+        "id": 206,
+        "title": "反转链表",
+        "slug": "reverse-linked-list",
+        "change": "母题：保存后继，再改变指针",
+        "star": true
+      },
+      {
+        "id": 92,
+        "title": "反转链表 II",
+        "slug": "reverse-linked-list-ii",
+        "change": "反转指定区间后重新连接",
+        "star": false
+      },
+      {
+        "id": 25,
+        "title": "K 个一组翻转链表",
+        "slug": "reverse-nodes-in-k-group",
+        "change": "分组检查、反转和连接",
+        "star": false
+      },
+      {
+        "id": 876,
+        "title": "链表的中间结点",
+        "slug": "middle-of-the-linked-list",
+        "change": "快慢指针找中点",
+        "star": true
+      },
+      {
+        "id": 141,
+        "title": "环形链表",
+        "slug": "linked-list-cycle",
+        "change": "快慢指针判断是否相遇",
+        "star": false
+      },
+      {
+        "id": 142,
+        "title": "环形链表 II",
+        "slug": "linked-list-cycle-ii",
+        "change": "相遇后寻找环入口",
+        "star": false
+      },
+      {
+        "id": 203,
+        "title": "移除链表元素",
+        "slug": "remove-linked-list-elements",
+        "change": "虚拟头节点统一删除",
+        "star": true
+      },
+      {
+        "id": 19,
+        "title": "删除链表的倒数第 N 个结点",
+        "slug": "remove-nth-node-from-end-of-list",
+        "change": "虚拟头节点加固定指针间距",
+        "star": false
+      },
+      {
+        "id": 21,
+        "title": "合并两个有序链表",
+        "slug": "merge-two-sorted-lists",
+        "change": "用虚拟头节点构建结果",
+        "star": false
+      },
+      {
+        "id": 234,
+        "title": "回文链表",
+        "slug": "palindrome-linked-list",
+        "change": "找中点、反转、比较",
+        "star": false
+      },
+      {
+        "id": 143,
+        "title": "重排链表",
+        "slug": "reorder-list",
+        "change": "找中点、反转、交替合并",
+        "star": false
+      }
+    ]
+  },
+  {
+    "id": "stack",
+    "title": "栈与嵌套",
+    "stage": 2,
+    "signal": "括号匹配、嵌套解码、表达式、需要保留尚未完成的状态。",
+    "framework": "把暂时不能完成处理的信息压栈；遇到匹配符号或运算时弹出并合并。",
+    "pitfall": "非交换运算注意操作数先后顺序；解码时保存外层字符串与重复次数。",
+    "problems": [
+      {
+        "id": 20,
+        "title": "有效的括号",
+        "slug": "valid-parentheses",
+        "change": "保存尚未匹配的括号",
+        "star": true
+      },
+      {
+        "id": 394,
+        "title": "字符串解码",
+        "slug": "decode-string",
+        "change": "保存外层字符串和重复次数",
+        "star": false
+      },
+      {
+        "id": 150,
+        "title": "逆波兰表达式求值",
+        "slug": "evaluate-reverse-polish-notation",
+        "change": "操作数入栈，运算符合并",
+        "star": false
+      },
+      {
+        "id": 227,
+        "title": "基本计算器 II",
+        "slug": "basic-calculator-ii",
+        "change": "先处理乘除，再合并加减",
+        "star": false
+      },
+      {
+        "id": 155,
+        "title": "最小栈",
+        "slug": "min-stack",
+        "change": "额外保存当前最小值",
+        "star": false
+      }
+    ]
+  },
+  {
+    "id": "monotonic",
+    "title": "单调栈",
+    "stage": 2,
+    "signal": "下一个更大或更小的元素，寻找左右边界。",
+    "framework": "维护单调的候选栈；当前元素到来时，结算栈中已经找到答案的元素。",
+    "pitfall": "明确存值还是下标、相等时是否弹栈；84 需要处理边界与最后尚未结算的元素。",
+    "problems": [
+      {
+        "id": 739,
+        "title": "每日温度",
+        "slug": "daily-temperatures",
+        "change": "下一个更大值的下标距离",
+        "star": true
+      },
+      {
+        "id": 496,
+        "title": "下一个更大元素 I",
+        "slug": "next-greater-element-i",
+        "change": "下一个更大值",
+        "star": false
+      },
+      {
+        "id": 503,
+        "title": "下一个更大元素 II",
+        "slug": "next-greater-element-ii",
+        "change": "循环数组条件",
+        "star": false
+      },
+      {
+        "id": 84,
+        "title": "柱状图中最大的矩形",
+        "slug": "largest-rectangle-in-histogram",
+        "change": "寻找左右更小的边界",
+        "star": false
+      }
+    ]
+  },
+  {
+    "id": "heap",
+    "title": "堆与优先队列",
+    "stage": 2,
+    "signal": "反复取当前最小或最大值、Top K、多路合并。",
+    "framework": "保留当前最有用的候选；取出堆顶后加入新的候选。",
+    "pitfall": "Top K 要选对大根堆或小根堆；中位数需要两个堆，并维护数量与大小关系。",
+    "problems": [
+      {
+        "id": 215,
+        "title": "数组中的第K个最大元素",
+        "slug": "kth-largest-element-in-an-array",
+        "change": "大小为 K 的小根堆等方法",
+        "star": true
+      },
+      {
+        "id": 347,
+        "title": "前 K 个高频元素",
+        "slug": "top-k-frequent-elements",
+        "change": "按出现次数保留候选",
+        "star": false
+      },
+      {
+        "id": 973,
+        "title": "最接近原点的 K 个点",
+        "slug": "k-closest-points-to-origin",
+        "change": "按距离保留候选",
+        "star": false
+      },
+      {
+        "id": 23,
+        "title": "合并 K 个升序链表",
+        "slug": "merge-k-sorted-lists",
+        "change": "堆保存每一路当前的最小候选",
+        "star": true
+      },
+      {
+        "id": 373,
+        "title": "查找和最小的 K 对数字",
+        "slug": "find-k-pairs-with-smallest-sums",
+        "change": "按有序候选逐步扩展",
+        "star": false
+      },
+      {
+        "id": 295,
+        "title": "数据流的中位数",
+        "slug": "find-median-from-data-stream",
+        "change": "大根堆与小根堆各维护一半",
+        "star": false
+      }
+    ]
+  },
+  {
+    "id": "tree",
+    "title": "树形递归",
+    "stage": 3,
+    "signal": "根到叶路径、子树高度、左右子树合并、BST 有序性。",
+    "framework": "先定义递归函数返回什么；再决定信息从父到子传递，还是由子树返回后合并。",
+    "pitfall": "543 与 124 中，返回父节点的信息和更新全局答案的信息不同；BST 需约束整个子树而非只比较孩子。",
+    "problems": [
+      {
+        "id": 112,
+        "title": "路径总和",
+        "slug": "path-sum",
+        "change": "自顶向下携带剩余目标",
+        "star": true
+      },
+      {
+        "id": 113,
+        "title": "路径总和 II",
+        "slug": "path-sum-ii",
+        "change": "额外维护路径并回溯",
+        "star": false
+      },
+      {
+        "id": 129,
+        "title": "求根节点到叶节点数字之和",
+        "slug": "sum-root-to-leaf-numbers",
+        "change": "向下传递当前数字",
+        "star": false
+      },
+      {
+        "id": 104,
+        "title": "二叉树的最大深度",
+        "slug": "maximum-depth-of-binary-tree",
+        "change": "自底向上返回子树高度",
+        "star": true
+      },
+      {
+        "id": 110,
+        "title": "平衡二叉树",
+        "slug": "balanced-binary-tree",
+        "change": "返回高度，同时检查平衡",
+        "star": false
+      },
+      {
+        "id": 543,
+        "title": "二叉树的直径",
+        "slug": "diameter-of-binary-tree",
+        "change": "左右高度更新直径，向上返回单侧高度",
+        "star": false
+      },
+      {
+        "id": 124,
+        "title": "二叉树中的最大路径和",
+        "slug": "binary-tree-maximum-path-sum",
+        "change": "左右贡献更新答案，向上返回单侧贡献",
+        "star": false
+      },
+      {
+        "id": 100,
+        "title": "相同的树",
+        "slug": "same-tree",
+        "change": "比较对应的左右子树",
+        "star": false
+      },
+      {
+        "id": 101,
+        "title": "对称二叉树",
+        "slug": "symmetric-tree",
+        "change": "比较镜像位置",
+        "star": false
+      },
+      {
+        "id": 226,
+        "title": "翻转二叉树",
+        "slug": "invert-binary-tree",
+        "change": "交换左右子树",
+        "star": false
+      },
+      {
+        "id": 236,
+        "title": "二叉树的最近公共祖先",
+        "slug": "lowest-common-ancestor-of-a-binary-tree",
+        "change": "从左右子树寻找目标",
+        "star": true
+      },
+      {
+        "id": 235,
+        "title": "二叉搜索树的最近公共祖先",
+        "slug": "lowest-common-ancestor-of-a-binary-search-tree",
+        "change": "利用大小关系选择分支",
+        "star": false
+      },
+      {
+        "id": 98,
+        "title": "验证二叉搜索树",
+        "slug": "validate-binary-search-tree",
+        "change": "向下传递合法范围，或检查中序有序性",
+        "star": true
+      },
+      {
+        "id": 230,
+        "title": "二叉搜索树中第 K 小的元素",
+        "slug": "kth-smallest-element-in-a-bst",
+        "change": "中序遍历按顺序计数",
+        "star": false
+      },
+      {
+        "id": 530,
+        "title": "二叉搜索树的最小绝对差",
+        "slug": "minimum-absolute-difference-in-bst",
+        "change": "比较中序相邻值",
+        "star": false
+      }
+    ]
+  },
+  {
+    "id": "grid",
+    "title": "网格搜索",
+    "stage": 3,
+    "signal": "连通块、岛屿、边界可达性。",
+    "framework": "从一个格子出发，访问所有满足条件的相邻格子；用标记避免重复访问。",
+    "pitfall": "连通块可用 DFS 或 BFS；边界相关问题常可从边界反向搜索；大网格递归需留意调用栈。",
+    "problems": [
+      {
+        "id": 200,
+        "title": "岛屿数量",
+        "slug": "number-of-islands",
+        "change": "统计发起连通块搜索的次数",
+        "star": true
+      },
+      {
+        "id": 695,
+        "title": "岛屿的最大面积",
+        "slug": "max-area-of-island",
+        "change": "统计每个连通块的大小",
+        "star": false
+      },
+      {
+        "id": 130,
+        "title": "被围绕的区域",
+        "slug": "surrounded-regions",
+        "change": "从边界标记安全区域",
+        "star": false
+      },
+      {
+        "id": 1020,
+        "title": "飞地的数量",
+        "slug": "number-of-enclaves",
+        "change": "排除与边界连通的陆地",
+        "star": false
+      },
+      {
+        "id": 417,
+        "title": "太平洋大西洋水流问题",
+        "slug": "pacific-atlantic-water-flow",
+        "change": "从两组海岸反向搜索并求交集",
+        "star": false
+      }
+    ]
+  },
+  {
+    "id": "graph",
+    "title": "依赖与连通性",
+    "stage": 3,
+    "signal": "有向依赖顺序，或不断合并集合并查询连通性。",
+    "framework": "拓扑排序：入度为零入队，删除出边后更新入度。并查集：查找根，合并所属集合。",
+    "pitfall": "这是两种不同方法：拓扑排序用于依赖， 并查集用于集合连通性；不能互相替代。",
+    "problems": [
+      {
+        "id": 207,
+        "title": "课程表",
+        "slug": "course-schedule",
+        "change": "拓扑排序：处理节点数判断是否有环",
+        "star": true
+      },
+      {
+        "id": 210,
+        "title": "课程表 II",
+        "slug": "course-schedule-ii",
+        "change": "额外记录合法的学习顺序",
+        "star": false
+      },
+      {
+        "id": 547,
+        "title": "省份数量",
+        "slug": "number-of-provinces",
+        "change": "并查集：统计最终集合数量",
+        "star": true
+      },
+      {
+        "id": 684,
+        "title": "冗余连接",
+        "slug": "redundant-connection",
+        "change": "合并前判断是否已经连通",
+        "star": false
+      },
+      {
+        "id": 721,
+        "title": "账户合并",
+        "slug": "accounts-merge",
+        "change": "通过共享邮箱合并账户",
+        "star": false
+      }
+    ]
+  },
+  {
+    "id": "backtrack",
+    "title": "回溯搜索",
+    "stage": 4,
+    "signal": "枚举所有子集、组合、排列、切分或满足约束的方案。",
+    "framework": "选择；检查约束；递归；撤销选择。用剪枝减少无效搜索。",
+    "pitfall": "组合用起始下标避免顺序重复，排列记录已使用元素；重复数值与重复使用同一元素是不同问题。",
+    "problems": [
+      {
+        "id": 78,
+        "title": "子集",
+        "slug": "subsets",
+        "change": "每个元素选或不选",
+        "star": true
+      },
+      {
+        "id": 90,
+        "title": "子集 II",
+        "slug": "subsets-ii",
+        "change": "排序后处理同层重复",
+        "star": false
+      },
+      {
+        "id": 77,
+        "title": "组合",
+        "slug": "combinations",
+        "change": "用起始下标枚举 K 个元素",
+        "star": true
+      },
+      {
+        "id": 39,
+        "title": "组合总和",
+        "slug": "combination-sum",
+        "change": "允许重复选择当前元素",
+        "star": false
+      },
+      {
+        "id": 40,
+        "title": "组合总和 II",
+        "slug": "combination-sum-ii",
+        "change": "每个元素只用一次，并去重",
+        "star": false
+      },
+      {
+        "id": 216,
+        "title": "组合总和 III",
+        "slug": "combination-sum-iii",
+        "change": "同时限制数量与目标和",
+        "star": false
+      },
+      {
+        "id": 46,
+        "title": "全排列",
+        "slug": "permutations",
+        "change": "记录哪些元素已使用",
+        "star": true
+      },
+      {
+        "id": 47,
+        "title": "全排列 II",
+        "slug": "permutations-ii",
+        "change": "额外处理重复元素",
+        "star": false
+      },
+      {
+        "id": 131,
+        "title": "分割回文串",
+        "slug": "palindrome-partitioning",
+        "change": "枚举下一段结束位置",
+        "star": true
+      },
+      {
+        "id": 93,
+        "title": "复原 IP 地址",
+        "slug": "restore-ip-addresses",
+        "change": "切分时检查段长度与数值",
+        "star": false
+      },
+      {
+        "id": 22,
+        "title": "括号生成",
+        "slug": "generate-parentheses",
+        "change": "仅扩展合法的左右括号数量",
+        "star": false
+      },
+      {
+        "id": 79,
+        "title": "单词搜索",
+        "slug": "word-search",
+        "change": "路径中同一格不能重复使用",
+        "star": false
+      },
+      {
+        "id": 51,
+        "title": "N 皇后",
+        "slug": "n-queens",
+        "change": "维护列与对角线约束",
+        "star": false
+      }
+    ]
+  },
+  {
+    "id": "greedy",
+    "title": "区间与贪心",
+    "stage": 4,
+    "signal": "合并重叠、最多不重叠区间、覆盖范围、最少跳跃。",
+    "framework": "根据问题排序或维护当前可达范围；证明每一步的局部选择不会损失最优结果。",
+    "pitfall": "区间合并通常按左端点排序，区间选择常按右端点排序；跳跃题需先判断可达性。",
+    "problems": [
+      {
+        "id": 56,
+        "title": "合并区间",
+        "slug": "merge-intervals",
+        "change": "按左端点排序并维护当前合并区间",
+        "star": true
+      },
+      {
+        "id": 57,
+        "title": "插入区间",
+        "slug": "insert-interval",
+        "change": "分成前方、重叠、后方三部分",
+        "star": false
+      },
+      {
+        "id": 435,
+        "title": "无重叠区间",
+        "slug": "non-overlapping-intervals",
+        "change": "按右端点选择保留区间",
+        "star": true
+      },
+      {
+        "id": 452,
+        "title": "用最少数量的箭引爆气球",
+        "slug": "minimum-number-of-arrows-to-burst-balloons",
+        "change": "按端点选择射击位置",
+        "star": false
+      },
+      {
+        "id": 55,
+        "title": "跳跃游戏",
+        "slug": "jump-game",
+        "change": "维护最远可达位置",
+        "star": true
+      },
+      {
+        "id": 45,
+        "title": "跳跃游戏 II",
+        "slug": "jump-game-ii",
+        "change": "维护当前跳跃的覆盖范围",
+        "star": false
+      },
+      {
+        "id": 763,
+        "title": "划分字母区间",
+        "slug": "partition-labels",
+        "change": "维护当前段必须覆盖的最远位置",
+        "star": false
+      }
+    ]
+  },
+  {
+    "id": "dp",
+    "title": "动态规划",
+    "stage": 4,
+    "signal": "最优值、方案数、能否达到；子问题重复且可由较小状态转移。",
+    "framework": "明确状态含义、转移、初始值与计算顺序。按线性、网格、背包、子序列和股票状态分别练。",
+    "pitfall": "求最少数量和求方案数的转移不同；0/1 背包和完全背包的遍历顺序不同；DP 不能只背一个总模板。",
+    "problems": [
+      {
+        "id": 70,
+        "title": "爬楼梯",
+        "slug": "climbing-stairs",
+        "change": "线性：到当前位置的方法数",
+        "star": true
+      },
+      {
+        "id": 746,
+        "title": "使用最小花费爬楼梯",
+        "slug": "min-cost-climbing-stairs",
+        "change": "线性：到当前位置的最小代价",
+        "star": false
+      },
+      {
+        "id": 198,
+        "title": "打家劫舍",
+        "slug": "house-robber",
+        "change": "选与不选：相邻限制",
+        "star": true
+      },
+      {
+        "id": 213,
+        "title": "打家劫舍 II",
+        "slug": "house-robber-ii",
+        "change": "环形条件，分情况处理",
+        "star": false
+      },
+      {
+        "id": 337,
+        "title": "打家劫舍 III",
+        "slug": "house-robber-iii",
+        "change": "树上选与不选",
+        "star": false
+      },
+      {
+        "id": 62,
+        "title": "不同路径",
+        "slug": "unique-paths",
+        "change": "网格：到达每个格子的方案数",
+        "star": true
+      },
+      {
+        "id": 63,
+        "title": "不同路径 II",
+        "slug": "unique-paths-ii",
+        "change": "增加障碍条件",
+        "star": false
+      },
+      {
+        "id": 64,
+        "title": "最小路径和",
+        "slug": "minimum-path-sum",
+        "change": "网格：到达每个格子的最小代价",
+        "star": false
+      },
+      {
+        "id": 416,
+        "title": "分割等和子集",
+        "slug": "partition-equal-subset-sum",
+        "change": "0/1 背包：能否达到目标和",
+        "star": true
+      },
+      {
+        "id": 494,
+        "title": "目标和",
+        "slug": "target-sum",
+        "change": "转成子集和，统计方案数",
+        "star": false
+      },
+      {
+        "id": 322,
+        "title": "零钱兑换",
+        "slug": "coin-change",
+        "change": "完全背包：最少硬币数",
+        "star": false
+      },
+      {
+        "id": 518,
+        "title": "零钱兑换 II",
+        "slug": "coin-change-ii",
+        "change": "完全背包：组合方案数",
+        "star": false
+      },
+      {
+        "id": 300,
+        "title": "最长递增子序列",
+        "slug": "longest-increasing-subsequence",
+        "change": "以当前位置结尾的递增子序列",
+        "star": true
+      },
+      {
+        "id": 1143,
+        "title": "最长公共子序列",
+        "slug": "longest-common-subsequence",
+        "change": "两个序列前缀的匹配状态",
+        "star": false
+      },
+      {
+        "id": 72,
+        "title": "编辑距离",
+        "slug": "edit-distance",
+        "change": "两个前缀间增删改的最小代价",
+        "star": false
+      },
+      {
+        "id": 53,
+        "title": "最大子数组和",
+        "slug": "maximum-subarray",
+        "change": "以当前位置结尾的最大和",
+        "star": true
+      },
+      {
+        "id": 152,
+        "title": "乘积最大子数组",
+        "slug": "maximum-product-subarray",
+        "change": "同时维护最大与最小乘积",
+        "star": false
+      },
+      {
+        "id": 121,
+        "title": "买卖股票的最佳时机",
+        "slug": "best-time-to-buy-and-sell-stock",
+        "change": "单次交易，维护最低买入价",
+        "star": true
+      },
+      {
+        "id": 122,
+        "title": "买卖股票的最佳时机 II",
+        "slug": "best-time-to-buy-and-sell-stock-ii",
+        "change": "允许多次交易的持有状态",
+        "star": false
+      },
+      {
+        "id": 309,
+        "title": "买卖股票的最佳时机含冷冻期",
+        "slug": "best-time-to-buy-and-sell-stock-with-cooldown",
+        "change": "增加冷冻状态",
+        "star": false
+      },
+      {
+        "id": 714,
+        "title": "买卖股票的最佳时机含手续费",
+        "slug": "best-time-to-buy-and-sell-stock-with-transaction-fee",
+        "change": "转移时加入手续费",
+        "star": false
+      }
+    ]
+  }
+]

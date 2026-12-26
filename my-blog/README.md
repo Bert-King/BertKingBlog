@@ -129,3 +129,12 @@ Rust 编辑器默认高度为 480px、字号为 16px。工具栏可调整高度�
 运行 `node scripts/math-check.cjs` 验证题目边界、计分、重试、评级与存储；发布前运行 `npm run build` 并预览 `/kids/math/`。
 
 数学星球右上角提供「全屏放大／退出全屏」，优先使用原生全屏，受限时铺满当前窗口；Escape 可退出，离开页面会恢复页面滚动。练习中收起大标题、成长说明和排行榜，保留进度、题目、水果和作答区域；减法提示直接划掉题目下拿走的水果。运行 `scripts/math-focus-smoke.cjs` 验证笔记本屏幕的作答区域、全屏与回退模式、Escape、离页恢复及手机布局（Playwright 环境变量同上）。
+
+
+## 刷题地图
+
+入口：`/interview/map/`。19 种解题模式、145 道去重题目，包含母题、变式、适用边界与 LeetCode 链接。导航栏和面试与算法分类均提供入口。
+
+内容源：`blog/.vuepress/theme/data/algorithm-map.json`；分类静态路由从同一内容源生成。刷题进度保存在当前浏览器的 `bertking-algorithm-progress-v1`，不跨设备同步。
+
+构建后，以静态服务器提供 `blog/.vuepress/dist`，运行 `scripts/algorithm-map-smoke.cjs` 可检查地图导航、搜索筛选、进度保存、手机布局、深色模式与分类页直达。支持通过 `BLOG_URL`、`PLAYWRIGHT_MODULE` 和 `BROWSER_EXECUTABLE` 指定运行环境。

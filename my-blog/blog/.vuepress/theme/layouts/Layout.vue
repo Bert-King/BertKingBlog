@@ -15,6 +15,7 @@
           <router-link class="park-grownup-link" to="/">{{ t('返回工作室', 'Studio') }}</router-link>
         </template>
         <template v-else>
+          <router-link to="/interview/map/" :class="{ active: $route.path.startsWith('/interview/map/') }">{{ t('刷题地图', 'Algorithm Map') }}</router-link>
           <router-link to="/" :class="{active:!isArticle&&$route.path==='/'&&!$route.hash}">{{ t('首页','Home') }}</router-link>
           <router-link :to="{path:'/',hash:'#journal'}" :class="{active:isArticle||$route.hash==='#journal'}">{{ t('手记','Journal') }}</router-link>
           <router-link to="/playground/" :class="{active:isPlayground}" :aria-label="t('造物工坊 · Rust 在线编辑器','Workshop · Rust Editor')">{{ t('造物工坊','Workshop') }}</router-link>
@@ -98,7 +99,8 @@
       </div>
     </header>
     <main id="main" tabindex="-1">
-      <Supermarket v-if="$route.path === '/kids/supermarket/'" />
+      <AlgorithmMap v-if="$route.path.startsWith('/interview/map/')" />
+      <Supermarket v-else-if="$route.path === '/kids/supermarket/'" />
       <LittleWorlds v-else-if="['/kids/bakery/','/kids/post/','/kids/garden/'].includes($route.path)" :key="$route.path" :game="$route.path.split('/')[2]" />
       <StarAlphabet v-else-if="$route.path === '/kids/star-alphabet/'" />
       <SpaceJourney v-else-if="$route.path === '/kids/space/'" />
@@ -227,6 +229,7 @@
                   }}<span>{{ categoryCount(cat.id) }}</span></router-link
                 >
               </nav>
+              <router-link v-if="activeCategory === 'interview'" to="/interview/map/" class="algorithm-map-entry">打开刷题地图 · 按解题模式学习 145 道经典题</router-link>
               <div v-if="isTags" class="tag-filter">
                 <button
                   :class="{ selected: !selectedTag }"
@@ -418,6 +421,7 @@
   </div>
 </template>
 <script>
+import AlgorithmMap from '../components/AlgorithmMap.vue'
 import "../styles/index.css";
 import StudioHome from "../components/StudioHome.vue";
 import ReadingCompanion from "../components/ReadingCompanion.vue";
@@ -435,7 +439,7 @@ const categories = [
   { id: "interview", path: "/interview/", zh: "面试与算法", en: "Algorithms" },
 ];
 export default {
-  components:{StudioHome,ReadingCompanion},
+  components: { AlgorithmMap, StudioHome, ReadingCompanion },
   provide() {
     return { blogPreferences: this };
   },
