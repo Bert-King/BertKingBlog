@@ -15,7 +15,7 @@ const baseURL = process.env.BLOG_URL || 'http://localhost:4173'
 
     assert.equal(await page.locator('.post-row').count(), 8)
     await page.getByRole('button', { name: 'Switch to English' }).click()
-    await page.getByRole('heading', { name: 'Stay curious. Keep growing.' }).waitFor()
+    await page.getByRole('heading', { name: /Turn curiosity/ }).waitFor()
     await page.getByRole('button', { name: 'Appearance', exact: false }).click()
     for (const [name, id] of [
       ['Ocean', 'ocean'],

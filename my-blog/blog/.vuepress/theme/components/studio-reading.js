@@ -1,0 +1,3 @@
+export const READING_KEY='bertking-reading-garden-v1'
+export function loadReading(){try{const value=JSON.parse(localStorage.getItem(READING_KEY)||'{}');return{recent:Array.isArray(value.recent)?value.recent.filter(x=>x&&typeof x.path==='string'&&x.path.startsWith('/')&&!x.path.startsWith('//')).slice(0,8):[],saved:Array.isArray(value.saved)?value.saved.filter(x=>typeof x==='string'&&x.startsWith('/')&&!x.startsWith('//')):[]}}catch(_){return{recent:[],saved:[]}}}
+export function storeReading(value){try{localStorage.setItem(READING_KEY,JSON.stringify(value));window.dispatchEvent(new Event('bertking-reading-change'));return true}catch(_){return false}}

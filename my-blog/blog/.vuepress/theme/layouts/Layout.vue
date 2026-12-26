@@ -12,32 +12,15 @@
           <router-link to="/kids/star-alphabet/" :class="{ active: $route.path === '/kids/star-alphabet/' }">{{ t('开飞船', 'Fly') }}</router-link>
           <router-link to="/kids/frog/" :class="{ active: $route.path === '/kids/frog/' }">{{ t('跳荷叶', 'Hop') }}</router-link>
           <router-link to="/kids/math/" :class="{ active: $route.path === '/kids/math/' }">{{ t('玩数学', 'Count') }}</router-link>
-          <router-link class="park-grownup-link" to="/">{{ t('返回博客', 'Journal') }}</router-link>
+          <router-link class="park-grownup-link" to="/">{{ t('返回工作室', 'Studio') }}</router-link>
         </template>
         <template v-else>
-        <router-link
-          to="/"
-          :class="{ active: !isArticle && $route.path === '/' }"
-          >{{ t("文章", "Journal") }}</router-link
-        >
-        <router-link :to="{ path: '/tag/', query: { topic: '英语' } }">{{
-          t("英语", "English Learning")
-        }}</router-link>
-        <router-link to="/tag/" :class="{ active: isTags }">{{
-          t("标签", "Topics")
-        }}</router-link>
-        <router-link to="/kids/" :class="{ active: isKids }">{{
-          t("儿童乐园", "Kids’ Park")
-        }}</router-link>
-        <router-link to="/playground/" :class="{ active: isPlayground }">{{
-          t("Rust 编辑器", "Rust Editor")
-        }}</router-link>
-        <a
-          href="https://github.com/Bert-King"
-          target="_blank"
-          rel="noopener noreferrer"
-          >GitHub ↗</a
-        >
+          <router-link to="/" :class="{active:!isArticle&&$route.path==='/'&&!$route.hash}">{{ t('首页','Home') }}</router-link>
+          <router-link :to="{path:'/',hash:'#journal'}" :class="{active:isArticle||$route.hash==='#journal'}">{{ t('手记','Journal') }}</router-link>
+          <router-link to="/playground/" :class="{active:isPlayground}" :aria-label="t('造物工坊 · Rust 在线编辑器','Workshop · Rust Editor')">{{ t('造物工坊','Workshop') }}</router-link>
+          <router-link to="/kids/">{{ t('儿童乐园','Little worlds') }}</router-link>
+          <router-link to="/tag/" :class="{active:isTags&&!$route.query.topic}">{{ t('主题','Topics') }}</router-link>
+          <router-link :to="{path:'/tag/',query:{topic:'英语'}}">{{ t('英语','English') }}</router-link>
         </template>
       </nav>
       <div class="header-tools">
@@ -151,7 +134,7 @@
       </section>
       <template v-else-if="isArticle">
         <div class="article-topline">
-          <router-link to="/">← {{ t("所有文章", "All articles") }}</router-link
+          <router-link :to="{path:'/',hash:'#journal'}">← {{ t("所有文章", "All articles") }}</router-link
           ><span>{{ categoryName($page.category) }}</span>
         </div>
         <div class="reading-layout">
@@ -179,7 +162,8 @@
                 )
               }}</span>
             </div>
-            <router-link to="/" class="text-link"
+            <ReadingCompanion :key="$page.path" :article="$page" :articles="articles"/>
+            <router-link :to="{path:'/',hash:'#journal'}" class="text-link"
               >← {{ t("继续探索文章", "Explore more articles") }}</router-link
             >
           </article>
@@ -196,48 +180,10 @@
         </div>
       </template>
       <template v-else-if="isListing">
-        <section class="hero">
-          <div class="hero-copy">
-            <div class="eyebrow">
-              <span class="status-dot"></span>
-              {{ t("一个开发者的数字花园", "A DEVELOPER’S DIGITAL GARDEN") }}
-            </div>
-            <h1>
-              {{ t("保持好奇，", "Stay curious.") }}<br /><span>{{
-                t("持续生长。", "Keep growing.")
-              }}</span>
-            </h1>
-            <p>
-              {{
-                t(
-                  "在代码中探索，在生活中思考。",
-                  "Exploring through code. Thinking through life."
-                )
-              }}<br />{{
-                t(
-                  "这里记录技术、阅读，以及那些值得留下的灵感。",
-                  "A collection of technical notes, reading, and ideas worth keeping."
-                )
-              }}
-            </p>
-            <a class="hero-link" href="#journal"
-              >{{ t("探索我的笔记", "Explore the journal") }} <span>↘</span></a
-            >
-          </div>
-          <div class="hero-art" aria-hidden="true">
-            <div class="orbit orbit-one"></div>
-            <div class="orbit orbit-two"></div>
-            <span class="art-star star-one">✳</span
-            ><span class="art-star star-two">✦</span>
-            <div class="note-card">
-              <div class="note-caption">THE LEARNING LOG <span>↗</span></div>
-              <div class="code-line">&lt; curiosity /&gt;</div>
-              <div class="note-rule"></div>
-              <p>Small steps.<br />Deeper understanding.</p>
-              <div class="note-bottom">BERTKING <span>✳</span></div>
-            </div>
-            <span class="art-label">CODE · LEARN · REPEAT</span>
-          </div>
+        <StudioHome v-if="$route.path==='/'" :articles="articles"/>
+        <section v-else class="collection-hero">
+          <div><span class="eyebrow">FIELD NOTES / {{ isTags?t('主题索引','TOPIC INDEX'):t('阅读路径','READING PATH') }}</span><h1>{{ isTags?(selectedTag?'# '+selectedTag:t('顺着一个主题，继续探索。','Follow a topic. Find a connection.')):categoryName(activeCategory) }}</h1><p>{{ collectionDescription }}</p><span class="collection-count">{{ filtered.length }} {{ t('篇相关笔记','notes along this thread') }}</span></div>
+          <div class="collection-books" aria-hidden="true"><i>NOTES</i><i>{{ isTags?'TOPICS':activeCategory.toUpperCase() }}</i><i>✳</i></div>
         </section>
         <section id="journal" class="journal">
           <div class="section-heading">
@@ -473,6 +419,8 @@
 </template>
 <script>
 import "../styles/index.css";
+import StudioHome from "../components/StudioHome.vue";
+import ReadingCompanion from "../components/ReadingCompanion.vue";
 const categories = [
   { id: "all", path: "/", zh: "全部", en: "All" },
   { id: "mobile", path: "/mobile/", zh: "移动端", en: "Mobile" },
@@ -487,6 +435,7 @@ const categories = [
   { id: "interview", path: "/interview/", zh: "面试与算法", en: "Algorithms" },
 ];
 export default {
+  components:{StudioHome,ReadingCompanion},
   provide() {
     return { blogPreferences: this };
   },
@@ -548,6 +497,10 @@ export default {
           (c) => c.id !== "all" && this.$route.path.startsWith(c.path)
         ) || categories[0]
       ).id;
+    },
+    collectionDescription(){
+      const descriptions={mobile:['从进程、通信与源码开始，看清系统怎样运转。','Processes, communication, and the code that makes a system work.'],interview:['数组、树和动态规划，记录找到答案的过程。','Arrays, trees, and dynamic programming. Keep the route to an answer.'],database:['从数据的组织方式，理解存储与查询。','Understand storage and queries through the way data is organized.'],rust:['从一个能运行的小程序，开始新的工程实践。','Begin a new engineering practice with a little working program.'],essays:['阅读、英语和生活里的思考，为日常留一点空间。','Reading, English, and reflections. Make room for everyday learning.']}
+      const copy=descriptions[this.activeCategory]||['让散落的笔记连成一条线，从感兴趣的地方开始。','Connect scattered notes. Start with something that interests you.'];return this.t(...copy)
     },
     articles() {
       return this.$site.pages

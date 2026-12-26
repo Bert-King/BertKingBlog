@@ -7,7 +7,7 @@ const assert=require('node:assert/strict')
   p.on('pageerror',e=>errors.push(e.message))
   await p.addInitScript(()=>{HTMLMediaElement.prototype.play=function(){return Promise.resolve()}})
   const base=process.env.BLOG_URL || 'http://localhost:4192'
-  await p.goto(base+'/kids/');await p.waitForFunction(()=>document.querySelector('.lobby-map-art')?.naturalWidth>0)
+  await p.goto(base+'/kids/');await p.locator('.spatial-park canvas').waitFor()
   assert.equal(await p.locator('.park-world-card').count(),10)
   assert.equal(await p.locator('.park-practice-panel').getAttribute('open'),null)
   assert.equal(await p.locator('.site-kids .main-nav a[href="/playground/"]').count(),0)
