@@ -1,8 +1,7 @@
 import * as T from 'three'
 import { STAR_FLIGHT_MS } from './star-alphabet-data'
 
-// Letter worlds in a closed fantasy galaxy. The ship moves through world space;
-// the camera leaves the departure world and follows behind the moving ship.
+// An astronaut leaps along a visible arc between ordered letter worlds.
 export function createAlphabetSpaceScene(host, planets, onArrival, onAnchor) {
   const renderer = new T.WebGLRenderer({ antialias: true, alpha: true })
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.7))
@@ -71,28 +70,36 @@ export function createAlphabetSpaceScene(host, planets, onArrival, onAnchor) {
   const starsGeo = new T.BufferGeometry(); starsGeo.setAttribute('position', new T.Float32BufferAttribute(starVertices, 3)); starsGeo.setAttribute('color', new T.Float32BufferAttribute(colors, 3))
   scene.add(new T.Points(starsGeo, new T.PointsMaterial({ size: .75, vertexColors: true, transparent: true, opacity: .9 })))
 
-  // A stylized shuttle with a pointed nose, canopy, swept wings and two engines.
-  const ship = new T.Group(); scene.add(ship)
-  const hull = mat('#eff2ed', { metalness: .35, roughness: .3 }), accent = mat('#ffb46b', { metalness: .2 })
-  const body = mesh(new T.CapsuleGeometry(.42, 1.65, 8, 20), hull, ship); body.rotation.x = Math.PI / 2
-  const nose = mesh(new T.ConeGeometry(.42, .85, 24), hull, ship, 0, 0, -1.48); nose.rotation.x = -Math.PI / 2
-  const canopy = mesh(new T.SphereGeometry(.34, 24, 16), mat('#72d4ed', { metalness: .65, roughness: .12, emissive: '#124e65', emissiveIntensity: .35 }), ship, 0, .3, -.55); canopy.scale.set(1, .65, 1.75)
-  const wingShape = new T.Shape(); wingShape.moveTo(0, -.65); wingShape.lineTo(1.55, .8); wingShape.lineTo(.12, .55); wingShape.closePath()
-  for (const side of [-1, 1]) {
-    const wing = mesh(new T.ExtrudeGeometry(wingShape, { depth: .09, bevelEnabled: false }), accent, ship, side * .2, -.12, .3)
-    wing.rotation.x = Math.PI / 2; wing.scale.x = side
-    const engine = mesh(new T.CylinderGeometry(.19, .22, .9, 20), hull, ship, side * .75, -.08, .65); engine.rotation.x = Math.PI / 2
-    const exhaust = mesh(new T.ConeGeometry(.18, 1.5, 20), new T.MeshBasicMaterial({ color: '#84edff', transparent: true, opacity: .85 }), ship, side * .75, -.08, 1.75); exhaust.rotation.x = Math.PI / 2; exhaust.userData.exhaust = true
+  // A soft toy astronaut, standing on the surface with articulated limbs.
+  const astronaut = new T.Group(); scene.add(astronaut)
+  const suit=mat('#fff1dc'), trim=mat('#d8b5cb'), glass=mat('#536b88',{metalness:.25,roughness:.3}), blush=mat('#e6a0a5')
+  const ball=(parent,x,y,z,r,material,sx=1,sy=1,sz=1)=>{const o=mesh(new T.SphereGeometry(r,20,14),material,parent,x,y,z);o.scale.set(sx,sy,sz);return o}
+  ball(astronaut,0,1.25,0,.62,suit,1,1.15,.75)
+  mesh(new T.BoxGeometry(.75,.9,.35),trim,astronaut,0,1.32,-.48)
+  ball(astronaut,0,2.25,0,.83,suit)
+  ball(astronaut,0,2.28,.57,.65,glass,1,.8,.5)
+  ball(astronaut,-.25,2.5,.88,.17,mat('#c4e0e6'),1,.35,.1)
+  for(const side of [-1,1]){ball(astronaut,side*.27,2.27,.9,.055,mat('#fff4dc'));ball(astronaut,side*.4,2.1,.83,.08,blush,1,.5,.3)}
+  mesh(new T.BoxGeometry(.5,.38,.12),trim,astronaut,0,1.35,.46)
+  for(let i=0;i<3;i++)ball(astronaut,-.15+i*.15,1.4,.55,.045,mat(['#e6b96e','#9bb8a3','#dc9297'][i]))
+  const arms=[],legs=[]
+  for(const side of [-1,1]){
+    const arm=new T.Group();arm.position.set(side*.62,1.65,0);astronaut.add(arm)
+    ball(arm,side*.13,-.3,0,.22,suit,1,1.9,1);ball(arm,side*.2,-.65,0,.25,trim);arms.push(arm)
+    const leg=new T.Group();leg.position.set(side*.28,.85,0);astronaut.add(leg)
+    ball(leg,0,-.28,0,.23,suit,1,1.6,1);ball(leg,0,-.65,.12,.28,trim,1,.65,1.4);legs.push(leg)
   }
-  // Short luminous particles stream behind the actual moving shuttle.
-  const wakeGeo = new T.BufferGeometry(), wakePoints = new Float32Array(80 * 3)
-  for (let i = 0; i < 80; i++) { wakePoints[i * 3] = (random() - .5) * 1.6; wakePoints[i * 3 + 1] = (random() - .5) * .55; wakePoints[i * 3 + 2] = 2 + random() * 8 }
-  wakeGeo.setAttribute('position', new T.BufferAttribute(wakePoints, 3))
-  const wake = new T.Points(wakeGeo, new T.PointsMaterial({ size: .075, color: '#a3edff', transparent: true, opacity: .7 })); ship.add(wake)
-
+  astronaut.scale.setScalar(1.15)
+  const landing=new T.Mesh(new T.RingGeometry(.7,1.05,40),new T.MeshBasicMaterial({color:'#ffe3a0',transparent:true,opacity:0,side:T.DoubleSide,depthWrite:false}));landing.rotation.x=-Math.PI/2;scene.add(landing)
+  let landedAt=-10000
+  function pose(crouch,air){
+    astronaut.scale.set(1.15*(1+crouch*.12),1.15*(1-crouch*.2),1.15)
+    arms.forEach((arm,i)=>{arm.rotation.z=(i?1:-1)*(air?1.8:.15);arm.rotation.x=air?-.35:0})
+    legs.forEach((leg,i)=>{leg.rotation.x=air?(i?.5:-.5):crouch*.5})
+  }
   let current = 0, flight = null, frame, disposed = false, lastTime = performance.now(), zoom = 1
-  const docking = new T.Vector3(5.4, -.7, 5.5), dockCamera = new T.Vector3(10, 7, 25)
-  const fromDock = new T.Vector3(), toDock = new T.Vector3(), tangent = new T.Vector3(), facing = new T.Vector3(0, 0, -1)
+  const dockCamera = new T.Vector3(10, 7, 25)
+  const fromDock = new T.Vector3(), toDock = new T.Vector3(), tangent = new T.Vector3()
   const dockView = new T.Vector3(), followView = new T.Vector3(), look = new T.Vector3(), center = new T.Vector3(), front = new T.Vector3(), badgePosition = new T.Vector3()
   const resize = () => { const { width, height } = host.getBoundingClientRect(); renderer.setSize(Math.max(width, 1), Math.max(height, 1)); camera.aspect = width / Math.max(height, 1); camera.updateProjectionMatrix() }
   const observer = new ResizeObserver(resize); observer.observe(host); resize()
@@ -100,9 +107,9 @@ export function createAlphabetSpaceScene(host, planets, onArrival, onAnchor) {
   const canvas = renderer.domElement; canvas.addEventListener('wheel', wheel, { passive: false })
   const contextLost = e => e.preventDefault(); canvas.addEventListener('webglcontextlost', contextLost)
   function dock(index) {
-    ship.position.copy(positions[index]).add(docking)
+    astronaut.position.copy(positions[index]); astronaut.position.y += bodies[index].radius + .08
     tangent.copy(positions[(index + 1) % planets.length]).sub(positions[index]).normalize()
-    ship.quaternion.setFromUnitVectors(facing, tangent)
+    astronaut.rotation.y = Math.atan2(tangent.x,tangent.z)
   }
   dock(0)
   function render(now) {
@@ -113,20 +120,23 @@ export function createAlphabetSpaceScene(host, planets, onArrival, onAnchor) {
     if (flight) {
       travelProgress = T.MathUtils.clamp((now - flight.start) / STAR_FLIGHT_MS, 0, 1)
       const eased = travelProgress * travelProgress * (3 - 2 * travelProgress)
-      fromDock.copy(positions[flight.from]).add(docking); toDock.copy(positions[flight.to]).add(docking)
-      ship.position.lerpVectors(fromDock, toDock, eased); ship.position.y += Math.sin(travelProgress * Math.PI) * 5
+      fromDock.copy(positions[flight.from]);fromDock.y+=bodies[flight.from].radius+.08;toDock.copy(positions[flight.to]);toDock.y+=bodies[flight.to].radius+.08
+      const jump=T.MathUtils.clamp((travelProgress-.12)/.88,0,1), along=jump*jump*(3-2*jump)
+      astronaut.position.lerpVectors(fromDock,toDock,along);astronaut.position.y+=Math.sin(jump*Math.PI)*15
+      pose(travelProgress<.12?Math.sin(travelProgress/.12*Math.PI):0,jump>0&&jump<.96)
       tangent.copy(toDock).sub(fromDock).normalize()
-      ship.quaternion.setFromUnitVectors(facing, tangent)
-      // A camera behind the ship shows A receding and B growing ahead.
+      astronaut.rotation.y = Math.atan2(tangent.x,tangent.z)
+      // Pull back during the leap so departure, arc and destination stay visible.
       const following = Math.sin(travelProgress * Math.PI) ** 2
       center.lerpVectors(positions[flight.from], positions[flight.to], eased)
-      dockView.copy(center).addScaledVector(dockCamera, zoom)
-      followView.copy(ship.position).addScaledVector(tangent, -13).add(new T.Vector3(0, 5, 3))
-      camera.position.copy(dockView).lerp(followView, following)
-      look.copy(center).lerp(ship.position.clone().addScaledVector(tangent, 9), following)
-      if (travelProgress >= 1) { current = flight.to; flight = null; dock(current); onArrival() }
+      const fit=Math.max(1,1.4/camera.aspect)
+      dockView.copy(center).addScaledVector(dockCamera,zoom*(camera.aspect<1?1.15:1))
+      followView.copy(center).add(new T.Vector3(9,20,52).multiplyScalar(fit))
+      camera.position.copy(dockView).lerp(followView,following)
+      look.copy(center).add(new T.Vector3(0,5+following*5,0))
+      if (travelProgress >= 1) { current = flight.to; flight = null; landedAt=now; dock(current); onArrival() }
     } else {
-      dock(current); ship.position.y += Math.sin(now * .0015) * .12
+      dock(current); const settle=Math.max(0,1-(now-landedAt)/650);pose(Math.sin(settle*Math.PI)*.8,false);astronaut.rotation.y=.15
       const mobileScale = camera.aspect < 1 ? 1.15 : 1
       camera.position.copy(positions[current]).addScaledVector(dockCamera, zoom * mobileScale)
       look.copy(positions[current]).add(new T.Vector3(0, .4, 0))
@@ -137,13 +147,9 @@ export function createAlphabetSpaceScene(host, planets, onArrival, onAnchor) {
       front.copy(camera.position).sub(positions[index]).normalize()
       body.badge.position.copy(front).multiplyScalar(body.radius * 1.03)
     })
-    ship.children.forEach(child => { if (child.userData.exhaust) child.scale.y = (flight ? 1.2 : .25) + Math.sin(now * .03) * .06 })
-    wake.visible = Boolean(flight)
-    if (flight) {
-      const attr = wakeGeo.attributes.position
-      for (let i = 0; i < attr.count; i++) { let z = attr.getZ(i) + dt * 18; if (z > 10) z = 2; attr.setZ(i, z) }
-      attr.needsUpdate = true
-    }
+    const landingAge=(now-landedAt)/850
+    landing.visible=landingAge>=0&&landingAge<1
+    if(landing.visible){landing.position.copy(positions[current]);landing.position.y+=bodies[current].radius+.1;landing.scale.setScalar(1+landingAge*3);landing.material.opacity=(1-landingAge)*.7}
     if (!flight && onAnchor) {
       front.copy(camera.position).sub(positions[current]).normalize()
       badgePosition.copy(positions[current]).addScaledVector(front, bodies[current].radius * 1.03).project(camera)
