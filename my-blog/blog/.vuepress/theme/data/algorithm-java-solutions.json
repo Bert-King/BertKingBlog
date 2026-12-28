@@ -1,0 +1,254 @@
+{
+  "102": {
+    "idea": "固定本层队列长度，取出当前层节点时只把孩子加入队列。",
+    "time": "O(n)",
+    "space": "O(n)",
+    "code": "import java.util.*;\n\nclass Solution {\n    public List<List<Integer>> levelOrder(TreeNode root) {\n        List<List<Integer>> result = new ArrayList<>();\n        if (root == null) return result;\n        Queue<TreeNode> queue = new ArrayDeque<>();\n        queue.offer(root);\n        while (!queue.isEmpty()) {\n            int size = queue.size(); // 本层开始时固定大小\n            List<Integer> level = new ArrayList<>();\n            for (int i = 0; i < size; i++) {\n                TreeNode node = queue.poll();\n                level.add(node.val);\n                if (node.left != null) queue.offer(node.left);\n                if (node.right != null) queue.offer(node.right);\n            }\n            result.add(level);\n        }\n        return result;\n    }\n}\n"
+  },
+  "1091": {
+    "idea": "每层代表路径增加一个格子。八方向扩展，入队时标记，避免重复访问。",
+    "time": "O(n²)",
+    "space": "O(n²)",
+    "code": "import java.util.*;\n\nclass Solution {\n    public int shortestPathBinaryMatrix(int[][] grid) {\n        int n = grid.length;\n        if (grid[0][0] != 0 || grid[n - 1][n - 1] != 0) return -1;\n        boolean[][] visited = new boolean[n][n];\n        Queue<int[]> queue = new ArrayDeque<>();\n        queue.offer(new int[]{0, 0});\n        visited[0][0] = true;\n        int distance = 1;\n        while (!queue.isEmpty()) {\n            int size = queue.size();\n            for (int i = 0; i < size; i++) {\n                int[] cell = queue.poll();\n                if (cell[0] == n - 1 && cell[1] == n - 1) return distance;\n                for (int dr = -1; dr <= 1; dr++) {\n                    for (int dc = -1; dc <= 1; dc++) {\n                        if (dr == 0 && dc == 0) continue;\n                        int r = cell[0] + dr, c = cell[1] + dc;\n                        if (r < 0 || r >= n || c < 0 || c >= n\n                                || visited[r][c] || grid[r][c] != 0) continue;\n                        visited[r][c] = true;\n                        queue.offer(new int[]{r, c});\n                    }\n                }\n            }\n            distance++;\n        }\n        return -1;\n    }\n}\n"
+  },
+  "994": {
+    "idea": "所有腐烂橘子同时入队。逐分钟感染相邻鲜橘子，维护剩余数量。会修改输入网格。",
+    "time": "O(mn)",
+    "space": "O(mn)",
+    "code": "import java.util.*;\n\nclass Solution {\n    public int orangesRotting(int[][] grid) {\n        int m = grid.length, n = grid[0].length, fresh = 0;\n        Queue<int[]> queue = new ArrayDeque<>();\n        for (int r = 0; r < m; r++) {\n            for (int c = 0; c < n; c++) {\n                if (grid[r][c] == 2) queue.offer(new int[]{r, c});\n                if (grid[r][c] == 1) fresh++;\n            }\n        }\n        int minutes = 0;\n        int[][] dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};\n        while (fresh > 0 && !queue.isEmpty()) {\n            int size = queue.size();\n            for (int i = 0; i < size; i++) {\n                int[] cell = queue.poll();\n                for (int[] d : dirs) {\n                    int r = cell[0] + d[0], c = cell[1] + d[1];\n                    if (r < 0 || r >= m || c < 0 || c >= n || grid[r][c] != 1) continue;\n                    grid[r][c] = 2;\n                    fresh--;\n                    queue.offer(new int[]{r, c});\n                }\n            }\n            minutes++;\n        }\n        return fresh == 0 ? minutes : -1;\n    }\n}\n"
+  },
+  "1": {
+    "idea": "哈希表保存已遍历的数值与下标；先查补数，再加入当前元素，防止重复使用自身。",
+    "time": "期望 O(n)",
+    "space": "O(n)",
+    "code": "import java.util.*;\n\nclass Solution {\n    public int[] twoSum(int[] nums, int target) {\n        Map<Integer, Integer> seen = new HashMap<>();\n        for (int i = 0; i < nums.length; i++) {\n            Integer other = seen.get(target - nums[i]);\n            if (other != null) return new int[]{other, i};\n            seen.put(nums[i], i);\n        }\n        throw new IllegalArgumentException(\"No solution\");\n    }\n}\n"
+  },
+  "167": {
+    "idea": "数组有序，和偏小则左指针右移，和偏大则右指针左移；答案下标从 1 开始。",
+    "time": "O(n)",
+    "space": "O(1)",
+    "code": "import java.util.*;\n\nclass Solution {\n    public int[] twoSum(int[] numbers, int target) {\n        int left = 0, right = numbers.length - 1;\n        while (left < right) {\n            long sum = (long) numbers[left] + numbers[right];\n            if (sum == target) return new int[]{left + 1, right + 1};\n            if (sum < target) left++;\n            else right--;\n        }\n        throw new IllegalArgumentException(\"No solution\");\n    }\n}\n"
+  },
+  "26": {
+    "idea": "写指针之前始终是去重后的有效前缀。遇到不同于最后保留值的元素才写入。会修改输入数组。",
+    "time": "O(n)",
+    "space": "O(1)",
+    "code": "import java.util.*;\n\nclass Solution {\n    public int removeDuplicates(int[] nums) {\n        if (nums.length == 0) return 0;\n        int write = 1;\n        for (int read = 1; read < nums.length; read++) {\n            if (nums[read] != nums[write - 1]) nums[write++] = nums[read];\n        }\n        return write;\n    }\n}\n"
+  },
+  "1456": {
+    "idea": "窗口固定为 k：加入右端字符，移除窗口外字符，达到长度 k 后更新最大值。",
+    "time": "O(n)",
+    "space": "O(1)",
+    "code": "import java.util.*;\n\nclass Solution {\n    public int maxVowels(String s, int k) {\n        int count = 0, best = 0;\n        for (int right = 0; right < s.length(); right++) {\n            if (isVowel(s.charAt(right))) count++;\n            if (right >= k && isVowel(s.charAt(right - k))) count--;\n            if (right >= k - 1) best = Math.max(best, count);\n        }\n        return best;\n    }\n    private boolean isVowel(char c) {\n        return \"aeiou\".indexOf(c) >= 0;\n    }\n}\n"
+  },
+  "3": {
+    "idea": "记录字符最后出现的位置。发生重复时，左端跳过上次出现处，且左端不能倒退。",
+    "time": "期望 O(n)",
+    "space": "O(min(n, 字符集大小))",
+    "code": "import java.util.*;\n\nclass Solution {\n    public int lengthOfLongestSubstring(String s) {\n        Map<Character, Integer> last = new HashMap<>();\n        int left = 0, best = 0;\n        for (int right = 0; right < s.length(); right++) {\n            char c = s.charAt(right);\n            if (last.containsKey(c)) left = Math.max(left, last.get(c) + 1);\n            last.put(c, right);\n            best = Math.max(best, right - left + 1);\n        }\n        return best;\n    }\n}\n"
+  },
+  "209": {
+    "idea": "题目保证元素为正数。右端扩张，和达标后不断缩小左端，寻找最短区间。",
+    "time": "O(n)",
+    "space": "O(1)",
+    "code": "import java.util.*;\n\nclass Solution {\n    public int minSubArrayLen(int target, int[] nums) {\n        int left = 0, best = Integer.MAX_VALUE;\n        long sum = 0;\n        for (int right = 0; right < nums.length; right++) {\n            sum += nums[right];\n            while (sum >= target) {\n                best = Math.min(best, right - left + 1);\n                sum -= nums[left++];\n            }\n        }\n        return best == Integer.MAX_VALUE ? 0 : best;\n    }\n}\n"
+  },
+  "303": {
+    "idea": "prefix[i] 表示前 i 个元素之和，闭区间 [left,right] 的和为 prefix[right+1]-prefix[left]。",
+    "time": "构造 O(n)，每次查询 O(1)",
+    "space": "O(n)",
+    "code": "import java.util.*;\n\nclass NumArray {\n    private final int[] prefix;\n    public NumArray(int[] nums) {\n        prefix = new int[nums.length + 1];\n        for (int i = 0; i < nums.length; i++) prefix[i + 1] = prefix[i] + nums[i];\n    }\n    public int sumRange(int left, int right) {\n        return prefix[right + 1] - prefix[left];\n    }\n}\n"
+  },
+  "560": {
+    "idea": "若当前前缀和为 sum，需要统计之前 sum-k 出现的次数。空前缀和 0 的次数初始化为 1。",
+    "time": "期望 O(n)",
+    "space": "O(n)",
+    "code": "import java.util.*;\n\nclass Solution {\n    public int subarraySum(int[] nums, int k) {\n        Map<Integer, Integer> counts = new HashMap<>();\n        counts.put(0, 1);\n        int sum = 0, result = 0;\n        for (int value : nums) {\n            sum += value;\n            result += counts.getOrDefault(sum - k, 0);\n            counts.put(sum, counts.getOrDefault(sum, 0) + 1);\n        }\n        return result;\n    }\n}\n"
+  },
+  "704": {
+    "idea": "使用闭区间 [left,right]，每次排除已经确定不可能的位置。",
+    "time": "O(log n)",
+    "space": "O(1)",
+    "code": "import java.util.*;\n\nclass Solution {\n    public int search(int[] nums, int target) {\n        int left = 0, right = nums.length - 1;\n        while (left <= right) {\n            int mid = left + (right - left) / 2;\n            if (nums[mid] == target) return mid;\n            if (nums[mid] < target) left = mid + 1;\n            else right = mid - 1;\n        }\n        return -1;\n    }\n}\n"
+  },
+  "34": {
+    "idea": "分别查找第一个大于等于 target、以及第一个严格大于 target 的位置，避免 target+1 溢出。",
+    "time": "O(log n)",
+    "space": "O(1)",
+    "code": "import java.util.*;\n\nclass Solution {\n    public int[] searchRange(int[] nums, int target) {\n        int first = boundary(nums, target, false);\n        if (first == nums.length || nums[first] != target) return new int[]{-1, -1};\n        return new int[]{first, boundary(nums, target, true) - 1};\n    }\n    private int boundary(int[] nums, int target, boolean strict) {\n        int left = 0, right = nums.length; // 左闭右开\n        while (left < right) {\n            int mid = left + (right - left) / 2;\n            if (nums[mid] < target || (strict && nums[mid] == target)) left = mid + 1;\n            else right = mid;\n        }\n        return left;\n    }\n}\n"
+  },
+  "875": {
+    "idea": "速度越大，所需小时数越少。二分最小可行速度，累加小时数时使用 long。",
+    "time": "O(n log M)，M 为最大堆大小",
+    "space": "O(1)",
+    "code": "import java.util.*;\n\nclass Solution {\n    public int minEatingSpeed(int[] piles, int h) {\n        int left = 1, right = 0;\n        for (int pile : piles) right = Math.max(right, pile);\n        while (left < right) {\n            int mid = left + (right - left) / 2;\n            long hours = 0;\n            for (int pile : piles) hours += (pile + (long) mid - 1) / mid;\n            if (hours <= h) right = mid;\n            else left = mid + 1;\n        }\n        return left;\n    }\n}\n"
+  },
+  "206": {
+    "idea": "逐个改变 next 指向前驱；改变指针前先保存原来的后继。会重连原链表。",
+    "time": "O(n)",
+    "space": "O(1)",
+    "code": "import java.util.*;\n\nclass Solution {\n    public ListNode reverseList(ListNode head) {\n        ListNode previous = null, current = head;\n        while (current != null) {\n            ListNode next = current.next;\n            current.next = previous;\n            previous = current;\n            current = next;\n        }\n        return previous;\n    }\n}\n"
+  },
+  "876": {
+    "idea": "慢指针每次一步，快指针每次两步。快指针到末尾时慢指针在中点；偶数长度返回第二个中点。",
+    "time": "O(n)",
+    "space": "O(1)",
+    "code": "import java.util.*;\n\nclass Solution {\n    public ListNode middleNode(ListNode head) {\n        ListNode slow = head, fast = head;\n        while (fast != null && fast.next != null) {\n            slow = slow.next;\n            fast = fast.next.next;\n        }\n        return slow;\n    }\n}\n"
+  },
+  "203": {
+    "idea": "虚拟头节点统一处理删除头节点的情况。删除后不移动前驱，继续检查新的后继。会重连原链表。",
+    "time": "O(n)",
+    "space": "O(1)",
+    "code": "import java.util.*;\n\nclass Solution {\n    public ListNode removeElements(ListNode head, int val) {\n        ListNode dummy = new ListNode(0);\n        dummy.next = head;\n        ListNode previous = dummy;\n        while (previous.next != null) {\n            if (previous.next.val == val) previous.next = previous.next.next;\n            else previous = previous.next;\n        }\n        return dummy.next;\n    }\n}\n"
+  },
+  "20": {
+    "idea": "左括号入栈。右括号必须与栈顶匹配，最后栈必须为空。",
+    "time": "O(n)",
+    "space": "O(n)",
+    "code": "import java.util.*;\n\nclass Solution {\n    public boolean isValid(String s) {\n        Deque<Character> stack = new ArrayDeque<>();\n        for (char c : s.toCharArray()) {\n            if (c == '(' || c == '[' || c == '{') stack.push(c);\n            else {\n                if (stack.isEmpty()) return false;\n                char left = stack.pop();\n                if ((c == ')' && left != '(') || (c == ']' && left != '[')\n                        || (c == '}' && left != '{')) return false;\n            }\n        }\n        return stack.isEmpty();\n    }\n}\n"
+  },
+  "739": {
+    "idea": "栈保存尚未找到更高温度的下标。新温度更高时，弹出并结算等待天数。",
+    "time": "O(n)，每个下标最多入栈和出栈各一次",
+    "space": "O(n)",
+    "code": "import java.util.*;\n\nclass Solution {\n    public int[] dailyTemperatures(int[] temperatures) {\n        int[] result = new int[temperatures.length];\n        Deque<Integer> stack = new ArrayDeque<>();\n        for (int i = 0; i < temperatures.length; i++) {\n            while (!stack.isEmpty() && temperatures[i] > temperatures[stack.peek()]) {\n                int previous = stack.pop();\n                result[previous] = i - previous;\n            }\n            stack.push(i);\n        }\n        return result;\n    }\n}\n"
+  },
+  "215": {
+    "idea": "维护大小不超过 k 的小根堆，堆顶是保留的 k 个最大元素中最小的一个。",
+    "time": "O(n log k)",
+    "space": "O(k)",
+    "code": "import java.util.*;\n\nclass Solution {\n    public int findKthLargest(int[] nums, int k) {\n        PriorityQueue<Integer> heap = new PriorityQueue<>();\n        for (int value : nums) {\n            heap.offer(value);\n            if (heap.size() > k) heap.poll();\n        }\n        return heap.peek();\n    }\n}\n"
+  },
+  "23": {
+    "idea": "堆中保存各条链表的当前候选节点，取出最小值后加入它的后继。会重连原节点。",
+    "time": "O(N log k)，N 为节点总数，k 为链表数",
+    "space": "O(k)",
+    "code": "import java.util.*;\n\nclass Solution {\n    public ListNode mergeKLists(ListNode[] lists) {\n        PriorityQueue<ListNode> heap = new PriorityQueue<>((a, b) -> Integer.compare(a.val, b.val));\n        for (ListNode head : lists) if (head != null) heap.offer(head);\n        ListNode dummy = new ListNode(0), tail = dummy;\n        while (!heap.isEmpty()) {\n            ListNode node = heap.poll();\n            if (node.next != null) heap.offer(node.next);\n            tail.next = node;\n            tail = node;\n        }\n        return dummy.next;\n    }\n}\n"
+  },
+  "112": {
+    "idea": "把剩余目标减去当前节点值，只有到叶子时才判断是否恰好为零。",
+    "time": "O(n)",
+    "space": "O(h)，h 为树高",
+    "code": "import java.util.*;\n\nclass Solution {\n    public boolean hasPathSum(TreeNode root, int targetSum) {\n        if (root == null) return false;\n        if (root.left == null && root.right == null) return root.val == targetSum;\n        return hasPathSum(root.left, targetSum - root.val)\n                || hasPathSum(root.right, targetSum - root.val);\n    }\n}\n"
+  },
+  "104": {
+    "idea": "递归返回子树的最大深度：空树为 0，非空树为左右子树最大深度加 1。",
+    "time": "O(n)",
+    "space": "O(h)，h 为树高",
+    "code": "import java.util.*;\n\nclass Solution {\n    public int maxDepth(TreeNode root) {\n        if (root == null) return 0;\n        return Math.max(maxDepth(root.left), maxDepth(root.right)) + 1;\n    }\n}\n"
+  },
+  "236": {
+    "idea": "左右子树各返回找到的目标或祖先；两边都非空时，当前节点就是最近公共祖先。题目保证两个目标存在。",
+    "time": "O(n)",
+    "space": "O(h)，h 为树高",
+    "code": "import java.util.*;\n\nclass Solution {\n    public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {\n        if (root == null || root == p || root == q) return root;\n        TreeNode left = lowestCommonAncestor(root.left, p, q);\n        TreeNode right = lowestCommonAncestor(root.right, p, q);\n        if (left != null && right != null) return root;\n        return left != null ? left : right;\n    }\n}\n"
+  },
+  "98": {
+    "idea": "向下传递严格上下界，约束整个子树而非只检查父子关系。使用 long 边界容纳 int 极值。",
+    "time": "O(n)",
+    "space": "O(h)，h 为树高",
+    "code": "import java.util.*;\n\nclass Solution {\n    public boolean isValidBST(TreeNode root) {\n        return valid(root, Long.MIN_VALUE, Long.MAX_VALUE);\n    }\n    private boolean valid(TreeNode node, long lower, long upper) {\n        if (node == null) return true;\n        if (node.val <= lower || node.val >= upper) return false;\n        return valid(node.left, lower, node.val) && valid(node.right, node.val, upper);\n    }\n}\n"
+  },
+  "200": {
+    "idea": "遇到未访问陆地时计数，并用队列标记整个连通块。入队时就标记。会把输入中的陆地改为水。",
+    "time": "O(mn)",
+    "space": "O(mn)",
+    "code": "import java.util.*;\n\nclass Solution {\n    public int numIslands(char[][] grid) {\n        if (grid.length == 0) return 0;\n        int m = grid.length, n = grid[0].length, count = 0;\n        int[][] dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};\n        Queue<int[]> queue = new ArrayDeque<>();\n        for (int r = 0; r < m; r++) {\n            for (int c = 0; c < n; c++) {\n                if (grid[r][c] != '1') continue;\n                count++;\n                grid[r][c] = '0';\n                queue.offer(new int[]{r, c});\n                while (!queue.isEmpty()) {\n                    int[] cell = queue.poll();\n                    for (int[] d : dirs) {\n                        int nr = cell[0] + d[0], nc = cell[1] + d[1];\n                        if (nr < 0 || nr >= m || nc < 0 || nc >= n || grid[nr][nc] != '1') continue;\n                        grid[nr][nc] = '0';\n                        queue.offer(new int[]{nr, nc});\n                    }\n                }\n            }\n        }\n        return count;\n    }\n}\n"
+  },
+  "207": {
+    "idea": "建立先修课到后续课程的有向边。入度为零的课入队，若最终处理数等于课程数，则没有环。",
+    "time": "O(V+E)",
+    "space": "O(V+E)",
+    "code": "import java.util.*;\n\nclass Solution {\n    public boolean canFinish(int numCourses, int[][] prerequisites) {\n        List<List<Integer>> graph = new ArrayList<>();\n        for (int i = 0; i < numCourses; i++) graph.add(new ArrayList<>());\n        int[] indegree = new int[numCourses];\n        for (int[] edge : prerequisites) {\n            graph.get(edge[1]).add(edge[0]);\n            indegree[edge[0]]++;\n        }\n        Queue<Integer> queue = new ArrayDeque<>();\n        for (int i = 0; i < numCourses; i++) if (indegree[i] == 0) queue.offer(i);\n        int completed = 0;\n        while (!queue.isEmpty()) {\n            int course = queue.poll();\n            completed++;\n            for (int next : graph.get(course)) if (--indegree[next] == 0) queue.offer(next);\n        }\n        return completed == numCourses;\n    }\n}\n"
+  },
+  "547": {
+    "idea": "并查集维护连通分量。合并不同根时分量数减一，使用路径压缩和按大小合并。",
+    "time": "O(n² α(n))，含扫描邻接矩阵",
+    "space": "O(n)",
+    "code": "import java.util.*;\n\nclass Solution {\n    public int findCircleNum(int[][] isConnected) {\n        int n = isConnected.length, count = n;\n        int[] parent = new int[n], size = new int[n];\n        for (int i = 0; i < n; i++) { parent[i] = i; size[i] = 1; }\n        for (int i = 0; i < n; i++) {\n            for (int j = i + 1; j < n; j++) {\n                if (isConnected[i][j] == 0) continue;\n                int a = find(parent, i), b = find(parent, j);\n                if (a == b) continue;\n                if (size[a] < size[b]) { int temp = a; a = b; b = temp; }\n                parent[b] = a;\n                size[a] += size[b];\n                count--;\n            }\n        }\n        return count;\n    }\n    private int find(int[] parent, int x) {\n        while (x != parent[x]) {\n            parent[x] = parent[parent[x]];\n            x = parent[x];\n        }\n        return x;\n    }\n}\n"
+  },
+  "78": {
+    "idea": "每层记录当前子集，然后枚举下一个选择的下标。递归时下标只向后移动。",
+    "time": "O(n·2ⁿ)，包含结果复制",
+    "space": "O(n)，不含结果",
+    "code": "import java.util.*;\n\nclass Solution {\n    public List<List<Integer>> subsets(int[] nums) {\n        List<List<Integer>> result = new ArrayList<>();\n        dfs(nums, 0, new ArrayList<>(), result);\n        return result;\n    }\n    private void dfs(int[] nums, int start, List<Integer> path, List<List<Integer>> result) {\n        result.add(new ArrayList<>(path));\n        for (int i = start; i < nums.length; i++) {\n            path.add(nums[i]);\n            dfs(nums, i + 1, path, result);\n            path.remove(path.size() - 1);\n        }\n    }\n}\n"
+  },
+  "77": {
+    "idea": "用起始下标避免顺序重复；还需 need 个数时，起点最大只能到 n-need+1。",
+    "time": "O(k·C(n,k))，含结果复制",
+    "space": "O(k)，不含结果",
+    "code": "import java.util.*;\n\nclass Solution {\n    public List<List<Integer>> combine(int n, int k) {\n        List<List<Integer>> result = new ArrayList<>();\n        dfs(n, k, 1, new ArrayList<>(), result);\n        return result;\n    }\n    private void dfs(int n, int k, int start, List<Integer> path, List<List<Integer>> result) {\n        if (path.size() == k) { result.add(new ArrayList<>(path)); return; }\n        int need = k - path.size();\n        for (int i = start; i <= n - need + 1; i++) {\n            path.add(i);\n            dfs(n, k, i + 1, path, result);\n            path.remove(path.size() - 1);\n        }\n    }\n}\n"
+  },
+  "46": {
+    "idea": "每一步可以选任意尚未使用的下标；选中后标记，递归结束撤销。题目保证数值互不相同。",
+    "time": "O(n·n!)，包含结果复制",
+    "space": "O(n)，不含结果",
+    "code": "import java.util.*;\n\nclass Solution {\n    public List<List<Integer>> permute(int[] nums) {\n        List<List<Integer>> result = new ArrayList<>();\n        dfs(nums, new boolean[nums.length], new ArrayList<>(), result);\n        return result;\n    }\n    private void dfs(int[] nums, boolean[] used, List<Integer> path, List<List<Integer>> result) {\n        if (path.size() == nums.length) { result.add(new ArrayList<>(path)); return; }\n        for (int i = 0; i < nums.length; i++) {\n            if (used[i]) continue;\n            used[i] = true;\n            path.add(nums[i]);\n            dfs(nums, used, path, result);\n            path.remove(path.size() - 1);\n            used[i] = false;\n        }\n    }\n}\n"
+  },
+  "131": {
+    "idea": "先预处理所有区间是否回文，再回溯枚举下一段的结束位置，仅扩展回文段。",
+    "time": "O(n²+n·2ⁿ)，含结果构造",
+    "space": "O(n²)，不含结果",
+    "code": "import java.util.*;\n\nclass Solution {\n    public List<List<String>> partition(String s) {\n        int n = s.length();\n        boolean[][] palindrome = new boolean[n][n];\n        for (int left = n - 1; left >= 0; left--) {\n            for (int right = left; right < n; right++) {\n                palindrome[left][right] = s.charAt(left) == s.charAt(right)\n                        && (right - left < 2 || palindrome[left + 1][right - 1]);\n            }\n        }\n        List<List<String>> result = new ArrayList<>();\n        dfs(s, 0, palindrome, new ArrayList<>(), result);\n        return result;\n    }\n    private void dfs(String s, int start, boolean[][] palindrome,\n                     List<String> path, List<List<String>> result) {\n        if (start == s.length()) { result.add(new ArrayList<>(path)); return; }\n        for (int end = start; end < s.length(); end++) {\n            if (!palindrome[start][end]) continue;\n            path.add(s.substring(start, end + 1));\n            dfs(s, end + 1, palindrome, path, result);\n            path.remove(path.size() - 1);\n        }\n    }\n}\n"
+  },
+  "56": {
+    "idea": "按左端点排序。当前区间与最后一个结果重叠则扩张右端点，否则新增结果。会重排输入区间顺序。",
+    "time": "O(n log n)",
+    "space": "O(n)，含排序辅助空间与结果",
+    "code": "import java.util.*;\n\nclass Solution {\n    public int[][] merge(int[][] intervals) {\n        Arrays.sort(intervals, (a, b) -> Integer.compare(a[0], b[0]));\n        List<int[]> result = new ArrayList<>();\n        for (int[] interval : intervals) {\n            if (result.isEmpty() || result.get(result.size() - 1)[1] < interval[0]) {\n                result.add(new int[]{interval[0], interval[1]});\n            } else {\n                int[] last = result.get(result.size() - 1);\n                last[1] = Math.max(last[1], interval[1]);\n            }\n        }\n        return result.toArray(new int[result.size()][]);\n    }\n}\n"
+  },
+  "435": {
+    "idea": "按结束位置从小到大保留不重叠区间，为后续留出最多空间。端点相接不算重叠。会重排输入。",
+    "time": "O(n log n)",
+    "space": "O(n)，Java 对对象数组排序所需辅助空间",
+    "code": "import java.util.*;\n\nclass Solution {\n    public int eraseOverlapIntervals(int[][] intervals) {\n        if (intervals.length == 0) return 0;\n        Arrays.sort(intervals, (a, b) -> Integer.compare(a[1], b[1]));\n        int kept = 0, end = Integer.MIN_VALUE;\n        for (int[] interval : intervals) {\n            if (interval[0] >= end) {\n                kept++;\n                end = interval[1];\n            }\n        }\n        return intervals.length - kept;\n    }\n}\n"
+  },
+  "55": {
+    "idea": "维护目前可以到达的最远下标；若当前下标已经超出可达范围，就无法继续。",
+    "time": "O(n)",
+    "space": "O(1)",
+    "code": "import java.util.*;\n\nclass Solution {\n    public boolean canJump(int[] nums) {\n        int farthest = 0;\n        for (int i = 0; i < nums.length; i++) {\n            if (i > farthest) return false;\n            farthest = Math.max(farthest, i + nums[i]);\n            if (farthest >= nums.length - 1) return true;\n        }\n        return false;\n    }\n}\n"
+  },
+  "70": {
+    "idea": "到达第 i 阶的方法数等于到达前两阶的方法数之和，用两个变量滚动维护。",
+    "time": "O(n)",
+    "space": "O(1)",
+    "code": "import java.util.*;\n\nclass Solution {\n    public int climbStairs(int n) {\n        int previous = 1, current = 1;\n        for (int i = 2; i <= n; i++) {\n            int next = previous + current;\n            previous = current;\n            current = next;\n        }\n        return current;\n    }\n}\n"
+  },
+  "198": {
+    "idea": "当前最优值取“跳过当前房屋”和“偷当前房屋加前两间的最优值”的较大者。",
+    "time": "O(n)",
+    "space": "O(1)",
+    "code": "import java.util.*;\n\nclass Solution {\n    public int rob(int[] nums) {\n        int previousTwo = 0, previousOne = 0;\n        for (int value : nums) {\n            int current = Math.max(previousOne, previousTwo + value);\n            previousTwo = previousOne;\n            previousOne = current;\n        }\n        return previousOne;\n    }\n}\n"
+  },
+  "62": {
+    "idea": "dp[c] 更新前是上方路径数，dp[c-1] 更新后是左方路径数。第一行各位置均只有一条路径。",
+    "time": "O(mn)",
+    "space": "O(n)",
+    "code": "import java.util.*;\n\nclass Solution {\n    public int uniquePaths(int m, int n) {\n        int[] dp = new int[n];\n        Arrays.fill(dp, 1);\n        for (int row = 1; row < m; row++) {\n            for (int col = 1; col < n; col++) dp[col] += dp[col - 1];\n        }\n        return dp[n - 1];\n    }\n}\n"
+  },
+  "416": {
+    "idea": "总和必须为偶数。把问题转成能否选出和为总和一半的子集；容量倒序，保证每个数只使用一次。",
+    "time": "O(nS)，S 为总和的一半",
+    "space": "O(S)",
+    "code": "import java.util.*;\n\nclass Solution {\n    public boolean canPartition(int[] nums) {\n        int sum = 0;\n        for (int value : nums) sum += value;\n        if (sum % 2 != 0) return false;\n        int target = sum / 2;\n        boolean[] dp = new boolean[target + 1];\n        dp[0] = true;\n        for (int value : nums) {\n            for (int capacity = target; capacity >= value; capacity--) {\n                dp[capacity] = dp[capacity] || dp[capacity - value];\n            }\n        }\n        return dp[target];\n    }\n}\n"
+  },
+  "300": {
+    "idea": "dp[i] 表示必须以 nums[i] 结尾的最长递增子序列长度；枚举之前更小的元素转移。另有 O(n log n) 解法。",
+    "time": "O(n²)",
+    "space": "O(n)",
+    "code": "import java.util.*;\n\nclass Solution {\n    public int lengthOfLIS(int[] nums) {\n        int[] dp = new int[nums.length];\n        Arrays.fill(dp, 1);\n        int best = 0;\n        for (int i = 0; i < nums.length; i++) {\n            for (int j = 0; j < i; j++) {\n                if (nums[j] < nums[i]) dp[i] = Math.max(dp[i], dp[j] + 1);\n            }\n            best = Math.max(best, dp[i]);\n        }\n        return best;\n    }\n}\n"
+  },
+  "53": {
+    "idea": "以当前位置结尾的最大和，要么接上前一段，要么从当前位置重新开始。答案不能初始化为 0。",
+    "time": "O(n)",
+    "space": "O(1)",
+    "code": "import java.util.*;\n\nclass Solution {\n    public int maxSubArray(int[] nums) {\n        int ending = nums[0], best = nums[0];\n        for (int i = 1; i < nums.length; i++) {\n            ending = Math.max(nums[i], ending + nums[i]);\n            best = Math.max(best, ending);\n        }\n        return best;\n    }\n}\n"
+  },
+  "121": {
+    "idea": "遍历价格时维护此前最低买入价，用当前价格减去最低价更新最大利润。只允许一次交易。",
+    "time": "O(n)",
+    "space": "O(1)",
+    "code": "import java.util.*;\n\nclass Solution {\n    public int maxProfit(int[] prices) {\n        int minimum = Integer.MAX_VALUE, best = 0;\n        for (int price : prices) {\n            minimum = Math.min(minimum, price);\n            best = Math.max(best, price - minimum);\n        }\n        return best;\n    }\n}\n"
+  }
+}

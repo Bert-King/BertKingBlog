@@ -138,3 +138,10 @@ Rust 编辑器默认高度为 480px、字号为 16px。工具栏可调整高度�
 内容源：`blog/.vuepress/theme/data/algorithm-map.json`；分类静态路由从同一内容源生成。刷题进度保存在当前浏览器的 `bertking-algorithm-progress-v1`，不跨设备同步。
 
 构建后，以静态服务器提供 `blog/.vuepress/dist`，运行 `scripts/algorithm-map-smoke.cjs` 可检查地图导航、搜索筛选、进度保存、手机布局、深色模式与分类页直达。支持通过 `BLOG_URL`、`PLAYWRIGHT_MODULE` 和 `BROWSER_EXECUTABLE` 指定运行环境。
+
+
+### Java 母题参考与节点练习
+
+19 个地图节点均提供 Java 代码编辑区。42 道母题的参考代码、思路和复杂度位于 `blog/.vuepress/theme/data/algorithm-java-solutions.json`。变式可编辑练习草稿；本地草稿按节点、题号与语言隔离，不跨设备同步。编辑区不在线执行 Java；复制到 LeetCode 后由题目提供 TreeNode、ListNode。
+
+执行 `python3 scripts/test-algorithm-java.py` 编译全部参考代码并验证典型输入与边界；需要本机 javac（支持 --release 8）和 java。
